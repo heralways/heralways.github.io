@@ -61,6 +61,35 @@
       color: #888;
     }
   </style>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9F1KSRCFZW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9F1KSRCFZW');
+
+    // Purchase event: the product comes from the "Create Your Gift" click saved on the product page.
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        var item = JSON.parse(localStorage.getItem('ha_item') || 'null');
+        if (item && Date.now() - item.t > 3 * 24 * 3600 * 1000) item = null; // ignore clicks older than 3 days
+        var txn = q.get('tx') || q.get('token') || q.get('paymentId') || (item ? item.id + '_' + item.t : '');
+        if (!txn || localStorage.getItem('ha_done_' + txn)) return; // no order info, or already counted (page refresh)
+        var value = item ? item.price : 79.95;
+        gtag('event', 'purchase', {
+          transaction_id: txn,
+          value: value,
+          currency: 'USD',
+          items: [{ item_id: item ? item.id : 'unknown', item_name: item ? item.name : 'Necklace', price: value, quantity: 1 }]
+        });
+        localStorage.setItem('ha_done_' + txn, '1');
+        localStorage.removeItem('ha_item');
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
