@@ -61,7 +61,7 @@
 <div class="hp-bar" id="hp-bar">Free shipping · Your own words on the card · Delivered gift-ready</div>
 
 <header class="hp-header">
-  <a href="/" class="hp-logo-link"><img src="images/logo.png" class="hp-logo" alt="HerAlways"></a>
+  <a href="/" class="hp-logo-link"><img src="images/logo-trim.png" class="hp-logo" alt="HerAlways" width="418" height="140"></a>
   <nav class="hp-nav" aria-label="Main">
     <a href="#shop">Shop</a>
     <a href="guides.html">Gift Guides</a>
@@ -115,15 +115,18 @@
 
 <!-- THE REVEAL (curiosity) -->
 <section class="hp-reveal">
-  <div class="hp-reveal-imgs">
-    <img src="images/hand.webp" alt="Open luxury gift box with a heart necklace held in a hand" loading="lazy" width="1000" height="1000">
-    <img src="images/message.webp" alt="Close-up of the romantic message card under the necklace" loading="lazy" width="1000" height="1000">
+  <div class="hp-reveal-media">
+    <video class="hp-reveal-video" src="videos/unboxing.mp4" poster="videos/unboxing-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Hands opening the wooden-style luxury gift box to reveal the heart necklace" width="960" height="540"></video>
+    <figure class="hp-reveal-card">
+      <img src="images/message.webp" alt="The printed message card the necklace rests on" loading="lazy" width="1000" height="1000">
+      <figcaption>Your message card sits under the pendant</figcaption>
+    </figure>
   </div>
   <div class="hp-reveal-copy">
     <h2>The moment she opens it</h2>
     <ol class="hp-steps-plain">
       <li><strong>The lid lifts.</strong> A rich wooden-style box, the kind people keep long after the gift.</li>
-      <li><strong>The pendant catches the light.</strong> It sits on her card, the first thing she sees.</li>
+      <li><strong>The pendant catches the light.</strong> Resting on your message card, it is the first thing she sees.</li>
       <li><strong>She reads your words.</strong> Then she looks up at you. That's the part she'll remember.</li>
     </ol>
   </div>
@@ -307,19 +310,25 @@
   var MIN_DAYS = 5, MAX_DAYS = 10;
   function addBusinessDays(d, n) {
     var x = new Date(d);
-    while (n > 0) { x.setDate(x.getDate() + 1); var w = x.getDay(); if (w !== 0 && w !== 6) n--; }
+    while (n > 0) {
+      x.setDate(x.getDate() + 1);
+      var w = x.getDay(), md = x.getMonth() * 100 + x.getDate();
+      if (w !== 0 && w !== 6 && md !== 1125 && md !== 1) n--; // skip weekends, Christmas Day, New Year's Day
+    }
     return x;
   }
   function fmt(d) { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
   var now = new Date();
   var from = addBusinessDays(now, MIN_DAYS), to = addBusinessDays(now, MAX_DAYS);
-  var text = '🚚 Free shipping · Order today, arrives about ' + fmt(from) + ' – ' + fmt(to) + ' (US)';
-  document.querySelectorAll('[data-eta]').forEach(function (el) { el.textContent = text; });
-
   /* Christmas: ShineOn's US standard production cutoff is Dec 17 (3 AM ET). We order manually,
      so customers must order by Dec 15. The bar shows from Nov 15 until that cutoff. */
   var y = now.getFullYear();
   var cutoff = new Date(y, 11, 15, 23, 59);
+  var text = '🚚 Free shipping · Order today, arrives about ' + fmt(from) + ' – ' + fmt(to) + ' (US)';
+  if (now <= cutoff && to >= new Date(y, 11, 25)) {
+    text = '🚚 Free shipping · Order today, most US orders arrive by ' + fmt(new Date(y, 11, 24)) + ' (latest ' + fmt(to) + ')';
+  }
+  document.querySelectorAll('[data-eta]').forEach(function (el) { el.textContent = text; });
   var start = new Date(y, 10, 15);
   var bar = document.getElementById('hp-bar');
   if (bar && now >= start && now <= cutoff) {

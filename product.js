@@ -1,0 +1,77 @@
+/* Shared script for the product pages.
+   - Delivery estimate as real dates. Most designs: 5-10 US business days.
+     Custom Name takes longer: set <body data-eta-min="6" data-eta-max="12">.
+   - Christmas cutoff line (US standard: ShineOn production cutoff Dec 17, we order manually, so Dec 15).
+   - Photo gallery thumbnails, product video that plays only when on screen,
+     and a sticky "Create Your Gift" bar on phones whenever the main button is off screen. */
+(function () {
+  var body = document.body;
+  var MIN = parseInt(body.getAttribute('data-eta-min') || '5', 10);
+  var MAX = parseInt(body.getAttribute('data-eta-max') || '10', 10);
+
+  function addBusinessDays(d, n) {
+    var x = new Date(d);
+    while (n > 0) {
+      x.setDate(x.getDate() + 1);
+      var w = x.getDay(), md = x.getMonth() * 100 + x.getDate();
+      if (w !== 0 && w !== 6 && md !== 1125 && md !== 1) n--; // skip weekends, Christmas Day, New Year's Day
+    }
+    return x;
+  }
+  function fmt(d) { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
+
+  var now = new Date();
+  var y = now.getFullYear();
+  var xday = parseInt(body.getAttribute('data-xmas-day') || '15', 10); // Custom Name is made more slowly, so its page sets 14
+  var cutoff = new Date(y, 11, xday, 23, 59);
+  var start = new Date(y, 10, 15);
+  var from = addBusinessDays(now, MIN), to = addBusinessDays(now, MAX);
+  var etaText = '🚚 Free shipping · Order today, arrives about ' + fmt(from) + ' – ' + fmt(to) + ' (US)';
+  // Our range is the slow case. Before the supplier's holiday cutoff most orders still make it, so say so
+  // rather than show a range that seems to contradict the Christmas line.
+  if (now <= cutoff && to >= new Date(y, 11, 25)) {
+    etaText = '🚚 Free shipping · Order today, most US orders arrive by ' + fmt(new Date(y, 11, 24)) + ' (latest ' + fmt(to) + ')';
+  }
+  document.querySelectorAll('[data-eta]').forEach(function (el) { el.textContent = etaText; });
+  if (now >= start && now <= cutoff) {
+    var day = cutoff.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+    var bar = document.getElementById('hp-bar');
+    if (bar) { bar.textContent = '🎄 Order by ' + day + ' for US delivery before Christmas'; bar.classList.add('hp-bar-holiday'); }
+    var x = document.getElementById('pp-xmas');
+    if (x) { x.textContent = '🎄 Want it before Christmas? Order by ' + day + ' (US).'; x.hidden = false; }
+  }
+
+  // Gallery
+  var main = document.getElementById('pp-main');
+  document.querySelectorAll('.pp-thumb').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!main) return;
+      main.src = btn.getAttribute('data-src');
+      main.alt = btn.getAttribute('data-alt') || '';
+      document.querySelectorAll('.pp-thumb').forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+    });
+  });
+
+  // Video: load and play only while visible
+  var vid = document.querySelector('.pp-video');
+  if (vid && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+        else vid.pause();
+      });
+    }, { threshold: 0.35 }).observe(vid);
+  } else if (vid) { vid.setAttribute('controls', ''); }
+
+  // Sticky buy bar (phones)
+  var sticky = document.getElementById('pp-sticky');
+  var cta = document.querySelector('.pp-cta');
+  if (sticky && cta && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      var show = !entries[0].isIntersecting;
+      sticky.classList.toggle('is-on', show);
+      sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
+    }).observe(cta);
+  }
+})();
