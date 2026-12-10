@@ -334,6 +334,10 @@
   if (bar && now >= start && now <= cutoff) {
     bar.textContent = '🎄 Order by ' + cutoff.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) + ' for US delivery before Christmas';
     bar.classList.add('hp-bar-holiday');
+  } else if (bar && now > cutoff && now < new Date(y, 11, 26)) {
+    /* After the cutoff: late Christmas shoppers still have a need, so speak to it honestly. */
+    bar.textContent = '❤ Too late for the 25th? Order now and tell her on Christmas morning that her gift is on its way';
+    bar.classList.add('hp-bar-holiday');
   }
 })();
 </script>

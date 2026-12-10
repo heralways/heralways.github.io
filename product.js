@@ -39,6 +39,12 @@
     if (bar) { bar.textContent = '🎄 Order by ' + day + ' for US delivery before Christmas'; bar.classList.add('hp-bar-holiday'); }
     var x = document.getElementById('pp-xmas');
     if (x) { x.textContent = '🎄 Want it before Christmas? Order by ' + day + ' (US).'; x.hidden = false; }
+  } else if (now > cutoff && now < new Date(y, 11, 26)) {
+    // After the cutoff: say plainly it won't arrive by the 25th, and give the late shopper a way to still give it on the day.
+    var bar2 = document.getElementById('hp-bar');
+    if (bar2) { bar2.textContent = '❤ Too late for the 25th? Order now and tell her on Christmas morning that her gift is on its way'; bar2.classList.add('hp-bar-holiday'); }
+    var x2 = document.getElementById('pp-xmas');
+    if (x2) { x2.textContent = '🎄 Orders now arrive after Christmas. Tell her on the day that it’s on its way: the card and necklace follow.'; x2.hidden = false; }
   }
 
   // Gallery
