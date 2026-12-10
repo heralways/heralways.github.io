@@ -1079,3 +1079,26 @@ footer a:hover { text-decoration: underline; }
   .pp-cardopts .pp-cardopt:first-child { grid-column: 1 / -1; }
   .pp-cardtext-grid { grid-template-columns: 1fr; }
 }
+
+/* Why HerAlways: honest comparison with a typical marketplace listing */
+.why-sec { text-align: center; }
+.why-lead { max-width: 640px; margin: 0 auto 30px; font-size: 17px; line-height: 1.65; color: #444; }
+.why-table { max-width: 920px; margin: 0 auto; text-align: left; background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,0.05); overflow: hidden; }
+.why-row { display: grid; grid-template-columns: 1.1fr 1.3fr 1.8fr; border-top: 1px solid #eee6d6; }
+.why-row > div { padding: 16px 20px; font-size: 15px; line-height: 1.55; }
+.why-head { border-top: 0; }
+.why-head > div { font-size: 13px; letter-spacing: 0.6px; text-transform: uppercase; font-weight: 600; padding-top: 18px; padding-bottom: 12px; }
+.why-label { font-weight: 600; color: #1a1408; }
+.why-them { color: #8a8378; }
+.why-us { background: #fbf6ea; color: #1a1408; }
+.why-row:not(.why-head) .why-us::before { content: "✓ "; color: #b8912e; font-weight: 700; }
+.why-head .why-us { color: #8a6a1f; }
+.why-trust { max-width: 760px; margin: 22px auto 0; font-size: 14px; line-height: 1.6; color: #666; }
+@media (max-width: 680px) {
+  .why-head { display: none; }
+  .why-row { grid-template-columns: 1fr; padding: 14px 0; }
+  .why-row > div { padding: 4px 18px; }
+  .why-them::before { content: "Typical listing: "; font-weight: 600; }
+  .why-row .why-us { background: none; }
+  .why-row:not(.why-head) .why-us::before { content: "✓ HerAlways: "; }
+}

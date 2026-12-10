@@ -142,6 +142,33 @@
 }
 </script>
 
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3109728682720162');
+fbq('track', 'PageView');
+// Product pages: ViewContent, with the price read from the Create Your Gift button.
+document.addEventListener('DOMContentLoaded', function () {
+  var cta = document.querySelector('.pp-cta');
+  if (cta && !document.body.classList.contains('cl')) {
+    var m = (cta.getAttribute('onclick') || '').match(/id:'([^']+)'.*?price:([\d.]+)/);
+    fbq('track', 'ViewContent', m ? { content_ids: [m[1]], content_type: 'product', value: parseFloat(m[2]), currency: 'USD' } : {});
+  }
+});
+// "Create Your Gift" (goes to the order form): InitiateCheckout. Runs after the button's own onclick has saved the item.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="tally.so"]');
+  if (!a) return;
+  var item = null; try { item = JSON.parse(localStorage.getItem('ha_item') || 'null'); } catch (x) {}
+  fbq('track', 'InitiateCheckout', item ? { content_ids: [item.id], content_type: 'product', value: item.price, currency: 'USD' } : {});
+});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3109728682720162&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel -->
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9F1KSRCFZW"></script>
 <script>

@@ -2,6 +2,7 @@
    - Delivery estimate as real dates. Most designs: 5-10 US business days.
      Custom Name takes longer: set <body data-eta-min="6" data-eta-max="12">.
    - Christmas cutoff line (US standard: ShineOn production cutoff Dec 17, we order manually, so Dec 15).
+   - Valentine's Day cutoff line, worked out from the slowest delivery time (see below).
    - Photo gallery thumbnails, product video that plays only when on screen,
      and a sticky "Create Your Gift" bar on phones whenever the main button is off screen. */
 (function () {
@@ -45,6 +46,24 @@
     if (bar2) { bar2.textContent = '❤ Too late for the 25th? Order now and tell her on Christmas morning that her gift is on its way'; bar2.classList.add('hp-bar-holiday'); }
     var x2 = document.getElementById('pp-xmas');
     if (x2) { x2.textContent = '🎄 Orders now arrive after Christmas. Tell her on the day that it’s on its way: the card and necklace follow.'; x2.hidden = false; }
+  }
+
+  /* Valentine's Day: shown from Jan 2 to Feb 14. The cut-off is the last day whose slowest delivery
+     (the page's MAX business days, plus 1 day for us to place the order by hand) still arrives by the
+     last weekday before Feb 14. Worked out each year, so nothing needs changing. */
+  var vdeliver = new Date(y, 1, 14);
+  do { vdeliver.setDate(vdeliver.getDate() - 1); } while (vdeliver.getDay() === 0 || vdeliver.getDay() === 6);
+  var vcut = new Date(vdeliver);
+  while (addBusinessDays(vcut, MAX + 1) > vdeliver) vcut.setDate(vcut.getDate() - 1);
+  vcut.setHours(23, 59);
+  var vbar = document.getElementById('hp-bar'), vx = document.getElementById('pp-xmas');
+  if (now >= new Date(y, 0, 2) && now <= vcut) {
+    var vday = vcut.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+    if (vbar) { vbar.textContent = '\uD83D\uDC9D Order by ' + vday + ' for US delivery before Valentine\u2019s Day'; vbar.classList.add('hp-bar-holiday'); }
+    if (vx) { vx.textContent = '\uD83D\uDC9D Want it before Valentine\u2019s Day? Order by ' + vday + ' (US).'; vx.hidden = false; }
+  } else if (now > vcut && now < new Date(y, 1, 15)) {
+    if (vbar) { vbar.textContent = '\u2764 Too late for the 14th? Order now and tell her on Valentine\u2019s Day that her gift is on its way'; vbar.classList.add('hp-bar-holiday'); }
+    if (vx) { vx.textContent = '\uD83D\uDC9D Orders now arrive after Valentine\u2019s Day. Tell her on the day that it\u2019s on its way: the card and necklace follow.'; vx.hidden = false; }
   }
 
   // Gallery
