@@ -106,7 +106,7 @@ document.addEventListener('click', function (e) {
         if (item && Date.now() - item.t > 3 * 24 * 3600 * 1000) item = null; // ignore clicks older than 3 days
         var txn = q.get('tx') || q.get('token') || q.get('paymentId') || (item ? item.id + '_' + item.t : '');
         if (!txn || localStorage.getItem('ha_done_' + txn)) return; // no order info, or already counted (page refresh)
-        var value = item ? item.price : 79.95;
+        var value = item ? item.price : 89.95;
         gtag('event', 'purchase', {
           transaction_id: txn,
           value: value,
