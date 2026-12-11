@@ -130,8 +130,12 @@ document.addEventListener('click', function (e) {
     <h1>Love Knot Necklace <span>with your message card</span></h1>
     <p class="pp-hook">For the relationship that&rsquo;s past the beginning: two lives tied together, and you both know it.</p>
 
-    <p class="pp-price">$109.95</p>
-    <p class="pp-finish">14k white gold finish (silver-tone). Prefer gold? Choose the 18k yellow gold finish (+$15) on the next step.</p>
+    <p class="pp-price" id="pp-price">$109.95</p>
+    <div class="pp-fin-pick" role="radiogroup" aria-label="Choose the finish">
+      <button type="button" class="pp-fin is-on" role="radio" aria-checked="true" data-finish="silver" data-price="109.95" data-img="images/love_knot_necklace/love_knot_box.webp" data-alt="Love Knot Necklace on its message card in the open mahogany luxury gift box" data-note="14k white gold finish, silver-tone, as pictured."><img class="pp-sw" src="images/gold/love-knot-silver-swatch.webp" alt="" width="96" height="96"><span class="pp-fin-txt"><strong>Silver tone</strong><small>$109.95</small></span></button>
+      <button type="button" class="pp-fin" role="radio" aria-checked="false" data-finish="gold" data-price="124.95" data-img="images/gold/love-knot-gold.webp" data-alt="Love Knot Necklace in the 18k yellow gold finish, on its To My Soulmate card in the open mahogany luxury gift box" data-note="18k yellow gold finish (+$15). It&rsquo;s a finish, not solid gold. On the PayPal page, pick &ldquo;18k Yellow Gold&rdquo; under Finish so it matches."><img class="pp-sw" src="images/gold/love-knot-gold-swatch.webp" alt="" width="96" height="96"><span class="pp-fin-txt"><strong>18k Gold finish</strong><small>$124.95</small></span></button>
+    </div>
+    <p class="pp-finish" id="pp-fin-note" aria-live="polite">14k white gold finish, silver-tone, as pictured.</p>
 
     <ul class="pp-includes">
       <li><strong>The love knot pendant</strong>, with a sparkling 6mm cubic zirconia at its center</li>
@@ -140,8 +144,8 @@ document.addEventListener('click', function (e) {
       <li><strong>Free tracked shipping</strong>, straight to you or to her</li>
     </ul>
 
-    <a href="https://tally.so/r/2EkVzA" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'love_knot_necklace_page', 'necklace': 'love_knot'}); try{localStorage.setItem('ha_item', JSON.stringify({id:'love_knot', name:'Love Knot Necklace', price:109.95, t:Date.now()}))}catch(e){}">Create Your Gift</a>
-    <p class="pp-next">Next: choose the finish, pick her card or write your own, then pay securely with PayPal.</p>
+    <a href="https://tally.so/r/2EkVzA" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'love_knot_necklace_page', 'necklace': 'love_knot', 'finish': (window.HA_SEL&&window.HA_SEL.finish)||'silver'}); try{localStorage.setItem('ha_item', JSON.stringify(Object.assign({id:'love_knot', name:'Love Knot Necklace', price:109.95, t:Date.now()}, window.HA_SEL||{})))}catch(e){}">Create Your Gift</a>
+    <p class="pp-next">Next: pick her card or write your own, then pay securely with PayPal.</p>
 
     <p class="pp-eta" data-eta>🚚 Free shipping · US: 5&ndash;10 business days · International: 6&ndash;15</p>
     <p class="pp-xmas" id="pp-xmas" hidden></p>
@@ -343,8 +347,8 @@ document.addEventListener('click', function (e) {
 
 <!-- Sticky buy bar on phones -->
 <div class="pp-sticky" id="pp-sticky" aria-hidden="true">
-  <span><strong>Love Knot</strong> · $109.95</span>
-  <a href="https://tally.so/r/2EkVzA" tabindex="-1" onclick="gtag('event', 'buy_button_click', {'button_location': 'love_knot_sticky', 'necklace': 'love_knot'}); try{localStorage.setItem('ha_item', JSON.stringify({id:'love_knot', name:'Love Knot Necklace', price:109.95, t:Date.now()}))}catch(e){}">Create Your Gift</a>
+  <span><strong>Love Knot</strong> · <span class="pp-sticky-price">$109.95</span></span>
+  <a href="https://tally.so/r/2EkVzA" tabindex="-1" onclick="gtag('event', 'buy_button_click', {'button_location': 'love_knot_sticky', 'necklace': 'love_knot', 'finish': (window.HA_SEL&&window.HA_SEL.finish)||'silver'}); try{localStorage.setItem('ha_item', JSON.stringify(Object.assign({id:'love_knot', name:'Love Knot Necklace', price:109.95, t:Date.now()}, window.HA_SEL||{})))}catch(e){}">Create Your Gift</a>
 </div>
 
 <footer>

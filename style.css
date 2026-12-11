@@ -917,6 +917,16 @@ transform:translateX(4px);
 .pp-hook { font-size: 17px; line-height: 1.6; color: #444; margin: 0 0 18px; font-style: italic; }
 .pp-price { font-size: 30px; color: #b8860b; font-weight: 500; margin: 0 0 6px; }
 .pp-finish { font-size: 14px; color: #666; margin: 0 0 18px; line-height: 1.55; }
+/* Finish picker: two cards side by side, the chosen one outlined in gold */
+.pp-fin-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 10px; }
+.pp-fin { display: flex; align-items: center; gap: 10px; padding: 11px 12px; background: #fff; border: 1.5px solid #e2d8c3; border-radius: 12px; cursor: pointer; text-align: left; font: inherit; color: #1a1408; transition: border-color .15s, box-shadow .15s; }
+.pp-fin:hover { border-color: #c9a64a; }
+.pp-fin:focus-visible { outline: 2px solid #b8860b; outline-offset: 2px; }
+.pp-fin.is-on { border-color: #b8860b; box-shadow: 0 0 0 1.5px #b8860b inset, 0 4px 14px rgba(184,134,11,.12); }
+.pp-sw { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 8px; object-fit: cover; background: #222; }
+.pp-fin-txt { display: flex; flex-direction: column; line-height: 1.25; }
+.pp-fin-txt strong { font-size: 15px; font-weight: 500; }
+.pp-fin-txt small { font-size: 13px; color: #6b5a3a; margin-top: 2px; }
 .pp-includes { list-style: none; padding: 18px 20px; margin: 0 0 22px; background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
 .pp-includes li { position: relative; padding-left: 26px; margin: 8px 0; line-height: 1.5; font-size: 15px; color: #444; }
 .pp-includes li::before { content: "✓"; position: absolute; left: 2px; color: #b8860b; font-weight: 600; }

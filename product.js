@@ -78,6 +78,51 @@
     });
   });
 
+  // Finish picker (silver tone / 18k gold finish): swaps the main photo, the price and the note,
+  // and remembers the choice so the Create Your Gift buttons can pass the right price to the pixel.
+  var fins = document.querySelectorAll('.pp-fin');
+  if (fins.length) {
+    var priceEl = document.getElementById('pp-price');
+    var noteEl = document.getElementById('pp-fin-note');
+    var stickyPrice = document.querySelector('.pp-sticky-price');
+    var firstThumb = document.querySelector('.pp-thumb');
+    var firstThumbImg = firstThumb && firstThumb.querySelector('img');
+    var pick = function (btn) {
+      fins.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      var price = '$' + btn.getAttribute('data-price');
+      if (priceEl) priceEl.textContent = price;
+      if (stickyPrice) stickyPrice.textContent = price;
+      if (noteEl) noteEl.innerHTML = btn.getAttribute('data-note');
+      var src = btn.getAttribute('data-img'), alt = btn.getAttribute('data-alt') || '';
+      if (main) { main.src = src; main.alt = alt; }
+      if (firstThumb) {
+        firstThumb.setAttribute('data-src', src); firstThumb.setAttribute('data-alt', alt);
+        if (firstThumbImg) firstThumbImg.src = src;
+        document.querySelectorAll('.pp-thumb').forEach(function (b) { b.classList.toggle('is-active', b === firstThumb); });
+      }
+      var gold = btn.getAttribute('data-finish') === 'gold';
+      window.HA_SEL = gold ? { finish: 'gold', price: parseFloat(btn.getAttribute('data-price')) } : { finish: 'silver' };
+      if (window.gtag) gtag('event', 'select_finish', { finish: gold ? 'gold' : 'silver' });
+    };
+    fins.forEach(function (b) {
+      b.addEventListener('click', function () { pick(b); });
+      b.addEventListener('keydown', function (e) {  // arrow keys move between the two options, like radio buttons
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
+        e.preventDefault();
+        var i = Array.prototype.indexOf.call(fins, b), n = fins[(i + (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? fins.length - 1 : 1)) % fins.length];
+        n.focus(); pick(n);
+      });
+    });
+    window.HA_SEL = { finish: 'silver' };
+    // Load the gold photo in the background so switching is instant
+    var g = document.querySelector('.pp-fin[data-finish="gold"]');
+    if (g) window.addEventListener('load', function () { (new Image()).src = g.getAttribute('data-img'); });
+  }
+
   // Video: load and play only while visible
   var vid = document.querySelector('.pp-video');
   if (vid && 'IntersectionObserver' in window) {

@@ -126,8 +126,12 @@ document.addEventListener('click', function (e) {
     <h1>Infinity Love Necklace <span>with your message card</span></h1>
     <p class="pp-hook">For a love that doesn&rsquo;t have an end point, whatever the distance.</p>
 
-    <p class="pp-price">$69.95</p>
-    <p class="pp-finish">14k white gold finish (silver-tone). Prefer gold? Choose the 18k yellow gold finish (+$15) on the next step.</p>
+    <p class="pp-price" id="pp-price">$69.95</p>
+    <div class="pp-fin-pick" role="radiogroup" aria-label="Choose the finish">
+      <button type="button" class="pp-fin is-on" role="radio" aria-checked="true" data-finish="silver" data-price="69.95" data-img="images/Infinity_love_necklace/Infinity_love_necklace_main.webp" data-alt="Infinity Love Necklace, an infinity symbol with two heart-shaped loops, on its message card in the luxury gift box" data-note="14k white gold finish, silver-tone, as pictured."><img class="pp-sw" src="images/gold/infinity-love-silver-swatch.webp" alt="" width="96" height="96"><span class="pp-fin-txt"><strong>Silver tone</strong><small>$69.95</small></span></button>
+      <button type="button" class="pp-fin" role="radio" aria-checked="false" data-finish="gold" data-price="84.95" data-img="images/gold/infinity-love-gold.webp" data-alt="Infinity Love Necklace in the 18k yellow gold finish, on its To My Soulmate card in the open mahogany luxury gift box" data-note="18k yellow gold finish (+$15). It&rsquo;s a finish, not solid gold. On the PayPal page, pick &ldquo;18k Yellow Gold&rdquo; under Finish so it matches."><img class="pp-sw" src="images/gold/infinity-love-gold-swatch.webp" alt="" width="96" height="96"><span class="pp-fin-txt"><strong>18k Gold finish</strong><small>$84.95</small></span></button>
+    </div>
+    <p class="pp-finish" id="pp-fin-note" aria-live="polite">14k white gold finish, silver-tone, as pictured.</p>
 
     <ul class="pp-includes">
       <li><strong>The infinity pendant</strong>, its two loops shaped like hearts</li>
@@ -136,8 +140,8 @@ document.addEventListener('click', function (e) {
       <li><strong>Free tracked shipping</strong>, straight to you or to her</li>
     </ul>
 
-    <a href="https://tally.so/r/Ek1Aeq" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'infinity_love_necklace_page', 'necklace': 'infinity_love'}); try{localStorage.setItem('ha_item', JSON.stringify({id:'infinity_love', name:'Infinity Love Necklace', price:69.95, t:Date.now()}))}catch(e){}">Create Your Gift</a>
-    <p class="pp-next">Next: choose the finish, pick her card or write your own, then pay securely with PayPal.</p>
+    <a href="https://tally.so/r/Ek1Aeq" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'infinity_love_necklace_page', 'necklace': 'infinity_love', 'finish': (window.HA_SEL&&window.HA_SEL.finish)||'silver'}); try{localStorage.setItem('ha_item', JSON.stringify(Object.assign({id:'infinity_love', name:'Infinity Love Necklace', price:69.95, t:Date.now()}, window.HA_SEL||{})))}catch(e){}">Create Your Gift</a>
+    <p class="pp-next">Next: pick her card or write your own, then pay securely with PayPal.</p>
 
     <p class="pp-eta" data-eta>🚚 Free shipping · US: 5&ndash;10 business days · International: 6&ndash;15</p>
     <p class="pp-xmas" id="pp-xmas" hidden></p>
@@ -338,8 +342,8 @@ document.addEventListener('click', function (e) {
 
 <!-- Sticky buy bar on phones -->
 <div class="pp-sticky" id="pp-sticky" aria-hidden="true">
-  <span><strong>Infinity Love</strong> · $69.95</span>
-  <a href="https://tally.so/r/Ek1Aeq" tabindex="-1" onclick="gtag('event', 'buy_button_click', {'button_location': 'infinity_love_sticky', 'necklace': 'infinity_love'}); try{localStorage.setItem('ha_item', JSON.stringify({id:'infinity_love', name:'Infinity Love Necklace', price:69.95, t:Date.now()}))}catch(e){}">Create Your Gift</a>
+  <span><strong>Infinity Love</strong> · <span class="pp-sticky-price">$69.95</span></span>
+  <a href="https://tally.so/r/Ek1Aeq" tabindex="-1" onclick="gtag('event', 'buy_button_click', {'button_location': 'infinity_love_sticky', 'necklace': 'infinity_love', 'finish': (window.HA_SEL&&window.HA_SEL.finish)||'silver'}); try{localStorage.setItem('ha_item', JSON.stringify(Object.assign({id:'infinity_love', name:'Infinity Love Necklace', price:69.95, t:Date.now()}, window.HA_SEL||{})))}catch(e){}">Create Your Gift</a>
 </div>
 
 <footer>

@@ -126,8 +126,12 @@ document.addEventListener('click', function (e) {
     <h1>Custom Name Necklace <span>with your message card</span></h1>
     <p class="pp-hook">Her name, in flowing script, close to her heart every day. There is no other necklace like it.</p>
 
-    <p class="pp-price">$79.95</p>
-    <p class="pp-finish">Polished stainless steel (silver-tone). Prefer gold? Choose the 18k yellow gold finish (+$15) on the next step.</p>
+    <p class="pp-price" id="pp-price">$79.95</p>
+    <div class="pp-fin-pick" role="radiogroup" aria-label="Choose the finish">
+      <button type="button" class="pp-fin is-on" role="radio" aria-checked="true" data-finish="silver" data-price="79.95" data-img="images/custom_name_necklace/custom_name_necklace_box.webp" data-alt="Custom Name Necklace on its message card in the luxury gift box" data-note="Polished stainless steel, silver-tone, as pictured."><img class="pp-sw" src="images/gold/custom-name-silver-swatch.webp" alt="" width="96" height="96"><span class="pp-fin-txt"><strong>Silver tone</strong><small>$79.95</small></span></button>
+      <button type="button" class="pp-fin" role="radio" aria-checked="false" data-finish="gold" data-price="94.95" data-img="images/gold/custom-name-gold.webp" data-alt="Custom Name Necklace reading Katie in the 18k yellow gold finish, on its To My Soulmate card in the open mahogany luxury gift box" data-note="18k yellow gold finish (+$15). It&rsquo;s a finish, not solid gold. On the PayPal page, pick &ldquo;18k Yellow Gold&rdquo; under Finish so it matches."><img class="pp-sw" src="images/gold/custom-name-gold-swatch.webp" alt="" width="96" height="96"><span class="pp-fin-txt"><strong>18k Gold finish</strong><small>$94.95</small></span></button>
+    </div>
+    <p class="pp-finish" id="pp-fin-note" aria-live="polite">Polished stainless steel, silver-tone, as pictured.</p>
 
     <ul class="pp-includes">
       <li><strong>Her name in cursive</strong>, up to 11 characters, made to order</li>
@@ -136,8 +140,8 @@ document.addEventListener('click', function (e) {
       <li><strong>Free tracked shipping</strong>, straight to you or to her</li>
     </ul>
 
-    <a href="https://tally.so/r/44kEvr" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'custom_name_necklace_page', 'necklace': 'custom_name'}); try{localStorage.setItem('ha_item', JSON.stringify({id:'custom_name', name:'Custom Name Necklace', price:79.95, t:Date.now()}))}catch(e){}">Create Your Gift</a>
-    <p class="pp-next">Next: type her name (up to 11 characters), pick her card or write your own, choose the finish, then pay securely with PayPal.</p>
+    <a href="https://tally.so/r/44kEvr" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'custom_name_necklace_page', 'necklace': 'custom_name', 'finish': (window.HA_SEL&&window.HA_SEL.finish)||'silver'}); try{localStorage.setItem('ha_item', JSON.stringify(Object.assign({id:'custom_name', name:'Custom Name Necklace', price:79.95, t:Date.now()}, window.HA_SEL||{})))}catch(e){}">Create Your Gift</a>
+    <p class="pp-next">Next: type her name (up to 11 characters), pick her card or write your own, then pay securely with PayPal.</p>
 
     <p class="pp-eta" data-eta>🚚 Free shipping · US: 6&ndash;12 business days · International: 6&ndash;15</p>
     <p class="pp-xmas" id="pp-xmas" hidden></p>
@@ -342,8 +346,8 @@ document.addEventListener('click', function (e) {
 
 <!-- Sticky buy bar on phones -->
 <div class="pp-sticky" id="pp-sticky" aria-hidden="true">
-  <span><strong>Custom Name</strong> · $79.95</span>
-  <a href="https://tally.so/r/44kEvr" tabindex="-1" onclick="gtag('event', 'buy_button_click', {'button_location': 'custom_name_sticky', 'necklace': 'custom_name'}); try{localStorage.setItem('ha_item', JSON.stringify({id:'custom_name', name:'Custom Name Necklace', price:79.95, t:Date.now()}))}catch(e){}">Create Your Gift</a>
+  <span><strong>Custom Name</strong> · <span class="pp-sticky-price">$79.95</span></span>
+  <a href="https://tally.so/r/44kEvr" tabindex="-1" onclick="gtag('event', 'buy_button_click', {'button_location': 'custom_name_sticky', 'necklace': 'custom_name', 'finish': (window.HA_SEL&&window.HA_SEL.finish)||'silver'}); try{localStorage.setItem('ha_item', JSON.stringify(Object.assign({id:'custom_name', name:'Custom Name Necklace', price:79.95, t:Date.now()}, window.HA_SEL||{})))}catch(e){}">Create Your Gift</a>
 </div>
 
 <footer>
