@@ -169,7 +169,7 @@ document.addEventListener('click', function (e) {
 <!-- THE CARD -->
 <section class="pp-section pp-card-section">
   <h2>The words on her card</h2>
-  <p class="pp-lead">Most people struggle to say this out loud, so we wrote it for you. Pick the card that fits her on the next page, or type your own words and we print those instead.</p>
+  <p class="pp-lead">Most people struggle to say this out loud, so here are words to start from. Pick the card that sounds like you, or type your own and we print those instead. Either way, what she&rsquo;ll remember is that you said it.</p>
   <div class="pp-cardopts">
     <figure class="pp-cardopt">
       <img src="images/cards/name-soulmate.webp" alt="To My Soulmate message card with the necklace resting on it" width="700" height="700" loading="lazy">
@@ -248,6 +248,14 @@ document.addEventListener('click', function (e) {
   <p class="why-trust">Tracked shipping on every order &middot; Pay with PayPal, covered by PayPal Buyer Protection on eligible purchases &middot; Questions? A real person answers at <a href="mailto:support@heralways.com">support@heralways.com</a></p>
 </section>
 
+<!-- REVIEWS (hidden until reviews.js has a review for this necklace) -->
+<section class="pp-section rv-sec" id="reviews" data-product="custom-name" hidden>
+  <h2>What buyers say</h2>
+  <p class="rv-summary"></p>
+  <div class="rv-list"></div>
+  <p class="rv-note">Every review here comes from a real HerAlways order, shared with the buyer&rsquo;s permission. We show the critical ones too.</p>
+</section>
+
 <!-- FAQ -->
 <section class="hp-faq pp-faq" id="faq">
   <h2>Custom Name Necklace: common questions</h2>
@@ -274,6 +282,10 @@ document.addEventListener('click', function (e) {
   <details>
     <summary>Can I write my own message on the card?</summary>
     <p>Yes. In the same order form you can pick a ready card (To My Soulmate, To My Wife or To My Girlfriend) or type your own message and we print that instead.</p>
+  </details>
+  <details>
+    <summary>Will she know I didn’t write the card myself?</summary>
+    <p>What she’ll notice is that you chose these words for her. Studies on gift-giving find that people care most about the thought behind a gift, not its price. Want it to sound even more like you? Write your own message, or borrow a line from one of our cards and add something only you would say.</p>
   </details>
   <details>
     <summary>Is it real gold?</summary>
@@ -362,6 +374,7 @@ document.addEventListener('click', function (e) {
   </p>
 </footer>
 
+<script src="reviews.js" defer></script>
 <script src="product.js" defer></script>
 
 </body>

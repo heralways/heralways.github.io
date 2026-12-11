@@ -1112,3 +1112,14 @@ footer a:hover { text-decoration: underline; }
   .why-row .why-us { background: none; }
   .why-row:not(.why-head) .why-us::before { content: "✓ HerAlways: "; }
 }
+
+/* Customer reviews (product pages). Hidden until reviews.js has one for the page's necklace. */
+.rv-sec { text-align: center; }
+.rv-summary { margin: 0 auto 26px; font-size: 15px; color: #8a6508; font-weight: 600; }
+.rv-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; text-align: left; }
+.rv-card { margin: 0; background: #fff; border: 1px solid #ece4da; border-radius: 12px; padding: 20px 22px; }
+.rv-stars { color: #b8892a; letter-spacing: 2px; font-size: 15px; margin-bottom: 8px; }
+.rv-photo { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+.rv-text { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: #333; }
+.rv-who { font-size: 13px; color: #777; }
+.rv-note { margin: 22px auto 0; max-width: 620px; font-size: 13px; color: #777; }
