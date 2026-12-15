@@ -251,6 +251,14 @@ document.addEventListener('click', function (e) {
   <p class="why-trust">Tracked shipping on every order &middot; Pay with PayPal, covered by PayPal Buyer Protection on eligible purchases &middot; Questions? A real person answers at <a href="mailto:support@heralways.com">support@heralways.com</a></p>
 </section>
 
+<!-- REVIEWS (hidden until reviews.js has at least one review; shows the 6 newest) -->
+<section class="pp-section rv-sec" id="reviews" data-product="all" hidden>
+  <h2>What buyers say</h2>
+  <p class="rv-summary"></p>
+  <div class="rv-list"></div>
+  <p class="rv-note">Every review here comes from a real HerAlways order, shared with the buyer&rsquo;s permission. We show the critical ones too.</p>
+</section>
+
 <!-- FAQ -->
 <section class="hp-faq" id="faq">
   <h2>Questions people ask before ordering</h2>
@@ -400,5 +408,6 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 
+<script src="reviews.js" defer></script>
 </body>
 </html>

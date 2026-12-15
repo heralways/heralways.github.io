@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tell us how she liked her HerAlways necklace. Your honest review, good or bad, helps other people choose.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://heralways.com/review.html">
+  <link rel="stylesheet" href="style.css">
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3109728682720162');
+fbq('init', '1628395238603057');
+fbq('track', 'PageView');
+// Product pages: ViewContent, with the price read from the Create Your Gift button.
+document.addEventListener('DOMContentLoaded', function () {
+  var cta = document.querySelector('.pp-cta');
+  if (cta && !document.body.classList.contains('cl')) {
+    var m = (cta.getAttribute('onclick') || '').match(/id:'([^']+)'.*?price:([\d.]+)/);
+    fbq('track', 'ViewContent', m ? { content_ids: [m[1]], content_type: 'product', value: parseFloat(m[2]), currency: 'USD' } : {});
+  }
+});
+// "Create Your Gift" (goes to the order form): InitiateCheckout. Runs after the button's own onclick has saved the item.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="tally.so"]');
+  if (!a) return;
+  var item = null; try { item = JSON.parse(localStorage.getItem('ha_item') || 'null'); } catch (x) {}
+  fbq('track', 'InitiateCheckout', item ? { content_ids: [item.id], content_type: 'product', value: item.price, currency: 'USD' } : {});
+});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3109728682720162&ev=PageView&noscript=1" alt=""><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1628395238603057&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9F1KSRCFZW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9F1KSRCFZW');
+</script>
+</head>
+<style>
+  .rvf-wrap { max-width: 640px; margin: 0 auto; padding: 28px 18px 48px; }
+  .rvf-points { text-align: left; }
+  .rvf-wrap h1 { margin-bottom: 8px; }
+  .rvf-lead { font-size: 17px; color: #444; margin: 0 0 18px; }
+  .rvf-points { margin: 0 0 26px; padding-left: 20px; color: #555; font-size: 15px; }
+  .rvf-points li { margin-bottom: 4px; }
+  .rvf-form { background: #fff; border: 1px solid #ece4da; border-radius: 14px; padding: 18px 18px 6px; }
+  .rvf-form iframe { width: 100%; border: 0; min-height: 640px; }
+  .rvf-small { font-size: 13px; color: #777; margin-top: 18px; }
+</style>
+</head>
+
+<body>
+
+<section class="policy rvf-wrap">
+  <p style="margin:0 0 10px;"><a href="/"><img src="images/logo-trim.png" alt="HerAlways" width="150" height="50" style="height:auto;"></a></p>
+
+  <h1>How did she like it?</h1>
+
+  <p class="rvf-lead">Tell us how it went when she opened her necklace. It takes about a minute.</p>
+
+  <ul class="rvf-points">
+    <li>Tap the stars, write a line or two, and add a photo if you like.</li>
+    <li>Honest is best, good or bad. If something wasn’t right, tell us and we’ll fix it.</li>
+    <li>We only show your review on our site if you tick the box that says we can, with your first name and last initial.</li>
+  </ul>
+
+  <div class="rvf-form">
+    <iframe id="review-form" data-tally-src="" loading="lazy" title="HerAlways review form"></iframe>
+  </div>
+
+  <p class="rvf-small">We publish every genuine review we have permission to share, including critical ones. We never pay for reviews or offer anything in return. Problems with the form? Email <strong>support@heralways.com</strong>.</p>
+</section>
+
+<script>
+/* The review form lives on Tally. REVIEW_FORM_ID is its id from tally.so/r/<id>.
+   Anything in this page's address after "?" (for example ?necklace=love-knot) is passed on to the form. */
+(function () {
+  var REVIEW_FORM_ID = 'M1A9O8';
+  var extra = window.location.search ? '&' + window.location.search.slice(1) : '';
+  var f = document.getElementById('review-form');
+  f.setAttribute('data-tally-src', 'https://tally.so/embed/' + REVIEW_FORM_ID +
+    '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1' + extra);
+  var s = document.createElement('script');
+  s.src = 'https://tally.so/widgets/embed.js';
+  s.onload = function () { if (window.Tally) Tally.loadEmbeds(); };
+  s.onerror = function () { f.src = f.getAttribute('data-tally-src'); };
+  document.body.appendChild(s);
+})();
+</script>
+
+</body>
+</html>

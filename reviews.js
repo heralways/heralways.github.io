@@ -23,10 +23,16 @@ window.HA_REVIEWS = [
   var sec = document.getElementById('reviews');
   if (!sec) return;
   var key = sec.getAttribute('data-product');
-  var list = (window.HA_REVIEWS || []).filter(function (r) { return r && r.product === key && r.text; });
+  // data-product="all" (the homepage) shows the newest reviews across every necklace.
+  var all = key === 'all';
+  var NAMES = { 'forever-love': 'Forever Love Necklace', 'custom-name': 'Custom Name Necklace',
+    'love-knot': 'Love Knot Necklace', 'infinity-love': 'Infinity Love Necklace',
+    'interlocking-hearts': 'Interlocking Hearts Necklace' };
+  var list = (window.HA_REVIEWS || []).filter(function (r) { return r && r.text && (all || r.product === key); });
   if (!list.length) return; // nothing to show yet, keep the section hidden
 
   list.sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+  var total = list.length;
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -37,7 +43,7 @@ window.HA_REVIEWS = [
 
   var rated = list.filter(function (r) { return r.rating >= 1 && r.rating <= 5; });
   var summary = sec.querySelector('.rv-summary');
-  var n = list.length;
+  var n = total;
   var s = n + (n === 1 ? ' review' : ' reviews') + ' from real HerAlways orders';
   if (rated.length) {
     var avg = rated.reduce(function (t, r) { return t + r.rating; }, 0) / rated.length;
@@ -46,6 +52,7 @@ window.HA_REVIEWS = [
   summary.textContent = s;
 
   var grid = sec.querySelector('.rv-list');
+  if (all) list = list.slice(0, 6);
   list.forEach(function (r) {
     var card = el('figure', 'rv-card');
     if (r.rating >= 1 && r.rating <= 5) {
@@ -65,7 +72,14 @@ window.HA_REVIEWS = [
       var d = new Date(r.date + 'T12:00:00');
       if (!isNaN(d)) when = ' · ' + d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
     }
-    card.appendChild(el('figcaption', 'rv-who', who + when + ' · Verified order'));
+    var cap = el('figcaption', 'rv-who', who + when + ' · Verified order');
+    if (all && NAMES[r.product]) {
+      cap.appendChild(document.createTextNode(' · '));
+      var a = el('a', null, NAMES[r.product]);
+      a.href = r.product + '-necklace.html';
+      cap.appendChild(a);
+    }
+    card.appendChild(cap);
     grid.appendChild(card);
   });
   sec.hidden = false;
