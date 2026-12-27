@@ -78,7 +78,34 @@
     });
   });
 
-  // Finish picker (silver tone / 18k gold finish): swaps the main photo, the price and the note,
+  // Gold photos: every picture with a data-gold twin follows the chosen finish, so a gold buyer never sees silver.
+  var vidOn = false; // is the product video on screen right now
+  function swapFinish(gold) {
+    function put(el, attr, val) { // remembers the silver value the first time, then switches
+      var keep = 'data-silver-' + attr;
+      if (!el.hasAttribute(keep)) el.setAttribute(keep, el.getAttribute(attr) || '');
+      var next = gold ? val : el.getAttribute(keep);
+      if (el.getAttribute(attr) !== next) el.setAttribute(attr, next); // re-setting the same src would restart a video
+    }
+    document.querySelectorAll('.pp-thumb[data-gold]').forEach(function (b) {
+      put(b, 'data-src', b.getAttribute('data-gold'));
+      put(b, 'data-alt', b.getAttribute('data-gold-alt') || '');
+      var i = b.querySelector('img');
+      if (i) i.src = b.getAttribute('data-src');
+    });
+    document.querySelectorAll('.pp-cardopt img[data-gold]').forEach(function (i) {
+      put(i, 'src', i.getAttribute('data-gold'));
+    });
+    var v = document.querySelector('video.pp-video[data-gold]');
+    if (v) {
+      put(v, 'poster', v.getAttribute('data-gold-poster'));
+      put(v, 'aria-label', v.getAttribute('data-gold-alt'));
+      put(v, 'src', v.getAttribute('data-gold'));
+      if (vidOn && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+  }
+
+  // Finish picker (silver tone / 18k gold finish): swaps the photos and video, the price and the note,
   // and remembers the choice so the Create Your Gift buttons can pass the right price to the pixel.
   var fins = document.querySelectorAll('.pp-fin');
   if (fins.length) {
@@ -108,6 +135,7 @@
       var form = btn.getAttribute('data-tally');
       if (form) document.querySelectorAll('a[href*="tally.so/r/"]').forEach(function (a) { a.href = form; });
       var gold = btn.getAttribute('data-finish') === 'gold';
+      swapFinish(gold);
       window.HA_SEL = gold ? { finish: 'gold', price: parseFloat(btn.getAttribute('data-price')) } : { finish: 'silver' };
       if (window.gtag) gtag('event', 'select_finish', { finish: gold ? 'gold' : 'silver' });
     };
@@ -127,10 +155,11 @@
   }
 
   // Video: load and play only while visible
-  var vid = document.querySelector('.pp-video');
+  var vid = document.querySelector('video.pp-video');
   if (vid && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
+        vidOn = e.isIntersecting;
         if (e.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
         else vid.pause();
       });
