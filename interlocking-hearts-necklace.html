@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 // "Create Your Gift" (goes to the order form): InitiateCheckout. Runs after the button's own onclick has saved the item.
 document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('a[href*="tally.so"]');
+  var a = e.target.closest && e.target.closest('a[href*="order.html"]');
   if (!a) return;
   var item = null; try { item = JSON.parse(localStorage.getItem('ha_item') || 'null'); } catch (x) {}
   fbq('track', 'InitiateCheckout', item ? { content_ids: [item.id], content_type: 'product', value: item.price, currency: 'USD' } : {});
@@ -214,7 +214,7 @@ document.addEventListener('click', function (e) {
       <li><strong>Free tracked shipping</strong>, straight to you or to her</li>
     </ul>
 
-    <a href="https://tally.so/r/9q1xP1" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'interlocking_hearts_necklace_page', 'necklace': 'interlocking_hearts'}); try{localStorage.setItem('ha_item', JSON.stringify({id:'interlocking_hearts', name:'Interlocking Hearts Necklace', price:79.95, t:Date.now()}))}catch(e){}">Create Your Gift</a>
+    <a href="order.html?n=interlocking-hearts" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'interlocking_hearts_necklace_page', 'necklace': 'interlocking_hearts'}); try{localStorage.setItem('ha_item', JSON.stringify({id:'interlocking_hearts', name:'Interlocking Hearts Necklace', price:79.95, t:Date.now()}))}catch(e){}">Create Your Gift</a>
     <p class="pp-next">Next: pick her card or write your own, then pay securely with PayPal.</p>
 
     <p class="pp-eta" data-eta>🚚 Free shipping · US: 5&ndash;10 business days · International: 6&ndash;15</p>
@@ -435,7 +435,7 @@ document.addEventListener('click', function (e) {
 <!-- Sticky buy bar on phones -->
 <div class="pp-sticky" id="pp-sticky" aria-hidden="true">
   <span><strong>Interlocking Hearts</strong> · $79.95</span>
-  <a href="https://tally.so/r/9q1xP1" tabindex="-1" onclick="gtag('event', 'buy_button_click', {'button_location': 'interlocking_hearts_sticky', 'necklace': 'interlocking_hearts'}); try{localStorage.setItem('ha_item', JSON.stringify({id:'interlocking_hearts', name:'Interlocking Hearts Necklace', price:79.95, t:Date.now()}))}catch(e){}">Create Your Gift</a>
+  <a href="order.html?n=interlocking-hearts" tabindex="-1" onclick="gtag('event', 'buy_button_click', {'button_location': 'interlocking_hearts_sticky', 'necklace': 'interlocking_hearts'}); try{localStorage.setItem('ha_item', JSON.stringify({id:'interlocking_hearts', name:'Interlocking Hearts Necklace', price:79.95, t:Date.now()}))}catch(e){}">Create Your Gift</a>
 </div>
 
 <footer>

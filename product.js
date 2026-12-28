@@ -132,8 +132,8 @@
         document.querySelectorAll('.pp-thumb').forEach(function (b) { b.classList.toggle('is-active', b === firstThumb); });
       }
       // Gold has its own order form, which leads to a gold-only PayPal page, so the buyer can't end up paying for silver.
-      var form = btn.getAttribute('data-tally');
-      if (form) document.querySelectorAll('a[href*="tally.so/r/"]').forEach(function (a) { a.href = form; });
+      var form = btn.getAttribute('data-order') || btn.getAttribute('data-tally');
+      if (form) document.querySelectorAll('a[href*="order.html"], a[href*="tally.so/r/"]').forEach(function (a) { a.href = form; });
       var gold = btn.getAttribute('data-finish') === 'gold';
       swapFinish(gold);
       window.HA_SEL = gold ? { finish: 'gold', price: parseFloat(btn.getAttribute('data-price')) } : { finish: 'silver' };

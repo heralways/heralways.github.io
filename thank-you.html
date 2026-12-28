@@ -92,6 +92,7 @@ document.addEventListener('click', function (e) {
 <!-- End Meta Pixel -->
 <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9F1KSRCFZW"></script>
+  <script src="order-config.js"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -115,6 +116,15 @@ document.addEventListener('click', function (e) {
         });
         if (window.fbq) fbq('track', 'Purchase', { content_ids: [item ? item.id : 'unknown'], content_type: 'product', value: value, currency: 'USD' }, { eventID: txn });
         localStorage.setItem('ha_done_' + txn, '1');
+        // Show the order number, and note on our order sheet that this buyer came back from PayPal
+        if (item && item.order) {
+          document.addEventListener('DOMContentLoaded', function () {
+            var o = document.getElementById('order-no');
+            if (o) { o.textContent = 'Your order number: ' + item.order; o.hidden = false; }
+          });
+          if (window.HA_ORDER_URL) fetch(window.HA_ORDER_URL, { method: 'POST', keepalive: true, body: new URLSearchParams({ kind: 'return', order: item.order, tx: q.get('tx') || '' }) }).catch(function () {});
+          try { sessionStorage.removeItem('ha_draft_' + item.key); } catch (e) {}
+        }
         localStorage.removeItem('ha_item');
       } catch (e) {}
     })();
@@ -128,6 +138,7 @@ document.addEventListener('click', function (e) {
     <p>
       Your purchase from <span class="highlight">HerAlways</span> has been successfully received.
     </p>
+    <p id="order-no" hidden></p>
 
     <p>
       We’re preparing your luxury necklace with care.  

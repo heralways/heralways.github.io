@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Finish Her Gift | HerAlways</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1408;--soft:#6b5a3a;--gold:#b8860b;--line:#e2d8c3;--bg:#f8f5f2;--bad:#a3271b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Montserrat,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:#000;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+header img{height:44px;width:auto;display:block}
+header a{color:#e9dcc0;font-size:14px;text-decoration:none;padding:10px 0}
+main{max-width:1040px;margin:0 auto;padding:22px 18px 56px;display:grid;gap:26px}
+.show img{width:100%;height:auto;display:block;border-radius:16px}
+.show{position:relative}
+h1{font:700 30px/1.18 'Playfair Display',Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0 0 24px;color:var(--soft)}
+fieldset{border:0;padding:0;margin:0 0 28px;min-width:0}
+legend,.lab{font:700 20px/1.3 'Playfair Display',Georgia,serif;padding:0;margin:0 0 12px;display:block}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c{position:relative;display:block;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.c img,.c .own{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
+.c .own{background:#2f2c27;display:grid;place-items:center;padding:14px}
+.c .own i{border:1px solid #b99a55;width:100%;height:100%;display:grid;place-items:center;color:#d9bd7c;font:500 19px/1.35 'EB Garamond',Georgia,serif;text-align:center}
+.c b{display:block;font-weight:500;font-size:15px;text-align:center;padding:10px 6px 12px}
+.c input,.f input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.c:hover,.f:hover{border-color:#c9a64a}
+.c:has(:checked),.f:has(:checked){border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold) inset,0 6px 18px rgba(184,134,11,.14)}
+.c:has(:focus-visible),.f:has(:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.tick{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--gold);display:none;place-items:center}
+.c:has(:checked) .tick{display:grid}
+.words{margin-top:16px}
+.words[hidden]{display:none}
+label.t{display:block;font-weight:500;margin:0 0 7px}
+textarea,input.tx{width:100%;font:400 16px/1.5 Montserrat,Arial,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px}
+textarea{min-height:128px;resize:vertical}
+textarea:focus,input.tx:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+::placeholder{color:#8b806b}
+.h{font-size:14px;color:var(--soft);margin:7px 0 0}
+.err{color:var(--bad);font-size:14px;font-weight:500;margin:8px 0 0}
+.err:empty{display:none}
+.bad{border-color:var(--bad)!important}
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.3}
+.f span{display:block;font-weight:500;font-size:15px}.f small{color:var(--soft);font-size:14px}
+.sum{background:#fff;border:1px solid #eee5d3;border-radius:16px;padding:18px 18px 20px}
+.sum dl{margin:0}.sum div.r{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:15px}
+.sum dt{color:var(--soft)}.sum dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.sum .r.tot{border-top:1px solid #eee5d3;margin-top:8px;padding-top:13px;font-size:18px}.tot dt,.tot dd{color:var(--ink);font-weight:600}
+button{width:100%;margin-top:14px;border:0;border-radius:999px;padding:18px 20px;font:600 17px/1.2 Montserrat,Arial,sans-serif;color:#1a1200;background:linear-gradient(135deg,#d4af37,#b8860b);cursor:pointer;box-shadow:0 10px 24px rgba(184,134,11,.25)}
+button:hover{filter:brightness(1.05)}button:focus-visible{outline:3px solid #1a1408;outline-offset:3px}
+.next{font-size:14px;color:var(--soft);margin:12px 2px 0;text-align:center}
+.trust{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:15px}
+.trust li{display:flex;gap:10px}.trust svg{flex:none;margin-top:3px}
+.big{aspect-ratio:1/1;border-radius:16px;background:#2f2c27;padding:5%;container-type:inline-size}
+.big[hidden],.show img[hidden]{display:none}
+.big div{border:1px solid #b99a55;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7%;overflow:hidden;text-align:center}
+.big p{margin:0;color:#f3ead8;font:400 6cqw/1.45 'EB Garamond',Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.big em{font:500 2.6cqw/1 Montserrat,Arial,sans-serif;letter-spacing:.22em;color:#c5a55c;margin-top:6%}
+.two{display:grid;gap:18px}
+.opt{font-weight:400;color:var(--soft)}
+.hp{position:absolute;left:-6000px}
+button[disabled]{opacity:.75;cursor:progress}
+.link{display:block;width:auto;margin:14px auto 0;padding:10px;background:none;box-shadow:none;color:#8a6508;text-decoration:underline;text-underline-offset:3px;font-weight:500;font-size:15px}
+.oops{background:#fff;border:1.5px solid var(--bad);border-radius:14px;padding:16px;margin-top:16px;font-size:15px}
+.oops p{margin:0}.oops a{color:#8a6508;font-weight:600}
+.oops[hidden],#ownname[hidden],#finset[hidden],#phint[hidden]{display:none}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:52px;padding-top:44px}.show{position:sticky;top:28px;align-self:start}h1{font-size:38px}}
+@media(max-width:859px){.show{display:none}#mini .big{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3109728682720162');
+fbq('init', '1628395238603057');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3109728682720162&ev=PageView&noscript=1" alt=""><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1628395238603057&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel -->
+<!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9F1KSRCFZW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9F1KSRCFZW');
+  </script>
+<script src="clarity.js" defer></script>
+</head>
+<body>
+<header><a href="/"><img src="images/logo-trim.png" alt="HerAlways" width="418" height="140"></a><a href="message-card-necklaces.html" id="back">Back to necklace</a></header>
+<main>
+<div class="show"><img id="hero" alt="" width="1000" height="1000">
+<div class="big" id="big" hidden data-clarity-mask="true"><div><p id="bigt"></p><em>HERALWAYS</em></div></div></div>
+<form id="f" novalidate>
+<h1>Finish her gift</h1><p class="sub" id="sub"></p>
+<noscript><p>This page needs JavaScript. Please email support@heralways.com and we will take your order by email.</p></noscript>
+
+<fieldset id="ownname" hidden><label class="lab" for="nk">Her name on the necklace</label>
+<input class="tx" type="text" id="nk" maxlength="11" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Emma">
+<p class="h">One name, up to 11 letters. We make it exactly as you spell it.</p><p class="err" id="e0" role="alert"></p></fieldset>
+
+<fieldset id="cardset"><legend>Which card goes in her box?</legend><div class="cards">
+<label class="c"><input type="radio" name="card" value="soulmate"><img data-k="soulmate" alt="" width="700" height="700"><b>To My Soulmate</b><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg></span></label>
+<label class="c"><input type="radio" name="card" value="wife"><img data-k="wife" alt="" width="700" height="700"><b>To My Wife</b><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg></span></label>
+<label class="c"><input type="radio" name="card" value="girlfriend"><img data-k="girlfriend" alt="" width="700" height="700"><b>To My Girlfriend</b><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg></span></label>
+<label class="c"><input type="radio" name="card" value="own"><span class="own"><i>Your words,<br>on her card</i></span><b>My own words</b><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg></span></label>
+</div><p class="err" id="e1" role="alert"></p>
+<div class="words" id="words" hidden><label class="t" for="w">Write your message</label>
+<textarea id="w" maxlength="600" placeholder="To my Emma: still my favorite part of every day. I love you more each year."></textarea>
+<p class="h"><span id="cnt"></span>We print it exactly as you type it, in the same card design. The spacing on her card may look slightly different.</p>
+<p class="err" id="e2" role="alert"></p><div id="mini"></div></div></fieldset>
+
+<fieldset id="finset"><legend>Finish</legend><div class="fin">
+<label class="f"><input type="radio" name="fin" value="silver" checked><span>Silver tone</span><small id="ps"></small></label>
+<label class="f"><input type="radio" name="fin" value="gold"><span>18k gold finish</span><small id="pg"></small></label></div>
+<p class="h">Gold is a finish, not solid gold.</p></fieldset>
+
+<fieldset><legend>Your details</legend><div class="two">
+<div><label class="t" for="bn">Your name</label><input class="tx" type="text" id="bn" autocomplete="name" maxlength="80"><p class="err" id="e4" role="alert"></p></div>
+<div><label class="t" for="em">Your email</label><input class="tx" type="email" id="em" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com"><p class="h">Only for your order updates and tracking.</p><p class="err" id="e3" role="alert"></p></div>
+<div><label class="t" for="ph">Phone <span class="opt">(optional)</span></label><input class="tx" type="tel" id="ph" autocomplete="tel" maxlength="30"><p class="h">Helps the courier reach you.</p></div>
+</div><label class="hp" aria-hidden="true">Leave this empty<input type="text" id="website" tabindex="-1" autocomplete="off"></label></fieldset>
+
+<div class="sum"><dl>
+<div class="r"><dt>Necklace</dt><dd id="s1"></dd></div><div class="r"><dt>Her card</dt><dd id="s2"></dd></div>
+<div class="r"><dt>Luxury gift box with LED light</dt><dd>Included</dd></div><div class="r"><dt>Tracked shipping</dt><dd>Free</dd></div>
+<div class="r tot"><dt>Total</dt><dd id="s3"></dd></div></dl>
+<button type="submit" id="go">Continue</button>
+<p class="next">Next: the delivery address and payment, on PayPal's secure page. Card or PayPal, no PayPal account needed.</p>
+<p class="next" id="phint"><strong>On PayPal, choose &ldquo;<span id="pfin"></span>&rdquo;</strong> under Finish.</p>
+<p class="next">Sending it straight to her? Enter her address on PayPal. We ship to the address you give there.</p></div>
+<div class="oops" id="oops" hidden role="alert"><p>We couldn't save your gift details just now, and nothing was charged. Please try again, or <a id="backup" href="#">use our backup order form</a>.</p></div>
+
+<ul class="trust"><li><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg><span id="eta"></span></li><li><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg><span>Damaged, wrong or lost in transit? We send a free replacement. <a href="returns.html" style="color:#8a6508">Details</a></span></li><li><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg><span>Questions? A real person answers at support@heralways.com</span></li></ul>
+</form></main>
+<script src="order-config.js"></script>
+<script src="order.js"></script>
+</body></html>
