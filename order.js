@@ -160,6 +160,7 @@
       if (local) write(local, 'ha_item', { id: N.id, name: N.name, price: N[g].price, finish: g, order: orderId, key: key, t: tap });
       saveDraft(); // so coming back from PayPal keeps their choices
       track('order_saved', { necklace: N.id, finish: g, card: c });
+      if (sess) write(sess, 'ha_paypal', { t: Date.now(), order: orderId }); // see cameBack()
       go('https://www.paypal.com/ncp/payment/' + N[g].pay);
     }).catch(function () {
       busy = false; $('go').disabled = false; draw();
@@ -168,7 +169,22 @@
     });
   });
   addEventListener('resize', function () { place(); if (!$('big').hidden) fit(); });
-  addEventListener('pageshow', function (e) { if (e.persisted) { busy = false; $('go').disabled = false; draw(); } }); // back button from PayPal
+  // We can't see PayPal's page, so count the people who come back from it without paying, and how long they were away.
+  // The thank-you page clears ha_item after a payment, so a buyer who paid is never counted here.
+  function cameBack() {
+    var left = sess && read(sess, 'ha_paypal'), item = local && read(local, 'ha_item');
+    if (!left) return;
+    safe(function () { sess.removeItem('ha_paypal'); });
+    if (!item || item.order !== left.order) return;
+    var secs = Math.round((Date.now() - left.t) / 1000);
+    var name = 'paypal_back_' + (secs < 15 ? 'under_15s' : secs < 60 ? 'under_1m' : secs < 300 ? 'under_5m' : 'over_5m');
+    track(name, { necklace: N.id, seconds: secs });
+    safe(function () { if (window.clarity) clarity('event', name); });
+  }
+  addEventListener('pageshow', function (e) {
+    if (e.persisted) { busy = false; $('go').disabled = false; draw(); } // back button from PayPal
+    cameBack();
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!$('big').hidden) fit(); });
   draw();
 })();
