@@ -1,4 +1,4 @@
-/* HerAlways order page: order.html?n=forever-love&f=gold
+/* HerAlways order page: order.html?n=forever-love&f=gold&c=wife (c = the card they tapped, if any)
    Saves the gift details to our Google Sheet, and only then opens PayPal for the address and payment.
    If saving fails, the customer is offered the Tally form for the same necklace and finish. */
 (function () {
@@ -65,15 +65,20 @@
 
   // Bring back what they already typed (they came back from PayPal, or refreshed)
   var d = sess && read(sess, DRAFT);
+  // Did they just tap a button on a product page? Then that tap wins over what we saved earlier.
+  var tap = last && last.id === N.id ? last.t : 0;
+  var fresh = tap ? tap !== (d && d.t) : !!(q.get('f') || q.get('c'));
   if (d) {
     orderId = d.id || '';
     if (d.card && CARDS[d.card]) f.querySelector('[name=card][value=' + d.card + ']').checked = true;
-    if (!q.get('f') && N[d.fin]) f.querySelector('[name=fin][value=' + d.fin + ']').checked = true;
+    if (!fresh && N[d.fin]) f.querySelector('[name=fin][value=' + d.fin + ']').checked = true;
     ['w', 'nk', 'bn', 'em', 'ph'].forEach(function (k) { if (d[k]) $(k).value = d[k]; });
   }
+  var tapped = q.get('c');
+  if (CARDS.hasOwnProperty(tapped) && (fresh || !val('card'))) f.querySelector('[name=card][value=' + tapped + ']').checked = true;
   if (!orderId) orderId = newId();
   function saveDraft() {
-    if (sess) write(sess, DRAFT, { id: orderId, card: val('card'), fin: finish(), w: $('w').value, nk: $('nk').value, bn: $('bn').value, em: $('em').value, ph: $('ph').value });
+    if (sess) write(sess, DRAFT, { id: orderId, t: tap, card: val('card'), fin: finish(), w: $('w').value, nk: $('nk').value, bn: $('bn').value, em: $('em').value, ph: $('ph').value });
   }
 
   var mq = matchMedia('(max-width:859px)'), home = $('big').parentNode;
@@ -151,7 +156,9 @@
       name: $('bn').value.trim(), email: $('em').value.trim(), phone: $('ph').value.trim(), website: $('website').value };
     send(data, 2).then(function () {
       // The thank-you page reads this to report the right necklace and price, and to match the payment to the order
-      if (local) write(local, 'ha_item', { id: N.id, name: N.name, price: N[g].price, finish: g, order: orderId, key: key, t: Date.now() });
+      tap = Date.now();
+      if (local) write(local, 'ha_item', { id: N.id, name: N.name, price: N[g].price, finish: g, order: orderId, key: key, t: tap });
+      saveDraft(); // so coming back from PayPal keeps their choices
       track('order_saved', { necklace: N.id, finish: g, card: c });
       go('https://www.paypal.com/ncp/payment/' + N[g].pay);
     }).catch(function () {

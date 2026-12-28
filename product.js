@@ -78,6 +78,31 @@
     });
   });
 
+  // Card pictures: tapping one opens the order page with that card already chosen.
+  var cardLinks = [], buyBtn = document.querySelector('.pp-cta[href*="order.html"]');
+  function pointCards(base) { cardLinks.forEach(function (l) { l.a.href = base + (base.indexOf('?') < 0 ? '?' : '&') + 'c=' + l.card; }); }
+  if (buyBtn) {
+    var item = (buyBtn.getAttribute('onclick') || '').match(/id:'([^']+)', name:'([^']+)', price:([\d.]+)/);
+    document.querySelectorAll('.pp-cardopt').forEach(function (fig) {
+      var pic = fig.querySelector('img'), cap = fig.querySelector('figcaption'), title = fig.querySelector('strong');
+      var m = pic && (pic.getAttribute('src') || '').match(/-(soulmate|wife|girlfriend)\.webp$/);
+      if (!m || !cap || !title || !item) return;
+      var a = document.createElement('a');
+      a.className = 'pp-cardgo';
+      a.textContent = 'Choose this card';
+      a.setAttribute('aria-label', 'Choose this card: ' + title.textContent);
+      a.addEventListener('click', function () { // same as the Create Your Gift button: remember the necklace, finish and price
+        var sel = window.HA_SEL || {};
+        if (window.gtag) gtag('event', 'buy_button_click', { button_location: item[1] + '_card', necklace: item[1], finish: sel.finish || 'silver', card: m[1] });
+        try { localStorage.setItem('ha_item', JSON.stringify(Object.assign({ id: item[1], name: item[2], price: parseFloat(item[3]), t: Date.now() }, sel))); } catch (e) {}
+      });
+      cap.appendChild(a);
+      fig.classList.add('is-link');
+      cardLinks.push({ a: a, card: m[1] });
+    });
+    pointCards(buyBtn.getAttribute('href'));
+  }
+
   // Gold photos: every picture with a data-gold twin follows the chosen finish, so a gold buyer never sees silver.
   var vidOn = false; // is the product video on screen right now
   function swapFinish(gold) {
@@ -134,6 +159,7 @@
       // Gold has its own order form, which leads to a gold-only PayPal page, so the buyer can't end up paying for silver.
       var form = btn.getAttribute('data-order') || btn.getAttribute('data-tally');
       if (form) document.querySelectorAll('a[href*="order.html"], a[href*="tally.so/r/"]').forEach(function (a) { a.href = form; });
+      if (form) pointCards(form);
       var gold = btn.getAttribute('data-finish') === 'gold';
       swapFinish(gold);
       window.HA_SEL = gold ? { finish: 'gold', price: parseFloat(btn.getAttribute('data-price')) } : { finish: 'silver' };
