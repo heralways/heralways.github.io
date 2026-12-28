@@ -99,8 +99,7 @@
     $('s2').textContent = c ? CARDS[c] : 'Not chosen yet';
     $('s3').textContent = p;
     if (!busy) $('go').textContent = 'Continue · ' + p;
-    $('phint').hidden = !(N.gold && g === 'silver'); // the silver PayPal page still asks for the finish
-    $('pfin').textContent = N.payFinish || '';
+    $('phint').hidden = true; // PayPal no longer asks for the finish
     $('backup').href = 'https://tally.so/r/' + N[g].tally;
   }
 
