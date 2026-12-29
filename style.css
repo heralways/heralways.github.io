@@ -1078,10 +1078,16 @@ footer a:hover { text-decoration: underline; }
 .pp-cardopt figcaption span { display: block; font-size: 13px; color: #777; margin-top: 2px; }
 .pp-cardopt.is-link { position: relative; transition: border-color .2s, box-shadow .2s; }
 .pp-cardopt.is-link:hover, .pp-cardopt.is-link:focus-within { border-color: #d4af37; box-shadow: 0 10px 28px rgba(0,0,0,.12); }
-.pp-cardgo { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; color: #8a6508; text-decoration: underline; text-underline-offset: 3px; }
-.pp-cardgo::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
-.pp-cardgo:focus-visible { outline: none; }
-.pp-cardgo:focus-visible::after { outline: 3px solid #8a6508; outline-offset: -3px; }
+.pp-cardgo { display: block; margin-top: 10px; padding: 11px 8px; border: 1.5px solid #b8860b; border-radius: 30px; font-size: 14px; font-weight: 600; line-height: 1.3; color: #8a6508; text-decoration: none; }
+.pp-cardgo:hover { background: #fbf6ea; }
+.pp-cardgo:focus-visible { outline: 3px solid #8a6508; outline-offset: 2px; }
+/* Tap to enlarge */
+.pp-main-wrap { position: relative; }
+.pp-main.is-zoom { cursor: zoom-in; }
+.pp-cardpic { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.pp-cardpic:focus-visible { outline: 3px solid #8a6508; outline-offset: -3px; }
+.pp-mag { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 8px 12px; border: 0; border-radius: 20px; background: rgba(255,255,255,.94); color: #1a1408; font: 500 13px/1.2 Montserrat, Arial, sans-serif; box-shadow: 0 2px 10px rgba(0,0,0,.22); cursor: zoom-in; }
+.pp-mag:focus-visible { outline: 3px solid #8a6508; outline-offset: 2px; }
 .pp-cardtext { max-width: 980px; margin: 22px auto 0; text-align: left; }
 .pp-cardtext summary { cursor: pointer; text-align: center; color: #8a6508; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .pp-cardtext-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
@@ -1093,6 +1099,8 @@ footer a:hover { text-decoration: underline; }
 @media (max-width: 700px) {
   .pp-cardopts { grid-template-columns: 1fr 1fr; gap: 12px; }
   .pp-cardopts .pp-cardopt:first-child { grid-column: 1 / -1; }
+  .pp-cardopt:not(:first-child) figcaption { padding: 12px 8px 12px; }
+  .pp-cardopt:not(:first-child) .pp-cardgo { padding: 11px 2px; font-size: 13px; white-space: nowrap; }
   .pp-cardtext-grid { grid-template-columns: 1fr; }
 }
 

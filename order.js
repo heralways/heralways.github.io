@@ -108,6 +108,42 @@
     $('backup').href = 'https://tally.so/r/' + N[g].tally;
   }
 
+  // The words on each card, for the enlarged view. Same text as "Read the full words on each card" on the product pages.
+  var LOVE = 'I love you, always', YOURS = 'Yours, always';
+  var WORDS = N.hasName ? {
+    soulmate: ['Of all the names in the world, yours is the one my heart says first. Wear it close, and whenever we’re apart, remember how deeply you are loved.', LOVE],
+    wife: ['I married the best person I know, and I would choose you all over again. Wear it close, and whenever you do, remember how deeply you are loved.', YOURS],
+    girlfriend: ['Somewhere along the way, you became my favorite person. Wear it close, and wherever you go, remember that you are loved.', LOVE]
+  } : {
+    soulmate: ['I don’t always find the right words, so I’m putting them here, where you can keep them. You are the first person I want to tell everything to. You’ve seen me at my worst and loved me anyway. Out of everyone in this world, my heart chose you, and it would choose you again and again. Wear this close to your heart, so whenever we’re apart, you’ll remember how loved you are.', LOVE],
+    wife: ['I promised you forever, and I mean it more every year. Thank you for the life we’ve built, and every hard day you made easier. You are my best friend, my safe place, the best decision I ever made. If I lived it all again, I’d still choose you. Whenever you wear this, remember that you are loved more than words could ever say.', YOURS],
+    girlfriend: ['Somewhere along the way, you became my favorite person. Your laugh, your kindness, the way you look at me: it all feels like home. I don’t say it enough, so I’m writing it down where you can keep it. I’m so grateful you’re mine, and I can’t wait for all that’s ahead. Wear this close to your heart and remember: wherever you go, you are loved.', LOVE]
+  };
+  // Tapping a card's picture chooses it and shows it large enough to read. Tapping its name only chooses it.
+  function openCard(k) {
+    if (!window.HA_ZOOM) return;
+    var ks = Object.keys(WORDS), g = finish();
+    HA_ZOOM(ks.map(function (c) {
+      return { src: img(c, g), alt: N.name + ' on the ' + CARDS[c] + ' card', title: CARDS[c], words: WORDS[c][0], sign: WORDS[c][1], goText: 'Use this card', go: function () { choose(c); } };
+    }), ks.indexOf(k));
+  }
+  function choose(k) {
+    var r = f.querySelector('[name=card][value=' + k + ']');
+    if (!r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
+  document.querySelectorAll('.c img').forEach(function (m) {
+    var lab = m.parentNode, k = m.dataset.k, wrap = document.createElement('div'), b = document.createElement('button');
+    wrap.className = 'cw'; lab.parentNode.insertBefore(wrap, lab); wrap.appendChild(lab);
+    b.type = 'button'; b.className = 'mag'; b.setAttribute('aria-label', 'Read the ' + CARDS[k] + ' card');
+    b.innerHTML = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.500 10.500L14 14"/></svg><span>Tap to read</span>';
+    wrap.appendChild(b);
+    var seat = function () { b.style.bottom = (wrap.clientHeight - m.offsetTop - m.offsetHeight + 8) + 'px'; }; // sits on the picture's lower edge
+    seat(); addEventListener('resize', seat); addEventListener('load', seat);
+    b.addEventListener('click', function () { choose(k); openCard(k); });
+    lab.querySelector('input').addEventListener('click', function (e) { if (e.detail && e.clientY < m.getBoundingClientRect().bottom) openCard(k); });
+  });
+  $('hero').addEventListener('click', function () { var c = val('card'); if (WORDS[c]) openCard(c); else if (window.HA_ZOOM) HA_ZOOM([{ src: this.getAttribute('src'), alt: this.alt }], 0); });
+
   function send(data, tries) { // resolves only when the sheet says the order is saved
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);

@@ -63,6 +63,9 @@ button:hover{filter:brightness(1.05)}button:focus-visible{outline:3px solid #1a1
 .big div{border:1px solid #b99a55;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7%;overflow:hidden;text-align:center}
 .big p{margin:0;color:#f3ead8;font:400 6cqw/1.45 'EB Garamond',Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
 .big em{font:500 2.6cqw/1 Montserrat,Arial,sans-serif;letter-spacing:.22em;color:#c5a55c;margin-top:6%}
+.cw{position:relative}.cw .c{height:100%}
+button.mag{position:absolute;z-index:2;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;width:auto;margin:0;padding:8px 12px;border-radius:20px;background:rgba(255,255,255,.94);color:var(--ink);font:500 13px/1.2 Montserrat,Arial,sans-serif;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:zoom-in}
+#hero{cursor:zoom-in}
 .two{display:grid;gap:18px}
 .opt{font-weight:400;color:var(--soft)}
 .hp{position:absolute;left:-6000px}
@@ -146,5 +149,6 @@ fbq('track', 'PageView');
 <ul class="trust"><li><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg><span id="eta"></span></li><li><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg><span>Damaged, wrong or lost in transit? We send a free replacement. <a href="returns.html" style="color:#8a6508">Details</a></span></li><li><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg><span>Questions? A real person answers at support@heralways.com</span></li></ul>
 </form></main>
 <script src="order-config.js"></script>
+<script src="zoom.js"></script>
 <script src="order.js"></script>
 </body></html>

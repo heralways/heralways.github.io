@@ -78,7 +78,32 @@
     });
   });
 
-  // Card pictures: tapping one opens the order page with that card already chosen.
+  // Tap a photo or a message card to see it full screen (zoom.js)
+  (function () { var z = document.createElement('script'); z.src = 'zoom.js'; document.head.appendChild(z); })();
+  function zoom(list, i) { if (window.HA_ZOOM) window.HA_ZOOM(list, i); }
+  var MAG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.500 10.500L14 14"/></svg>';
+  if (main) {
+    var openMain = function () {
+      var t = Array.prototype.slice.call(document.querySelectorAll('.pp-thumb')), now = 0;
+      var list = t.map(function (b, i) { if (b.classList.contains('is-active')) now = i; return { src: b.getAttribute('data-src'), alt: b.getAttribute('data-alt') || '' }; });
+      zoom(list.length ? list : [{ src: main.getAttribute('src'), alt: main.alt }], now);
+    };
+    var mb = document.createElement('button');
+    mb.type = 'button'; mb.className = 'pp-mag'; mb.innerHTML = MAG + '<span>Enlarge</span>';
+    mb.setAttribute('aria-label', 'Enlarge this photo');
+    main.parentNode.appendChild(mb);
+    mb.addEventListener('click', openMain);
+    main.addEventListener('click', openMain);
+    main.classList.add('is-zoom');
+  }
+
+  // Card pictures: tapping the picture enlarges the card so it can be read.
+  // "Choose this card" opens the order page with that card already chosen.
+  var cardWords = {}, cardZoom = [];
+  document.querySelectorAll('.pp-cardtext-grid > div').forEach(function (d) {
+    var h = d.querySelector('h3'), p = d.querySelectorAll('p');
+    if (h && p[0]) cardWords[h.textContent.trim()] = { words: p[0].textContent, sign: p[1] ? p[1].textContent : '' };
+  });
   var cardLinks = [], buyBtn = document.querySelector('.pp-cta[href*="order.html"]');
   function pointCards(base) { cardLinks.forEach(function (l) { l.a.href = base + (base.indexOf('?') < 0 ? '?' : '&') + 'c=' + l.card; }); }
   if (buyBtn) {
@@ -98,6 +123,13 @@
       });
       cap.appendChild(a);
       fig.classList.add('is-link');
+      var name = title.textContent.trim(), w = cardWords[name] || {}, n = cardZoom.length;
+      cardZoom.push(function () { return { src: pic.getAttribute('src'), alt: pic.alt, title: name, words: w.words, sign: w.sign, goText: 'Choose this card', go: function () { a.click(); } }; });
+      var pb = document.createElement('button');
+      pb.type = 'button'; pb.className = 'pp-cardpic'; pb.setAttribute('aria-label', 'Read the ' + name + ' card');
+      fig.insertBefore(pb, pic); pb.appendChild(pic);
+      pb.insertAdjacentHTML('beforeend', '<span class="pp-mag">' + MAG + '<span>Tap to read</span></span>');
+      pb.addEventListener('click', function () { zoom(cardZoom.map(function (f) { return f(); }), n); });
       cardLinks.push({ a: a, card: m[1] });
     });
     pointCards(buyBtn.getAttribute('href'));
