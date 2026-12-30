@@ -2,10 +2,11 @@
    Saves the gift details to our Google Sheet, and only then opens PayPal for the address and payment.
    If saving fails, the customer is offered the Tally form for the same necklace and finish. */
 (function () {
+  // pay = the PayPal page (with the Soulmate photo); cards = PayPal pages that show the photo of that card. A price change must be made on all of them.
   var NECKLACES = {
     'forever-love': { id: 'forever_love', name: 'Forever Love Necklace', img: 'forever', page: 'forever-love-necklace.html', eta: '5–10', payFinish: '14k White Gold Finish',
-      silver: { price: 89.95, pay: 'LV8F6DMKU4V6A', tally: 'rjOVGl', hero: 'images/hero.webp' },
-      gold: { price: 104.95, pay: '22P2CKWTS5BUG', tally: 'jeBoW6', hero: 'images/gold/forever-love-gold.webp' } },
+      silver: { price: 89.95, pay: 'LV8F6DMKU4V6A', cards: { wife: 'VCBXSAGDNJCTU', girlfriend: 'D7WTMWN8KUC56', own: 'CSENUQE6MXDR2' }, tally: 'rjOVGl', hero: 'images/hero.webp' },
+      gold: { price: 104.95, pay: '22P2CKWTS5BUG', cards: { wife: 'DE8VZWBJ5WJ8E', girlfriend: 'GKW2XA5GM53N6', own: 'KFX9W7NGD2DSA' }, tally: 'jeBoW6', hero: 'images/gold/forever-love-gold.webp' } },
     'love-knot': { id: 'love_knot', name: 'Love Knot Necklace', img: 'love-knot', page: 'love-knot-necklace.html', eta: '5–10', payFinish: '14k White Gold Finish',
       silver: { price: 109.95, pay: '9ZXXPVQ5EGR4U', tally: '2EkVzA', hero: 'images/love_knot_necklace/love_knot_box.webp' },
       gold: { price: 124.95, pay: 'JKNELSUXHU2JA', tally: 'xVdDy9', hero: 'images/gold/love-knot-gold.webp' } },
@@ -306,7 +307,7 @@
       if (sess) write(sess, 'ha_paypal', { t: Date.now(), order: orderId }); // see cameBack()
       // Tells Meta that Continue worked, for counting only (the ads still aim at InitiateCheckout). No customer details are sent.
       safe(function () { if (window.fbq) fbq('trackCustom', 'ContinueToPayPal', { content_ids: [N.id], content_type: 'product', value: N[g].price, currency: 'USD' }, { eventID: orderId }); });
-      setTimeout(function () { go('https://www.paypal.com/ncp/payment/' + N[g].pay); }, window.fbq ? 300 : 0); // a moment for the signal to leave
+      setTimeout(function () { go('https://www.paypal.com/ncp/payment/' + ((N[g].cards && N[g].cards[c]) || N[g].pay)); }, window.fbq ? 300 : 0); // a moment for the signal to leave
     }).catch(function () {
       busy = false; $('go').disabled = false; draw();
       $('oops').hidden = false; $('oops').scrollIntoView({ block: 'center' });
