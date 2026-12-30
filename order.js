@@ -1,4 +1,4 @@
-/* HerAlways order page: order.html?n=forever-love&f=gold&c=wife (c = the card they tapped, if any)
+/* HerAlways order page: order.html?n=forever-love&f=gold&c=wife (c = the card they tapped, if any; edit=1 opens that card ready to change)
    Saves the gift details to our Google Sheet, and only then opens PayPal for the address and payment.
    If saving fails, the customer is offered the Tally form for the same necklace and finish. */
 (function () {
@@ -41,6 +41,11 @@
 
   var URL_ = window.HA_ORDER_URL || '';
   if (!URL_) { location.replace('https://tally.so/r/' + N[startFin].tally); return; } // not set up yet: use the old form
+  if (!window.HA_CARD || !$('bigimg')) { // an older saved copy of the page, or a file that didn't load: fetch it fresh once, then fall back to the old form
+    if (q.get('r')) location.replace('https://tally.so/r/' + N[startFin].tally);
+    else { q.set('r', '1'); location.replace(location.pathname + '?' + q.toString()); }
+    return;
+  }
 
   function newId() {
     var a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = new Uint8Array(8), s = '';
@@ -72,34 +77,123 @@
     orderId = d.id || '';
     if (d.card && CARDS[d.card]) f.querySelector('[name=card][value=' + d.card + ']').checked = true;
     if (!fresh && N[d.fin]) f.querySelector('[name=fin][value=' + d.fin + ']').checked = true;
-    ['w', 'nk', 'bn', 'em', 'ph'].forEach(function (k) { if (d[k]) $(k).value = d[k]; });
+    ['nk', 'bn', 'em', 'ph'].forEach(function (k) { if (d[k]) $(k).value = d[k]; });
   }
   var tapped = q.get('c');
   if (CARDS.hasOwnProperty(tapped) && (fresh || !val('card'))) f.querySelector('[name=card][value=' + tapped + ']').checked = true;
   if (!orderId) orderId = newId();
   function saveDraft() {
-    if (sess) write(sess, DRAFT, { id: orderId, t: tap, card: val('card'), fin: finish(), w: $('w').value, nk: $('nk').value, bn: $('bn').value, em: $('em').value, ph: $('ph').value });
+    if (sess) write(sess, DRAFT, { id: orderId, t: tap, card: val('card'), fin: finish(), own: own, nk: $('nk').value, bn: $('bn').value, em: $('em').value, ph: $('ph').value });
   }
 
-  var mq = matchMedia('(max-width:859px)'), home = $('big').parentNode;
-  function place() { var to = mq.matches ? $('mini') : home; if ($('big').parentNode !== to) to.appendChild($('big')); }
-  function fit() { // shrink the words until they fit the card
-    var p = $('bigt'), s = 6; p.style.fontSize = s + 'cqw';
-    while (s > 2.4 && p.parentNode.scrollHeight > p.parentNode.clientHeight + 1) { s -= .2; p.style.fontSize = s + 'cqw'; }
+  // "My own words": the real card, starting from one of our messages, where every part can be changed.
+  // own = { base: which message they started from, parts: the words now on the card }. message-card.js does the drawing.
+  var KIND = N.hasName ? 'name' : 'sides', PARTS = HA_CARD.PARTS[KIND], SAMPLE = HA_CARD.SAMPLE[KIND];
+  // Where the printed card sits in each photo without words, in % of the photo: left, top, width, height
+  var SEAT = {'forever': [2.39, 2.59, 94.78, 95.25], 'forever-gold': [2.28, 2.61, 94.75, 95.0], 'love-knot': [2.44, 2.5, 94.62, 94.91], 'love-knot-gold': [1.84, 2.47, 96.57, 96.34], 'infinity': [1.98, 3.04, 94.77, 94.78], 'infinity-gold': [1.98, 3.04, 94.8, 94.81], 'interlocking': [1.85, 1.85, 95.38, 95.93], 'name': [2.87, 2.57, 94.14, 94.49], 'name-gold': [2.87, 2.95, 92.9, 93.51]};
+  var own = d && d.own && SAMPLE[d.own.base] && d.own.parts ? d.own : null, part = PARTS[0], over = [], lettered = false, sameOk = false, notice = '', edited = {};
+  function copy(o) { var c = {}; PARTS.forEach(function (x) { c[x.k] = String(o[x.k] == null ? '' : o[x.k]); }); return c; }
+  if (own) own.parts = copy(own.parts);
+  function isOurs(k) { return Object.keys(SAMPLE).some(function (c) { return SAMPLE[c][k] === own.parts[k]; }); }
+  function untouched() { return PARTS.every(function (x) { return HA_CARD.tidy(own.parts[x.k]) === HA_CARD.tidy(SAMPLE[own.base][x.k]); }); }
+  function startFrom(c) { // changes only the parts they haven't written themselves
+    if (!own) own = { base: c, parts: copy(SAMPLE[c]) };
+    else { PARTS.forEach(function (x) { if (isOurs(x.k)) own.parts[x.k] = SAMPLE[c][x.k]; }); own.base = c; }
   }
+  function problem(x) { // why this part can't be printed, or ''
+    var odd = HA_CARD.strange(own.parts[x.k]);
+    if (odd) return 'We can’t print emojis or special symbols. Please remove: ' + odd;
+    if (over.indexOf(x.k) >= 0) return 'This is too long to fit here. Please shorten it a little.';
+    return '';
+  }
+  var zones = {}, tabs = {};
+  PARTS.forEach(function (x) {
+    var z = document.createElement('button'), t = document.createElement('button');
+    z.type = t.type = 'button'; z.className = 'z'; z.setAttribute('aria-label', 'Change the words: ' + x.name); t.textContent = x.tab;
+    z.addEventListener('click', function () { pick(x, true); }); t.addEventListener('click', function () { pick(x, true); });
+    $('bigz').appendChild(z); $('tabs').appendChild(t); zones[x.k] = z; tabs[x.k] = t;
+  });
+  function seat(g) { // puts the tap areas over the words in this photo
+    var s = SEAT[N.img + (g === 'gold' ? '-gold' : '')];
+    PARTS.forEach(function (x) {
+      var b = x.box, z = zones[x.k].style;
+      z.left = s[0] + b[0] * s[2] / 1000 + '%'; z.top = s[1] + b[1] * s[3] / 1000 + '%'; z.width = b[2] * s[2] / 1000 + '%'; z.height = b[3] * s[3] / 1000 + '%';
+    });
+    return s;
+  }
+  function pick(x, typing) {
+    part = x; notice = '';
+    var w = $('w'), v = own.parts[x.k];
+    w.maxLength = x.max; w.rows = x.one ? 1 : 4; w.style.minHeight = x.one ? '54px' : ''; w.value = v; $('wl').textContent = x.name;
+    show();
+    if (!typing) return;
+    w.focus();
+    // Our title is ready to be typed over: "To My " stays and the name is selected
+    var m = x.k === 'title' && isOurs('title') && v.match(/^To My /);
+    safe(function () { w.setSelectionRange(m ? m[0].length : v.length, v.length); });
+  }
+  function show() { // the messages and highlights around the card
+    var bad = problem(part) || notice, left = part.max - $('w').value.length;
+    PARTS.forEach(function (x) {
+      var on = x === part, no = !!problem(x), blank = !HA_CARD.tidy(own.parts[x.k]);
+      [zones[x.k], tabs[x.k]].forEach(function (b) { b.setAttribute('aria-pressed', on); b.classList.toggle('no', no); });
+      zones[x.k].textContent = blank ? 'Tap to write' : '';
+    });
+    $('e2').textContent = bad; $('w').classList.toggle('bad', !!bad);
+    if (bad) $('w').setAttribute('aria-invalid', 'true'); else $('w').removeAttribute('aria-invalid');
+    $('cnt').textContent = left <= 25 ? left + ' characters left. ' : '';
+    $('wipe').textContent = $('w').value ? 'Clear' : 'Use our words';
+    document.querySelectorAll('#from button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === own.base); });
+  }
+  var turn = 0;
+  function paint() { // draws their words on the photo, exactly where they will be printed
+    var mine = ++turn, cv = $('bigcv'), g = cv.getContext('2d');
+    function now(ok) {
+      if (mine !== turn || $('big').hidden) return;
+      var px = Math.min(1400, Math.round($('big').clientWidth * Math.min(3, window.devicePixelRatio || 1))), s = seat(finish());
+      if (!px) return;
+      if (cv.width !== px) cv.width = cv.height = px;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, px);
+      g.setTransform(px * s[2] / 1e5, 0, 0, px * s[3] / 1e5, px * s[0] / 100, px * s[1] / 100);
+      over = HA_CARD.draw(g, KIND, own.parts);
+      if (!ok) over = []; // the card's lettering didn't load, so we can't judge the length: never block an order for that
+      show();
+    }
+    if (lettered) now(true);
+    HA_CARD.fonts(own.parts).then(function (ok) { lettered = ok; now(ok); });
+  }
+  document.querySelectorAll('#from button').forEach(function (b) {
+    b.addEventListener('click', function () { startFrom(b.dataset.k); sameOk = false; pick(part); draw(); saveDraft(); });
+  });
+  $('wipe').addEventListener('click', function () {
+    $('w').value = $('w').value ? '' : SAMPLE[own.base][part.k]; $('w').dispatchEvent(new Event('input', { bubbles: true })); $('w').focus();
+  });
+  $('w').addEventListener('keydown', function (e) { if (e.key === 'Enter' && part.one) e.preventDefault(); });
+  $('w').addEventListener('input', function () {
+    if (part.one && /[\r\n]/.test(this.value)) this.value = this.value.replace(/[\r\n]+/g, ' ');
+    own.parts[part.k] = this.value; sameOk = false; notice = '';
+    if (!edited[part.k]) { edited[part.k] = 1; track('edit_card_words', { part: part.k, necklace: N.id }); }
+  });
+
+  var mq = matchMedia('(max-width:859px)'), home = $('big').parentNode, lastCard = '';
+  function place() { var to = mq.matches ? $('mini') : home; if ($('big').parentNode !== to) to.appendChild($('big')); }
   function img(c, g) { return 'images/cards/' + N.img + '-' + c + (g === 'gold' ? '-gold' : '') + '.webp'; }
   function set(el, src) { if (el.getAttribute('src') !== src) el.src = src; }
   function draw() {
     place();
-    var c = val('card'), g = finish(), own = c === 'own', p = money(N[g].price), t = $('w').value.trim();
+    var c = val('card'), g = finish(), mine = c === 'own', p = money(N[g].price);
     document.querySelectorAll('.c img').forEach(function (m) { set(m, img(m.dataset.k, g)); });
-    $('words').hidden = !own; $('big').hidden = !own; $('hero').hidden = own;
-    set($('hero'), !c || own ? N[g].hero : img(c, g));
-    $('hero').alt = N.name + (c && !own ? ' on the ' + CARDS[c] + ' card' : ' in its gift box');
-    $('bigt').textContent = t || 'Your words will appear here as you type.';
-    if (own) fit();
-    var left = 600 - $('w').value.length;
-    $('cnt').textContent = left < 120 ? left + ' characters left. ' : '';
+    $('words').hidden = !mine; $('big').hidden = !mine; $('hero').hidden = mine;
+    set($('hero'), !c || mine ? N[g].hero : img(c, g));
+    $('hero').alt = N.name + (c && !mine ? ' on the ' + CARDS[c] + ' card' : ' in its gift box');
+    if (c && !mine) lastCard = c;
+    $('tweak').hidden = !c || mine;
+    if (mine) {
+      if (!own) { startFrom(lastCard || 'soulmate'); pick(part); } // the card they were looking at, ready to change
+      set($('bigimg'), 'images/cards/blank-' + N.img + (g === 'gold' ? '-gold' : '') + '.webp');
+      $('bigimg').alt = N.name + ' on the card with your words';
+      paint();
+    }
     $('s1').textContent = N.name.replace(' Necklace', '') + (N.hasName && $('nk').value.trim() ? ' “' + $('nk').value.trim() + '”' : '') + (N.gold ? (g === 'gold' ? ', 18k gold finish' : ', silver tone') : '');
     $('s2').textContent = c ? CARDS[c] : 'Not chosen yet';
     $('s3').textContent = p;
@@ -108,29 +202,31 @@
     $('backup').href = 'https://tally.so/r/' + N[g].tally;
   }
 
-  // The words on each card, for the enlarged view. Same text as "Read the full words on each card" on the product pages.
-  var LOVE = 'I love you, always', YOURS = 'Yours, always';
-  var WORDS = N.hasName ? {
-    soulmate: ['Of all the names in the world, yours is the one my heart says first. Wear it close, and whenever we’re apart, remember how deeply you are loved.', LOVE],
-    wife: ['I married the best person I know, and I would choose you all over again. Wear it close, and whenever you do, remember how deeply you are loved.', YOURS],
-    girlfriend: ['Somewhere along the way, you became my favorite person. Wear it close, and wherever you go, remember that you are loved.', LOVE]
-  } : {
-    soulmate: ['I don’t always find the right words, so I’m putting them here, where you can keep them. You are the first person I want to tell everything to. You’ve seen me at my worst and loved me anyway. Out of everyone in this world, my heart chose you, and it would choose you again and again. Wear this close to your heart, so whenever we’re apart, you’ll remember how loved you are.', LOVE],
-    wife: ['I promised you forever, and I mean it more every year. Thank you for the life we’ve built, and every hard day you made easier. You are my best friend, my safe place, the best decision I ever made. If I lived it all again, I’d still choose you. Whenever you wear this, remember that you are loved more than words could ever say.', YOURS],
-    girlfriend: ['Somewhere along the way, you became my favorite person. Your laugh, your kindness, the way you look at me: it all feels like home. I don’t say it enough, so I’m writing it down where you can keep it. I’m so grateful you’re mine, and I can’t wait for all that’s ahead. Wear this close to your heart and remember: wherever you go, you are loved.', LOVE]
-  };
+  // The words on each card, for the enlarged view (from message-card.js). Same text as "Read the full words on each card" on the product pages.
+  var WORDS = {};
+  Object.keys(SAMPLE).forEach(function (c) {
+    WORDS[c] = [PARTS.filter(function (x) { return !x.one; }).map(function (x) { return SAMPLE[c][x.k]; }).join(' '), SAMPLE[c].sign];
+  });
   // Tapping a card's picture chooses it and shows it large enough to read. Tapping its name only chooses it.
   function openCard(k) {
     if (!window.HA_ZOOM) return;
     var ks = Object.keys(WORDS), g = finish();
     HA_ZOOM(ks.map(function (c) {
-      return { src: img(c, g), alt: N.name + ' on the ' + CARDS[c] + ' card', title: CARDS[c], words: WORDS[c][0], sign: WORDS[c][1], goText: 'Use this card', go: function () { choose(c); } };
+      return { src: img(c, g), alt: N.name + ' on the ' + CARDS[c] + ' card', title: CARDS[c], words: WORDS[c][0], sign: WORDS[c][1], goText: 'Use this card', go: function () { choose(c); }, edit: function () { editCard(c); } };
     }), ks.indexOf(k));
   }
   function choose(k) {
     var r = f.querySelector('[name=card][value=' + k + ']');
     if (!r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
   }
+  function editCard(c) { // a ready card, opened as "My own words" with its words filled in
+    startFrom(c); sameOk = false; pick(PARTS[0]);
+    track('edit_ready_card', { card: c, necklace: N.id });
+    if (val('card') === 'own') { draw(); saveDraft(); } else choose('own');
+    toEditor();
+  }
+  function toEditor() { $('words').scrollIntoView({ block: 'start' }); }
+  $('tweakgo').addEventListener('click', function () { editCard(val('card')); });
   document.querySelectorAll('.c img').forEach(function (m) {
     var lab = m.parentNode, k = m.dataset.k, wrap = document.createElement('div'), b = document.createElement('button');
     wrap.className = 'cw'; lab.parentNode.insertBefore(wrap, lab); wrap.appendChild(lab);
@@ -166,7 +262,7 @@
   function warm() { if (!warmed) { warmed = true; fetch(URL_).catch(function () {}); } } // wakes the script up so saving is quick
   function clear(inp, err) { $(err).textContent = ''; $(inp).classList.remove('bad'); $(inp).removeAttribute('aria-invalid'); }
   f.addEventListener('change', function (e) { warm(); if (val('card')) $('e1').textContent = ''; if (e.target.name === 'card') track('choose_card', { card: val('card'), necklace: N.id }); draw(); saveDraft(); });
-  [['w', 'e2'], ['nk', 'e0'], ['bn', 'e4'], ['em', 'e3'], ['ph', null]].forEach(function (p) {
+  [['w', null], ['nk', 'e0'], ['bn', 'e4'], ['em', 'e3'], ['ph', null]].forEach(function (p) {
     $(p[0]).addEventListener('input', function () { if (p[1]) clear(p[0], p[1]); draw(); saveDraft(); });
   });
 
@@ -174,10 +270,19 @@
     e.preventDefault();
     if (busy) return;
     var first = null, c = val('card'), g = finish();
-    function bad(inp, err, msg) { $(err).textContent = msg; if (inp) { $(inp).classList.add('bad'); $(inp).setAttribute('aria-invalid', 'true'); } first = first || (inp ? $(inp) : $('cardset')); }
+    function bad(inp, err, msg) { $(err).textContent = msg; if (err === 'e2') notice = msg; if (inp) { $(inp).classList.add('bad'); $(inp).setAttribute('aria-invalid', 'true'); } first = first || (inp ? $(inp) : $('cardset')); }
     if (N.hasName && !$('nk').value.trim()) bad('nk', 'e0', 'Please enter the name for her necklace.');
     if (!c) bad(null, 'e1', 'Please choose a card.');
-    if (c === 'own' && !$('w').value.trim()) bad('w', 'e2', 'Please write your message, or choose a ready card.');
+    var words = '';
+    if (c === 'own') {
+      var wrong = PARTS.filter(problem)[0], body = PARTS.filter(function (x) { return !x.one; });
+      if (wrong) { pick(wrong); bad('w', 'e2', problem(wrong)); }
+      else if (!body.some(function (x) { return HA_CARD.tidy(own.parts[x.k]); })) { pick(body[0]); bad('w', 'e2', 'Please write your message, or choose a ready card.'); }
+      else if (untouched()) {
+        if (!sameOk) { bad('w', 'e2', 'You haven’t changed any words yet. Change them above, or press Continue again to keep the ' + CARDS[own.base] + ' card as it is.'); sameOk = true; }
+        else c = own.base; // they want our words: that is simply the ready card
+      } else words = HA_CARD.toText(KIND, own.parts);
+    }
     if (!$('bn').value.trim()) bad('bn', 'e4', 'Please enter your name.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('em').value.trim())) bad('em', 'e3', 'Please enter an email like you@example.com.');
     if (first) {
@@ -188,7 +293,7 @@
     busy = true; $('oops').hidden = true;
     $('go').disabled = true; $('go').textContent = 'Saving your gift…';
     saveDraft();
-    var data = { kind: 'order', order: orderId, necklace: key, finish: g, card: c, words: c === 'own' ? $('w').value.trim() : '', engrave: N.hasName ? $('nk').value.trim() : '',
+    var data = { kind: 'order', order: orderId, necklace: key, finish: g, card: c, words: words, engrave: N.hasName ? $('nk').value.trim() : '',
       name: $('bn').value.trim(), email: $('em').value.trim(), phone: $('ph').value.trim(), website: $('website').value };
     send(data, 2).then(function () {
       // The thank-you page reads this to report the right necklace and price, and to match the payment to the order
@@ -206,7 +311,7 @@
       track('order_save_failed', { necklace: N.id });
     });
   });
-  addEventListener('resize', function () { place(); if (!$('big').hidden) fit(); });
+  addEventListener('resize', function () { place(); if (!$('big').hidden) paint(); });
   // We can't see PayPal's page, so count the people who come back from it without paying, and how long they were away.
   // The thank-you page clears ha_item after a payment, so a buyer who paid is never counted here.
   function cameBack() {
@@ -223,6 +328,7 @@
     if (e.persisted) { busy = false; $('go').disabled = false; draw(); } // back button from PayPal
     cameBack();
   });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!$('big').hidden) fit(); });
+  if (own) pick(part);
+  if (q.get('edit') && SAMPLE[tapped] && fresh) { editCard(tapped); addEventListener('load', toEditor); } // from "Edit this card" on a product page
   draw();
 })();

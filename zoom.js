@@ -1,6 +1,6 @@
 /* Tap to enlarge: shows necklace photos and message cards full screen, with the card's words in large type.
    Used by the product pages (loaded by product.js) and by order.html.
-   HA_ZOOM(list, start): list = [{ src, alt, title, words, sign, goText, go }]. Only src is required. */
+   HA_ZOOM(list, start): list = [{ src, alt, title, words, sign, goText, go, edit }]. edit adds a small "Edit this card" choice. Only src is required. */
 (function () {
   var css = '.hz{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#120e08;color:#f6eedd;overflow:hidden;font-family:Montserrat,Arial,sans-serif}' +
     '.hz[open]{display:flex;flex-direction:column}.hz::backdrop{background:rgba(0,0,0,.6)}' +
@@ -12,14 +12,15 @@
     '.hz-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}' +
     '.hz-in{margin:auto;width:100%;display:flex;flex-direction:column;align-items:center}' +
     '.hz-pic{display:block;width:min(100%,calc(100vh - 150px),1000px);height:auto;cursor:zoom-in}' +
-    '.hz.is-card .hz-pic{width:min(100%,calc(100vh - 330px),700px);min-width:min(100%,330px)}' +
+    '.hz.is-card .hz-pic{width:min(100%,calc(100vh - 365px),700px);min-width:min(100%,330px)}' +
     '.hz.is-big .hz-in{width:max-content;margin:0;display:block}.hz.is-big .hz-pic{width:220vw;max-width:1500px;cursor:zoom-out}' +
     '.hz-words{max-width:640px;padding:18px 22px 6px;text-align:center}' +
     '.hz-words h2{margin:0 0 10px;font:700 22px/1.25 "Playfair Display",Georgia,serif;color:#d9b65a}' +
     '.hz-words p{margin:0;font-size:17px;line-height:1.6}.hz-words p.hz-sign{margin-top:10px;color:#d9b65a}' +
-    '.hz-foot{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px))}' +
+    '.hz-foot{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;padding:10px 14px calc(6px + env(safe-area-inset-bottom,0px))}' +
     '.hz .hz-a{flex:none;width:50px;height:50px;padding:0;border:1px solid #6b5f49;border-radius:50%;background:none;color:#f6eedd;display:grid;place-items:center}' +
-    '.hz .hz-go{flex:0 1 340px;min-height:52px;padding:12px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#d4af37,#b8860b);color:#1a1200;font-size:16px;font-weight:600}' +
+    '.hz .hz-go{flex:1 1 0;max-width:340px;min-height:52px;padding:12px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#d4af37,#b8860b);color:#1a1200;font-size:16px;font-weight:600}' +
+    '.hz .hz-edit{order:9;flex:0 0 100%;min-height:44px;padding:8px 10px;border:0;background:none;color:#f1d98c;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px}' +
     '.hz button:focus-visible{outline:3px solid #f1d98c;outline-offset:2px}.hz [hidden]{display:none!important}' +
     '.hz.is-big .hz-words{display:none}';
   var box, L = [], at = 0, back = null, oldOverflow = '';
@@ -38,13 +39,15 @@
     box.prev = el('button', 'hz-a'); box.next = el('button', 'hz-a'); box.go = el('button', 'hz-go');
     box.prev.innerHTML = arrow('M13.5 4.5L7 11l6.5 6.5'); box.next.innerHTML = arrow('M8.500 4.500L15 11l-6.500 6.500');
     box.prev.setAttribute('aria-label', 'Previous picture'); box.next.setAttribute('aria-label', 'Next picture');
-    [box.prev, box.go, box.next].forEach(function (b) { b.type = 'button'; foot.appendChild(b); });
+    box.edit = el('button', 'hz-edit', 'Add her name or edit this card');
+    [box.prev, box.go, box.next, box.edit].forEach(function (b) { b.type = 'button'; foot.appendChild(b); });
     box.appendChild(top); box.appendChild(box.body); box.appendChild(foot); document.body.appendChild(box);
 
     box.x.addEventListener('click', shut);
     box.prev.addEventListener('click', function () { show(at - 1); });
     box.next.addEventListener('click', function () { show(at + 1); });
     box.go.addEventListener('click', function () { var g = L[at].go; shut(); if (g) g(); });
+    box.edit.addEventListener('click', function () { var g = L[at].edit; shut(); if (g) g(); });
     box.addEventListener('close', done);
     box.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft' && L.length > 1) show(at - 1);
@@ -83,7 +86,7 @@
       if (p.sign) box.words.appendChild(el('p', 'hz-sign', p.sign));
     }
     box.n.textContent = 'Tap the picture to look closer';
-    box.go.hidden = !p.go; box.go.textContent = p.goText || '';
+    box.go.hidden = !p.go; box.go.textContent = p.goText || ''; box.edit.hidden = !p.edit;
     box.prev.hidden = box.next.hidden = L.length < 2;
     box.body.scrollTop = box.body.scrollLeft = 0;
   }

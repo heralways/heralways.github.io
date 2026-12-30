@@ -35,7 +35,10 @@ legend,.lab{font:700 20px/1.3 'Playfair Display',Georgia,serif;padding:0;margin:
 .c:has(:focus-visible),.f:has(:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
 .tick{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--gold);display:none;place-items:center}
 .c:has(:checked) .tick{display:grid}
-.words{margin-top:16px}
+.words{margin-top:16px;scroll-margin-top:12px}
+.tweak{margin:14px 0 0;font-size:15px;color:var(--soft)}
+.tweak[hidden]{display:none}
+.tweak button{display:inline;width:auto;margin:0;padding:10px 2px;background:none;box-shadow:none;color:#8a6508;font:600 15px/1.4 Montserrat,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .words[hidden]{display:none}
 label.t{display:block;font-weight:500;margin:0 0 7px}
 textarea,input.tx{width:100%;font:400 16px/1.5 Montserrat,Arial,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px}
@@ -58,11 +61,28 @@ button:hover{filter:brightness(1.05)}button:focus-visible{outline:3px solid #1a1
 .next{font-size:14px;color:var(--soft);margin:12px 2px 0;text-align:center}
 .trust{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:15px}
 .trust li{display:flex;gap:10px}.trust svg{flex:none;margin-top:3px}
-.big{aspect-ratio:1/1;border-radius:16px;background:#2f2c27;padding:5%;container-type:inline-size}
+.big{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#2f2c27}
 .big[hidden],.show img[hidden]{display:none}
-.big div{border:1px solid #b99a55;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7%;overflow:hidden;text-align:center}
-.big p{margin:0;color:#f3ead8;font:400 6cqw/1.45 'EB Garamond',Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
-.big em{font:500 2.6cqw/1 Montserrat,Arial,sans-serif;letter-spacing:.22em;color:#c5a55c;margin-top:6%}
+.big img,.big canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:0}
+.big canvas{mix-blend-mode:lighten;pointer-events:none} /* the necklace stays in front of the words */
+.big button.z{position:absolute;width:auto;margin:0;padding:0;background:none;box-shadow:none;border:1px dashed rgba(240,214,140,.6);border-radius:6px;color:#f3e3b8;font:500 13px/1.2 Montserrat,Arial,sans-serif;cursor:text}
+.big button.z::after{content:'';position:absolute;inset:-5px}
+.big button.z:hover{background:rgba(240,214,140,.1);filter:none}
+.big button.z[aria-pressed=true]{border:2px solid #f3cf72;background:none}
+.big button.z.no{border:2px solid #ff8f7f}
+.words .lead{margin:0 0 12px;font-size:15px}
+.from{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;font-size:14px;color:var(--soft)}
+.from button:hover,.tabs button:hover,button.wipe:hover{filter:none;border-color:#c9a64a}
+.from button,.tabs button,button.wipe{width:auto;margin:0;box-shadow:none;background:#fff;border:1.5px solid var(--line);color:var(--ink);font:500 14px/1.2 Montserrat,Arial,sans-serif;border-radius:999px;padding:11px 13px}
+.from button[aria-pressed=true],.tabs button[aria-pressed=true]{border-color:var(--gold);background:#fbf3dd}
+.from button{padding:11px 9px}.from{gap:6px 5px}
+.tabs{display:flex;gap:5px;margin:12px 0 12px}
+.tabs button{flex:1 1 auto;padding:11px 4px;font-size:13px;white-space:nowrap}
+.tabs button.no{border-color:var(--bad);color:var(--bad)}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 7px}
+.lrow label.t{margin:0}
+button.wipe{background:none;border:0;padding:10px 2px;color:#8a6508;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#w{min-height:104px}
 .cw{position:relative}.cw .c{height:100%}
 button.mag{position:absolute;z-index:2;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;width:auto;margin:0;padding:8px 12px;border-radius:20px;background:rgba(255,255,255,.94);color:var(--ink);font:500 13px/1.2 Montserrat,Arial,sans-serif;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:zoom-in}
 #hero{cursor:zoom-in}
@@ -75,7 +95,7 @@ button[disabled]{opacity:.75;cursor:progress}
 .oops p{margin:0}.oops a{color:#8a6508;font-weight:600}
 .oops[hidden],#ownname[hidden],#finset[hidden],#phint[hidden]{display:none}
 @media(min-width:860px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:52px;padding-top:44px}.show{position:sticky;top:28px;align-self:start}h1{font-size:38px}}
-@media(max-width:859px){.show{display:none}#mini .big{margin-top:16px}}
+@media(max-width:859px){.show{display:none}#mini .big{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <!-- Meta Pixel -->
@@ -105,7 +125,7 @@ fbq('track', 'PageView');
 <header><a href="/"><img src="images/logo-trim.png" alt="HerAlways" width="418" height="140"></a><a href="message-card-necklaces.html" id="back">Back to necklace</a></header>
 <main>
 <div class="show"><img id="hero" alt="" width="1000" height="1000">
-<div class="big" id="big" hidden data-clarity-mask="true"><div><p id="bigt"></p><em>HERALWAYS</em></div></div></div>
+<div class="big" id="big" hidden data-clarity-mask="true"><img id="bigimg" alt="" width="700" height="700"><canvas id="bigcv" aria-hidden="true"></canvas><div id="bigz"></div></div></div>
 <form id="f" novalidate>
 <h1>Finish her gift</h1><p class="sub" id="sub"></p>
 <noscript><p>This page needs JavaScript. Please email support@heralways.com and we will take your order by email.</p></noscript>
@@ -120,10 +140,14 @@ fbq('track', 'PageView');
 <label class="c"><input type="radio" name="card" value="girlfriend"><img data-k="girlfriend" alt="" width="700" height="700"><b>To My Girlfriend</b><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg></span></label>
 <label class="c"><input type="radio" name="card" value="own"><span class="own"><i>Your words,<br>on her card</i></span><b>My own words</b><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg></span></label>
 </div><p class="err" id="e1" role="alert"></p>
-<div class="words" id="words" hidden><label class="t" for="w">Write your message</label>
-<textarea id="w" maxlength="600" placeholder="To my Emma: still my favorite part of every day. I love you more each year."></textarea>
-<p class="h"><span id="cnt"></span>We print it exactly as you type it, in the same card design. The spacing on her card may look slightly different.</p>
-<p class="err" id="e2" role="alert"></p><div id="mini"></div></div></fieldset>
+<p class="tweak" id="tweak" hidden>Want to add her name or change a line? <button type="button" id="tweakgo">Edit this card</button></p>
+<div class="words" id="words" hidden><p class="lead"><strong>Tap any words on the card to change them.</strong> Change one line or all of it.</p>
+<div class="from" id="from" role="group" aria-label="Start from the words for"><span>Start with:</span><button type="button" data-k="soulmate">Soulmate</button><button type="button" data-k="wife">Wife</button><button type="button" data-k="girlfriend">Girlfriend</button></div>
+<div id="mini"></div><div class="tabs" id="tabs" role="group" aria-label="Part of the card"></div>
+<div class="lrow"><label class="t" for="w" id="wl">Title</label><button type="button" class="wipe" id="wipe">Clear</button></div>
+<textarea id="w" rows="3" autocomplete="off"></textarea>
+<p class="err" id="e2" role="alert"></p>
+<p class="h"><span id="cnt"></span>We print the words you type, so please check names and spelling. The spacing on her card may look slightly different.</p></div></fieldset>
 
 <fieldset id="finset"><legend>Finish</legend><div class="fin">
 <label class="f"><input type="radio" name="fin" value="silver" checked><span>Silver tone</span><small id="ps"></small></label>
@@ -149,6 +173,7 @@ fbq('track', 'PageView');
 <ul class="trust"><li><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg><span id="eta"></span></li><li><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg><span>Damaged, wrong or lost in transit? We send a free replacement. <a href="returns.html" style="color:#8a6508">Details</a></span></li><li><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg><span>Questions? A real person answers at support@heralways.com</span></li></ul>
 </form></main>
 <script src="order-config.js"></script>
-<script src="zoom.js"></script>
-<script src="order.js"></script>
+<script src="zoom.js?v=2"></script>
+<script src="message-card.js?v=2"></script>
+<script src="order.js?v=3"></script>
 </body></html>

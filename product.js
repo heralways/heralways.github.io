@@ -124,7 +124,8 @@
       cap.appendChild(a);
       fig.classList.add('is-link');
       var name = title.textContent.trim(), w = cardWords[name] || {}, n = cardZoom.length;
-      cardZoom.push(function () { return { src: pic.getAttribute('src'), alt: pic.alt, title: name, words: w.words, sign: w.sign, goText: 'Choose this card', go: function () { a.click(); } }; });
+      cardZoom.push(function () { return { src: pic.getAttribute('src'), alt: pic.alt, title: name, words: w.words, sign: w.sign, goText: 'Choose this card', go: function () { a.click(); },
+        edit: function () { var h = a.getAttribute('href'); a.setAttribute('href', h + (h.indexOf('?') < 0 ? '?' : '&') + 'edit=1'); a.click(); a.setAttribute('href', h); } }; }); // same button, but opens the card ready to change
       var pb = document.createElement('button');
       pb.type = 'button'; pb.className = 'pp-cardpic'; pb.setAttribute('aria-label', 'Read the ' + name + ' card');
       fig.insertBefore(pb, pic); pb.appendChild(pic);
