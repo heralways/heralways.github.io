@@ -197,7 +197,9 @@
       saveDraft(); // so coming back from PayPal keeps their choices
       track('order_saved', { necklace: N.id, finish: g, card: c });
       if (sess) write(sess, 'ha_paypal', { t: Date.now(), order: orderId }); // see cameBack()
-      go('https://www.paypal.com/ncp/payment/' + N[g].pay);
+      // Tells Meta that Continue worked, for counting only (the ads still aim at InitiateCheckout). No customer details are sent.
+      safe(function () { if (window.fbq) fbq('trackCustom', 'ContinueToPayPal', { content_ids: [N.id], content_type: 'product', value: N[g].price, currency: 'USD' }, { eventID: orderId }); });
+      setTimeout(function () { go('https://www.paypal.com/ncp/payment/' + N[g].pay); }, window.fbq ? 300 : 0); // a moment for the signal to leave
     }).catch(function () {
       busy = false; $('go').disabled = false; draw();
       $('oops').hidden = false; $('oops').scrollIntoView({ block: 'center' });
