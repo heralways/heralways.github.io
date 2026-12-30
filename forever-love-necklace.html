@@ -6,7 +6,7 @@
   <title>Forever Love Heart Necklace with Message Card | HerAlways</title>
   <link rel="canonical" href="https://heralways.com/forever-love-necklace.html">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -185,15 +185,22 @@ document.addEventListener('click', function (e) {
 
   <div class="pp-gallery">
     <div class="pp-main-wrap">
-      <img id="pp-main" class="pp-main" src="images/hero.webp" width="1000" height="1000" alt="Forever Love heart necklace on its message card in the open mahogany luxury gift box">
+      <div class="pp-track" id="pp-track">
+        <div class="pp-slide"><img fetchpriority="high" id="pp-main" class="pp-main" data-for="images/cards/forever-box-WHO.webp" src="images/hero.webp" width="1000" height="1000" alt="Forever Love heart necklace on its message card in the open mahogany luxury gift box"></div>
+        <div class="pp-slide pp-slide-video"><video class="pp-video" data-gold="videos/forever-love-gold.mp4" data-gold-poster="videos/forever-love-gold-poster.jpg" data-gold-alt="Hands opening the mahogany gift box to reveal the gold finish Forever Love necklace, then the necklace worn and its size guide" src="videos/forever-love.mp4" poster="videos/forever-love-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-label="Hands opening the mahogany gift box to reveal the Forever Love necklace, then the necklace worn and its size guide"></video><p>See it up close</p></div>
+      </div>
+      <script>/* Remember which card their ad showed (wife or girlfriend), so the page opens with the same card */
+      (function(){var m=/[?&](?:utm_content|for)=(wife|girlfriend|soulmate|compare)/i.exec(location.search),w=m?m[1].toLowerCase().replace('compare','girlfriend'):'';
+      try{if(w)sessionStorage.setItem('ha_for',w);else w=sessionStorage.getItem('ha_for')||''}catch(e){}
+      if(w!=='wife'&&w!=='girlfriend')return;window.HA_FOR=w;var i=document.getElementById('pp-main'),s=i.getAttribute('data-for');if(s)i.src=s.replace('WHO',w)})();</script>
     </div>
     <div class="pp-thumbs" role="list">
-      <button type="button" class="pp-thumb is-active" data-src="images/hero.webp" data-alt="Forever Love heart necklace on its message card in the open mahogany luxury gift box" aria-label="Show photo 1: in the gift box"><img src="images/hero.webp" alt="" width="1000" height="1000"></button>
-      <button type="button" class="pp-thumb" data-src="images/forever-worn.webp" data-gold="images/gold/forever-love-gold-worn.webp" data-gold-alt="The gold finish Forever Love heart necklace worn at the neckline" data-alt="The Forever Love heart necklace worn, resting at the collarbone" aria-label="Show photo 2: worn"><img src="images/forever-worn.webp" alt="" width="740" height="740" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/message.webp" data-gold="images/gold/forever-love-gold-message.webp" data-gold-alt="Gold finish Forever Love necklace on its message card in front of the gift box" data-alt="Forever Love Necklace heart pendant resting on its message card in front of the gift box" aria-label="Show photo 3: the message card"><img src="images/message.webp" alt="" width="1000" height="1000" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/forever-size.webp" data-gold="images/gold/forever-love-gold-size.webp" data-gold-alt="Size guide, gold finish: heart pendant 0.8 inch high and 0.7 inch wide, 6mm cubic zirconia, adjustable 18 to 22 inch cable chain" data-alt="Size guide: heart pendant 0.8 inch high and 0.7 inch wide, 6mm cubic zirconia, adjustable 18 to 22 inch cable chain" aria-label="Show photo 4: size guide"><img src="images/forever-size.webp" alt="" width="800" height="733" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/hand.webp" data-gold="images/gold/forever-love-gold-hand.webp" data-gold-alt="Hand holding the open gift box with the gold finish Forever Love necklace" data-alt="Hand holding the open gift box with the Forever Love heart necklace and message card" aria-label="Show photo 5: in her hand"><img src="images/hand.webp" alt="" width="1000" height="1000" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/rose.webp" data-gold="images/gold/forever-love-gold-rose.webp" data-gold-alt="Gold finish Forever Love necklace in its gift box beside a red rose" data-alt="Forever Love Necklace in its gift box beside a red rose" aria-label="Show photo 6: with a rose"><img src="images/rose.webp" alt="" width="1000" height="1000" loading="lazy"></button>
+      <button type="button" class="pp-thumb is-active" data-for="images/cards/forever-box-WHO.webp" data-src="images/hero.webp" data-alt="Forever Love heart necklace on its message card in the open mahogany luxury gift box" aria-label="Show photo 1: in the gift box"><img src="images/hero.webp" alt="" width="1000" height="1000"></button>
+      <button type="button" class="pp-thumb" data-for="images/cards/forever-WHO.webp" data-for-gold="images/cards/forever-WHO-gold.webp" data-src="images/cards/forever-soulmate.webp" data-gold="images/cards/forever-soulmate-gold.webp" data-gold-alt="Gold finish Forever Love heart necklace on the To My Soulmate message card, close enough to read" data-alt="Forever Love heart necklace on the To My Soulmate message card, close enough to read" aria-label="Show photo 2: the message card"><img src="images/cards/forever-soulmate.webp" alt="" width="700" height="700" loading="lazy"></button>
+      <button type="button" class="pp-thumb pp-thumb-video" data-video data-src="videos/forever-love-poster.jpg" data-gold="videos/forever-love-gold-poster.jpg" aria-label="Show the video"><img src="videos/forever-love-poster.jpg" alt="" width="960" height="540" loading="lazy"><svg class="pp-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.55)"/><path d="M9.800 7.800v8.400l6.600-4.200z" fill="#fff"/></svg></button>
+      <button type="button" class="pp-thumb" data-src="images/forever-worn.webp" data-gold="images/gold/forever-love-gold-worn.webp" data-gold-alt="The gold finish Forever Love heart necklace worn at the neckline" data-alt="The Forever Love heart necklace worn, resting at the collarbone" aria-label="Show photo 4: worn"><img src="images/forever-worn.webp" alt="" width="740" height="740" loading="lazy"></button>
+      <button type="button" class="pp-thumb" data-src="images/forever-size.webp" data-gold="images/gold/forever-love-gold-size.webp" data-gold-alt="Size guide, gold finish: heart pendant 0.8 inch high and 0.7 inch wide, 6mm cubic zirconia, adjustable 18 to 22 inch cable chain" data-alt="Size guide: heart pendant 0.8 inch high and 0.7 inch wide, 6mm cubic zirconia, adjustable 18 to 22 inch cable chain" aria-label="Show photo 5: size guide"><img src="images/forever-size.webp" alt="" width="800" height="733" loading="lazy"></button>
+      <button type="button" class="pp-thumb" data-for="images/cards/forever-hand-WHO.webp" data-for-gold="images/cards/forever-hand-WHO-gold.webp" data-src="images/hand.webp" data-gold="images/gold/forever-love-gold-hand.webp" data-gold-alt="Hand holding the open gift box with the gold finish Forever Love necklace" data-alt="Hand holding the open gift box with the Forever Love heart necklace and message card" aria-label="Show photo 6: in her hand"><img src="images/hand.webp" alt="" width="1000" height="1000" loading="lazy"></button>
     </div>
   </div>
 
@@ -204,10 +211,18 @@ document.addEventListener('click', function (e) {
 
     <p class="pp-price" id="pp-price">$89.95</p>
     <div class="pp-fin-pick" role="radiogroup" aria-label="Choose the finish">
-      <button type="button" class="pp-fin is-on" role="radio" aria-checked="true" data-finish="silver" data-order="order.html?n=forever-love" data-price="89.95" data-img="images/hero.webp" data-alt="Forever Love heart necklace on its message card in the open mahogany luxury gift box" data-note="14k white gold finish, silver-tone, as pictured."><img class="pp-sw" src="images/gold/forever-love-silver-swatch.webp" alt="" width="96" height="96"><span class="pp-fin-txt"><strong>Silver tone</strong><small>$89.95</small></span></button>
-      <button type="button" class="pp-fin" role="radio" aria-checked="false" data-finish="gold" data-order="order.html?n=forever-love&amp;f=gold" data-price="104.95" data-img="images/gold/forever-love-gold.webp" data-alt="Forever Love heart necklace in the 18k yellow gold finish, on its To My Soulmate card in the open mahogany luxury gift box" data-note="18k yellow gold finish (+$15). It&rsquo;s a finish, not solid gold. Your checkout is set to gold."><img class="pp-sw" src="images/gold/forever-love-gold-swatch.webp" alt="" width="96" height="96"><span class="pp-fin-txt"><strong>18k Gold finish</strong><small>$104.95</small></span></button>
+      <button type="button" class="pp-fin is-on" role="radio" aria-checked="true" data-finish="silver" data-order="order.html?n=forever-love" data-price="89.95" data-for="images/cards/forever-box-WHO.webp" data-img="images/hero.webp" data-alt="Forever Love heart necklace on its message card in the open mahogany luxury gift box" data-note="14k white gold finish, silver-tone, as pictured."><img class="pp-sw" src="images/gold/forever-love-silver-swatch.webp" alt="" width="96" height="96"><span class="pp-fin-txt"><strong>Silver tone</strong><small>$89.95</small></span></button>
+      <button type="button" class="pp-fin" role="radio" aria-checked="false" data-finish="gold" data-order="order.html?n=forever-love&amp;f=gold" data-price="104.95" data-for="images/cards/forever-box-WHO-gold.webp" data-img="images/gold/forever-love-gold.webp" data-alt="Forever Love heart necklace in the 18k yellow gold finish, on its To My Soulmate card in the open mahogany luxury gift box" data-note="18k yellow gold finish (+$15). It&rsquo;s a finish, not solid gold. Your checkout is set to gold."><img class="pp-sw" src="images/gold/forever-love-gold-swatch.webp" alt="" width="96" height="96"><span class="pp-fin-txt"><strong>18k Gold finish</strong><small>$104.95</small></span></button>
     </div>
     <p class="pp-finish" id="pp-fin-note" aria-live="polite">14k white gold finish, silver-tone, as pictured.</p>
+
+    <a href="order.html?n=forever-love" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'forever_love_necklace_page', 'necklace': 'forever_love', 'finish': (window.HA_SEL&&window.HA_SEL.finish)||'silver'}); try{localStorage.setItem('ha_item', JSON.stringify(Object.assign({id:'forever_love', name:'Forever Love Necklace', price:89.95, t:Date.now()}, window.HA_SEL||{})))}catch(e){}">Create Your Gift</a>
+    <p class="pp-next">Next: pick her card or write your own, then pay securely with PayPal.</p>
+
+    <p class="pp-eta" data-eta>🚚 Made for her, then shipped free with tracking · US: 5–10 business days · International: 6–15</p>
+    <p class="pp-xmas" id="pp-xmas" hidden></p>
+
+    <p class="pp-safe">✓ Damaged, wrong or lost in transit? We send a free replacement. <a href="returns.html">Details</a></p>
 
     <ul class="pp-includes">
       <li><strong>The heart necklace</strong>, with a sparkling 6mm cubic zirconia</li>
@@ -215,31 +230,8 @@ document.addEventListener('click', function (e) {
       <li><strong>Luxury gift box</strong> with an LED spotlight, ready to hand to her</li>
       <li><strong>Free tracked shipping</strong>, straight to you or to her</li>
     </ul>
-
-    <a href="order.html?n=forever-love" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'forever_love_necklace_page', 'necklace': 'forever_love', 'finish': (window.HA_SEL&&window.HA_SEL.finish)||'silver'}); try{localStorage.setItem('ha_item', JSON.stringify(Object.assign({id:'forever_love', name:'Forever Love Necklace', price:89.95, t:Date.now()}, window.HA_SEL||{})))}catch(e){}">Create Your Gift</a>
-    <p class="pp-next">Next: pick her card or write your own, then pay securely with PayPal.</p>
-
-    <p class="pp-eta" data-eta>🚚 Free shipping · US: 5–10 business days · International: 6–15</p>
-    <p class="pp-xmas" id="pp-xmas" hidden></p>
-
-    <p class="pp-safe">✓ Damaged, wrong or lost in transit? We send a free replacement. <a href="returns.html">Details</a></p>
   </div>
 
-</section>
-
-<!-- THE MOMENT -->
-<section class="pp-moment">
-  <div class="pp-moment-media">
-    <video class="pp-video" data-gold="videos/forever-love-gold.mp4" data-gold-poster="videos/forever-love-gold-poster.jpg" data-gold-alt="Hands opening the mahogany gift box to reveal the gold finish Forever Love necklace, then the necklace worn and its size guide" src="videos/forever-love.mp4" poster="videos/forever-love-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-label="Hands opening the mahogany gift box to reveal the Forever Love necklace, then the necklace worn and its size guide"></video>
-  </div>
-  <div class="pp-moment-text">
-    <h2>What she sees when she opens it</h2>
-    <ol class="hp-steps-plain">
-      <li><strong>The lid lifts</strong> on a deep mahogany-style box, and the light inside comes on.</li>
-      <li><strong>The heart catches the light.</strong> It rests on your card, so the first thing she sees is the necklace, and the second is your words.</li>
-      <li><strong>She reads what you wrote.</strong> The necklace is what she wears. The card is what she keeps in a drawer for years.</li>
-    </ol>
-  </div>
 </section>
 
 <!-- THE CARD -->
@@ -268,6 +260,8 @@ document.addEventListener('click', function (e) {
   </div>
   </details>
   <h3 class="pp-own">Prefer your own words?</h3>
+  <p class="pp-ownline">Start from any card and change one line, or all of it.</p>
+  <details class="pp-cardtext pp-ideas"><summary>Need ideas? Borrow a line</summary>
   <p class="pp-lead pp-lead-small">Not sure what to write? Borrow one of these:</p>
   <div class="hp-quotes">
     <blockquote>&ldquo;Still my favorite part of every day.&rdquo;</blockquote>
@@ -275,39 +269,22 @@ document.addEventListener('click', function (e) {
     <blockquote>&ldquo;For the woman who makes ordinary days feel like a gift.&rdquo;</blockquote>
   </div>
   <p><a class="hp-link" href="necklace-gift-message-for-girlfriend.html">More message ideas →</a></p>
+  </details>
 </section>
 
-<!-- MEANING + WHO FOR -->
-<section class="pp-section pp-two">
-  <div>
-    <h2>What the heart says</h2>
-    <p>The Forever Love Necklace is a heart pendant: a single polished heart with a round cubic zirconia stone set inside the outline and smaller crystals along one side. The heart is the most universally understood symbol of love, so there is nothing to explain when she opens the box. The message card carries the rest. It speaks to the steady kind of love that shows up day after day, not just on anniversaries, which is why people choose it when they want to say &ldquo;this is permanent&rdquo; without a grand gesture. Read our <a href="heart-necklace-meaning.html">heart necklace meaning guide</a> or our guide to <a href="necklace-symbols-and-their-meanings-in-love.html">necklace symbols and what they mean in love</a>.</p>
+<!-- THE MOMENT -->
+<section class="pp-moment">
+  <div class="pp-moment-media">
+    <video class="pp-video" data-gold="videos/forever-love-gold.mp4" data-gold-poster="videos/forever-love-gold-poster.jpg" data-gold-alt="Hands opening the mahogany gift box to reveal the gold finish Forever Love necklace, then the necklace worn and its size guide" src="videos/forever-love.mp4" poster="videos/forever-love-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-label="Hands opening the mahogany gift box to reveal the Forever Love necklace, then the necklace worn and its size guide"></video>
   </div>
-  <div>
-    <h2>Who it&rsquo;s for</h2>
-    <p><strong>Best for:</strong> someone who says &ldquo;I love you&rdquo; often and wants a keepsake to match. It suits birthdays, anniversaries, Christmas and just-because moments. You choose a To My Wife, To My Girlfriend or To My Soulmate card, so it works for either.</p>
-    <p><strong>Think twice if:</strong> she wears very little jewelry, you want a specific symbol such as a <a href="love-knot-necklace.html">knot</a> or <a href="infinity-love-necklace.html">infinity</a>, or you would rather put her name on it (see the <a href="custom-name-necklace.html">Custom Name Necklace</a>).</p>
-    <p>Buying for a wedding anniversary? See the <a href="anniversary-necklace-for-wife.html">anniversary necklace for your wife</a> guide.</p>
+  <div class="pp-moment-text">
+    <h2>What she sees when she opens it</h2>
+    <ol class="hp-steps-plain">
+      <li><strong>The lid lifts</strong> on a deep mahogany-style box, and the light inside comes on.</li>
+      <li><strong>The heart catches the light.</strong> It rests on your card, so the first thing she sees is the necklace, and the second is your words.</li>
+      <li><strong>She reads what you wrote.</strong> The necklace is what she wears. The card is what she keeps in a drawer for years.</li>
+    </ol>
   </div>
-</section>
-
-<!-- DETAILS -->
-<section class="pp-section">
-  <h2>Product details</h2>
-  <div class="pp-specs">
-    <table>
-      <tr><th>Pendant</th><td>Polished heart with a round-cut cubic zirconia stone set inside, and smaller crystals along the heart</td></tr>
-      <tr><th>Stone</th><td>Cubic zirconia (a lab-created stone, not a diamond), 6mm</td></tr>
-      <tr><th>Finish</th><td>14k white gold finish (silver-tone), or 18k yellow gold finish for +$15. This is a finish, not solid gold.</td></tr>
-      <tr><th>Pendant size</th><td>0.8&Prime; (20 mm) high &times; 0.7&Prime; (18 mm) wide</td></tr>
-      <tr><th>Chain</th><td>Cable chain in a matching finish, adjustable from 18&Prime; to 22&Prime; (45.7&ndash;55.9 cm)</td></tr>
-      <tr><th>Clasp</th><td>Lobster clasp</td></tr>
-      <tr><th>Message card</th><td>To My Soulmate, To My Wife or To My Girlfriend, or your own message</td></tr>
-      <tr><th>Gift box</th><td>Mahogany-style luxury gift box with an LED spotlight</td></tr>
-      <tr><th>Care</th><td>Remove when bathing. Avoid perfume and abrasives. Store in the box and wipe with a soft cloth.</td></tr>
-    </table>
-  </div>
-  <p class="pp-note">This is a <a href="message-card-necklaces.html">message card necklace</a>; see <a href="message-card-necklace-meaning.html">what that means</a>.</p>
 </section>
 
 <!-- WHY HERALWAYS (replaces the old promise grid) -->
@@ -331,6 +308,59 @@ document.addEventListener('click', function (e) {
   <p class="rv-summary"></p>
   <div class="rv-list"></div>
   <p class="rv-note">Every review here comes from a real HerAlways order, shared with the buyer&rsquo;s permission. We show the critical ones too.</p>
+</section>
+
+<!-- MORE ABOUT IT (folds open) -->
+<section class="pp-section pp-folds">
+  <details>
+    <summary><h2>Product details</h2></summary>
+    <div class="pp-fold">
+  <div class="pp-specs">
+    <table>
+      <tr><th>Pendant</th><td>Polished heart with a round-cut cubic zirconia stone set inside, and smaller crystals along the heart</td></tr>
+      <tr><th>Stone</th><td>Cubic zirconia (a lab-created stone, not a diamond), 6mm</td></tr>
+      <tr><th>Finish</th><td>14k white gold finish (silver-tone), or 18k yellow gold finish for +$15. This is a finish, not solid gold.</td></tr>
+      <tr><th>Pendant size</th><td>0.8&Prime; (20 mm) high &times; 0.7&Prime; (18 mm) wide</td></tr>
+      <tr><th>Chain</th><td>Cable chain in a matching finish, adjustable from 18&Prime; to 22&Prime; (45.7&ndash;55.9 cm)</td></tr>
+      <tr><th>Clasp</th><td>Lobster clasp</td></tr>
+      <tr><th>Message card</th><td>To My Soulmate, To My Wife or To My Girlfriend, or your own message</td></tr>
+      <tr><th>Gift box</th><td>Mahogany-style luxury gift box with an LED spotlight</td></tr>
+      <tr><th>Care</th><td>Remove when bathing. Avoid perfume and abrasives. Store in the box and wipe with a soft cloth.</td></tr>
+    </table>
+  </div>
+  <p class="pp-note">This is a <a href="message-card-necklaces.html">message card necklace</a>; see <a href="message-card-necklace-meaning.html">what that means</a>.</p>
+    </div>
+  </details>
+  <details>
+    <summary><h2>Who it&rsquo;s for</h2></summary>
+    <div class="pp-fold">
+    <p><strong>Best for:</strong> someone who says &ldquo;I love you&rdquo; often and wants a keepsake to match. It suits birthdays, anniversaries, Christmas and just-because moments. You choose a To My Wife, To My Girlfriend or To My Soulmate card, so it works for either.</p>
+    <p><strong>Think twice if:</strong> she wears very little jewelry, you want a specific symbol such as a <a href="love-knot-necklace.html">knot</a> or <a href="infinity-love-necklace.html">infinity</a>, or you would rather put her name on it (see the <a href="custom-name-necklace.html">Custom Name Necklace</a>).</p>
+    <p>Buying for a wedding anniversary? See the <a href="anniversary-necklace-for-wife.html">anniversary necklace for your wife</a> guide.</p>
+    </div>
+  </details>
+  <details>
+    <summary><h2>What the heart says</h2></summary>
+    <div class="pp-fold">
+    <p>The Forever Love Necklace is a heart pendant: a single polished heart with a round cubic zirconia stone set inside the outline and smaller crystals along one side. The heart is the most universally understood symbol of love, so there is nothing to explain when she opens the box. The message card carries the rest. It speaks to the steady kind of love that shows up day after day, not just on anniversaries, which is why people choose it when they want to say &ldquo;this is permanent&rdquo; without a grand gesture. Read our <a href="heart-necklace-meaning.html">heart necklace meaning guide</a> or our guide to <a href="necklace-symbols-and-their-meanings-in-love.html">necklace symbols and what they mean in love</a>.</p>
+    </div>
+  </details>
+  <details>
+    <summary><h2>Compare our necklaces</h2></summary>
+    <div class="pp-fold">
+  <div class="pp-specs pp-compare">
+    <table>
+      <tr><th>Necklace</th><th>What it says</th><th>Price</th></tr>
+      <tr class="current"><td>Forever Love (this one)</td><td>Love that lasts, every day</td><td>$89.95</td></tr>
+      <tr><td><a href="interlocking-hearts-necklace.html">Interlocking Hearts</a></td><td>Two hearts joined as one</td><td>$79.95</td></tr>
+      <tr><td><a href="infinity-love-necklace.html">Infinity Love</a></td><td>Love with no end</td><td>$69.95</td></tr>
+      <tr><td><a href="custom-name-necklace.html">Custom Name</a></td><td>Made just for her</td><td>$79.95</td></tr>
+      <tr><td><a href="love-knot-necklace.html">Love Knot</a></td><td>Two lives tied together</td><td>$109.95</td></tr>
+    </table>
+  </div>
+  <p class="pp-note">Still deciding? Our guide to the <a href="best-necklace-gifts-for-girlfriend.html">best necklace gifts for your girlfriend</a> explains who each one suits.</p>
+    </div>
+  </details>
 </section>
 
 <!-- FAQ -->
@@ -376,22 +406,6 @@ document.addEventListener('click', function (e) {
     <summary>How do I take care of it?</summary>
     <p>Take it off when bathing, keep it away from perfume and abrasive cleaners, and wipe it with a soft cloth. Store it in its box when she is not wearing it.</p>
   </details>
-</section>
-
-<!-- COMPARE -->
-<section class="pp-section">
-  <h2>Compare our necklaces</h2>
-  <div class="pp-specs pp-compare">
-    <table>
-      <tr><th>Necklace</th><th>What it says</th><th>Price</th></tr>
-      <tr class="current"><td>Forever Love (this one)</td><td>Love that lasts, every day</td><td>$89.95</td></tr>
-      <tr><td><a href="interlocking-hearts-necklace.html">Interlocking Hearts</a></td><td>Two hearts joined as one</td><td>$79.95</td></tr>
-      <tr><td><a href="infinity-love-necklace.html">Infinity Love</a></td><td>Love with no end</td><td>$69.95</td></tr>
-      <tr><td><a href="custom-name-necklace.html">Custom Name</a></td><td>Made just for her</td><td>$79.95</td></tr>
-      <tr><td><a href="love-knot-necklace.html">Love Knot</a></td><td>Two lives tied together</td><td>$109.95</td></tr>
-    </table>
-  </div>
-  <p class="pp-note">Still deciding? Our guide to the <a href="best-necklace-gifts-for-girlfriend.html">best necklace gifts for your girlfriend</a> explains who each one suits.</p>
 </section>
 
 <!-- MORE -->
@@ -444,7 +458,7 @@ document.addEventListener('click', function (e) {
 </footer>
 
 <script src="reviews.js" defer></script>
-<script src="product.js" defer></script>
+<script src="product.js?v=2" defer></script>
 
 </body>
 </html>

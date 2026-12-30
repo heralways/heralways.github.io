@@ -6,7 +6,7 @@
   <title>Interlocking Hearts Necklace with Message Card | HerAlways</title>
   <link rel="canonical" href="https://heralways.com/interlocking-hearts-necklace.html">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -186,16 +186,22 @@ document.addEventListener('click', function (e) {
 
   <div class="pp-gallery">
     <div class="pp-main-wrap">
-      <img id="pp-main" class="pp-main" src="images/interlocking_hearts/interlocking_hearts_box.webp" width="1000" height="1000" alt="Interlocking Hearts Necklace, one rose-gold tone and one silver tone heart, on its message card in the luxury gift box">
+      <div class="pp-track" id="pp-track">
+        <div class="pp-slide"><img fetchpriority="high" id="pp-main" class="pp-main" src="images/interlocking_hearts/interlocking_hearts_box.webp" width="1000" height="1000" alt="Interlocking Hearts Necklace, one rose-gold tone and one silver tone heart, on its message card in the luxury gift box"></div>
+        <div class="pp-slide pp-slide-video"><video class="pp-video" src="videos/interlocking-hearts.mp4" poster="videos/interlocking-hearts-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-label="Hands opening the mahogany gift box to reveal the Interlocking Hearts Necklace, then the necklace worn and its size guide"></video><p>See it up close</p></div>
+      </div>
+      <script>/* Remember which card their ad showed (wife or girlfriend), so the page opens with the same card */
+      (function(){var m=/[?&](?:utm_content|for)=(wife|girlfriend|soulmate|compare)/i.exec(location.search),w=m?m[1].toLowerCase().replace('compare','girlfriend'):'';
+      try{if(w)sessionStorage.setItem('ha_for',w);else w=sessionStorage.getItem('ha_for')||''}catch(e){}
+      if(w!=='wife'&&w!=='girlfriend')return;window.HA_FOR=w;var i=document.getElementById('pp-main'),s=i.getAttribute('data-for');if(s)i.src=s.replace('WHO',w)})();</script>
     </div>
     <div class="pp-thumbs" role="list">
       <button type="button" class="pp-thumb is-active" data-src="images/interlocking_hearts/interlocking_hearts_box.webp" data-alt="Interlocking Hearts Necklace, one rose-gold tone and one silver tone heart, on its message card in the luxury gift box" aria-label="Show photo 1: in the gift box"><img src="images/interlocking_hearts/interlocking_hearts_box.webp" alt="" width="1000" height="1000"></button>
-      <button type="button" class="pp-thumb" data-src="images/interlocking-worn.webp" data-alt="The Interlocking Hearts Necklace worn at the collarbone" aria-label="Show photo 2: worn"><img src="images/interlocking-worn.webp" alt="" width="580" height="580" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/interlocking_hearts/message.webp" data-alt="Interlocking Hearts Necklace on its message card" aria-label="Show photo 3: the message card"><img src="images/interlocking_hearts/message.webp" alt="" width="1000" height="1000" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/interlocking-size.webp" data-alt="Size guide: interlocking hearts pendant 0.6 inch (15 mm) high and 1.1 inch (28 mm) wide, adjustable 18 to 22 inch chain" aria-label="Show photo 4: size guide"><img src="images/interlocking-size.webp" alt="" width="800" height="600" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/interlocking_hearts/gift.webp" data-alt="The Interlocking Hearts Necklace gift" aria-label="Show photo 5: the gift"><img src="images/interlocking_hearts/gift.webp" alt="" width="1000" height="1000" loading="lazy"></button>
+      <button type="button" class="pp-thumb" data-for="images/cards/interlocking-WHO.webp" data-src="images/cards/interlocking-soulmate.webp" data-alt="Interlocking Hearts Necklace on the To My Soulmate message card, close enough to read" aria-label="Show photo 2: the message card"><img src="images/cards/interlocking-soulmate.webp" alt="" width="700" height="700" loading="lazy"></button>
+      <button type="button" class="pp-thumb pp-thumb-video" data-video data-src="videos/interlocking-hearts-poster.jpg" aria-label="Show the video"><img src="videos/interlocking-hearts-poster.jpg" alt="" width="960" height="540" loading="lazy"><svg class="pp-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.55)"/><path d="M9.800 7.800v8.400l6.600-4.200z" fill="#fff"/></svg></button>
+      <button type="button" class="pp-thumb" data-src="images/interlocking-worn.webp" data-alt="The Interlocking Hearts Necklace worn at the collarbone" aria-label="Show photo 4: worn"><img src="images/interlocking-worn.webp" alt="" width="580" height="580" loading="lazy"></button>
+      <button type="button" class="pp-thumb" data-src="images/interlocking-size.webp" data-alt="Size guide: interlocking hearts pendant 0.6 inch (15 mm) high and 1.1 inch (28 mm) wide, adjustable 18 to 22 inch chain" aria-label="Show photo 5: size guide"><img src="images/interlocking-size.webp" alt="" width="800" height="600" loading="lazy"></button>
       <button type="button" class="pp-thumb" data-src="images/interlocking_hearts/hand.webp" data-alt="Hand holding the Interlocking Hearts Necklace gift" aria-label="Show photo 6: in her hand"><img src="images/interlocking_hearts/hand.webp" alt="" width="1000" height="1000" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/interlocking_hearts/romantic.webp" data-alt="Interlocking Hearts Necklace as a romantic gift" aria-label="Show photo 7: romantic"><img src="images/interlocking_hearts/romantic.webp" alt="" width="1000" height="1000" loading="lazy"></button>
     </div>
   </div>
 
@@ -207,37 +213,22 @@ document.addEventListener('click', function (e) {
     <p class="pp-price">$79.95</p>
     <p class="pp-finish">Polished stainless steel with a rose gold finish: one heart rose-gold tone, one silver tone, as pictured.</p>
 
+    <a href="order.html?n=interlocking-hearts" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'interlocking_hearts_necklace_page', 'necklace': 'interlocking_hearts'}); try{localStorage.setItem('ha_item', JSON.stringify({id:'interlocking_hearts', name:'Interlocking Hearts Necklace', price:79.95, t:Date.now()}))}catch(e){}">Create Your Gift</a>
+    <p class="pp-next">Next: pick her card or write your own, then pay securely with PayPal.</p>
+
+    <p class="pp-eta" data-eta>🚚 Made for her, then shipped free with tracking · US: 5&ndash;10 business days · International: 6&ndash;15</p>
+    <p class="pp-xmas" id="pp-xmas" hidden></p>
+
+    <p class="pp-safe">✓ Damaged, wrong or lost in transit? We send a free replacement. <a href="returns.html">Details</a></p>
+
     <ul class="pp-includes">
       <li><strong>Two interlocking hearts</strong>, set with cubic zirconia crystals</li>
       <li><strong>Your choice of card:</strong> To My Soulmate, Wife or Girlfriend, or your own words</li>
       <li><strong>Luxury gift box</strong> in a mahogany style, ready to hand to her</li>
       <li><strong>Free tracked shipping</strong>, straight to you or to her</li>
     </ul>
-
-    <a href="order.html?n=interlocking-hearts" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'interlocking_hearts_necklace_page', 'necklace': 'interlocking_hearts'}); try{localStorage.setItem('ha_item', JSON.stringify({id:'interlocking_hearts', name:'Interlocking Hearts Necklace', price:79.95, t:Date.now()}))}catch(e){}">Create Your Gift</a>
-    <p class="pp-next">Next: pick her card or write your own, then pay securely with PayPal.</p>
-
-    <p class="pp-eta" data-eta>🚚 Free shipping · US: 5&ndash;10 business days · International: 6&ndash;15</p>
-    <p class="pp-xmas" id="pp-xmas" hidden></p>
-
-    <p class="pp-safe">✓ Damaged, wrong or lost in transit? We send a free replacement. <a href="returns.html">Details</a></p>
   </div>
 
-</section>
-
-<!-- THE MOMENT -->
-<section class="pp-moment">
-  <div class="pp-moment-media">
-    <video class="pp-video" src="videos/interlocking-hearts.mp4" poster="videos/interlocking-hearts-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-label="Hands opening the mahogany gift box to reveal the Interlocking Hearts Necklace, then the necklace worn and its size guide"></video>
-  </div>
-  <div class="pp-moment-text">
-    <h2>What she sees when she opens it</h2>
-    <ol class="hp-steps-plain">
-      <li><strong>The lid lifts</strong> on a deep mahogany-style box.</li>
-      <li><strong>The hearts catch the light.</strong> They rest on your card, so the first thing she sees is the necklace, and the second is your words.</li>
-      <li><strong>She reads what you wrote.</strong> The necklace is what she wears. The card is what she keeps in a drawer for years.</li>
-    </ol>
-  </div>
 </section>
 
 <!-- THE CARD -->
@@ -266,6 +257,8 @@ document.addEventListener('click', function (e) {
   </div>
   </details>
   <h3 class="pp-own">Prefer your own words?</h3>
+  <p class="pp-ownline">Start from any card and change one line, or all of it.</p>
+  <details class="pp-cardtext pp-ideas"><summary>Need ideas? Borrow a line</summary>
   <p class="pp-lead pp-lead-small">Two hearts joined is an easy idea to build a note around: mention where you met, or the moment you knew. Or borrow one of these:</p>
   <div class="hp-quotes">
     <blockquote>&ldquo;Two hearts, still perfectly linked.&rdquo;</blockquote>
@@ -273,40 +266,22 @@ document.addEventListener('click', function (e) {
     <blockquote>&ldquo;Still choosing you, every single year.&rdquo;</blockquote>
   </div>
   <p><a class="hp-link" href="necklace-gift-message-for-girlfriend.html">More message ideas →</a></p>
+  </details>
 </section>
 
-<!-- MEANING + WHO FOR -->
-<section class="pp-section pp-two">
-  <div>
-    <h2>What the hearts say</h2>
-    <p>The heart has represented love for longer than almost any other symbol, and two interlocking hearts take that a step further: two separate shapes, joined into one. It&rsquo;s the most universally understood necklace in our collection, which is exactly why it works so well for a first meaningful gift or a birthday surprise. Read the full <a href="interlocking-hearts-necklace-meaning.html">interlocking hearts necklace meaning</a>, or see how it compares in our <a href="heart-necklace-meaning.html">heart necklace meaning guide</a>.</p>
+<!-- THE MOMENT -->
+<section class="pp-moment">
+  <div class="pp-moment-media">
+    <video class="pp-video" src="videos/interlocking-hearts.mp4" poster="videos/interlocking-hearts-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-label="Hands opening the mahogany gift box to reveal the Interlocking Hearts Necklace, then the necklace worn and its size guide"></video>
   </div>
-  <div>
-    <h2>Who it&rsquo;s for</h2>
-    <p><strong>Best for:</strong> birthdays, Valentine&rsquo;s Day, Christmas and a first meaningful gift. It is the most widely understood symbol we offer, so it works whether you have been together for months or decades.</p>
-    <p><strong>Think twice if:</strong> she prefers modern or minimalist styles, or you want a symbol that signals deeper commitment. The <a href="love-knot-necklace.html">Love Knot Necklace</a> speaks more directly to that.</p>
-    <p>Some people search for this design as an intertwined hearts necklace. It is the same idea: two hearts joined as one. Buying for a wedding anniversary? See the <a href="anniversary-necklace-for-wife.html">anniversary necklace for your wife</a> guide.</p>
+  <div class="pp-moment-text">
+    <h2>What she sees when she opens it</h2>
+    <ol class="hp-steps-plain">
+      <li><strong>The lid lifts</strong> on a deep mahogany-style box.</li>
+      <li><strong>The hearts catch the light.</strong> They rest on your card, so the first thing she sees is the necklace, and the second is your words.</li>
+      <li><strong>She reads what you wrote.</strong> The necklace is what she wears. The card is what she keeps in a drawer for years.</li>
+    </ol>
   </div>
-</section>
-
-<!-- DETAILS -->
-<section class="pp-section">
-  <h2>Product details</h2>
-  <div class="pp-specs">
-    <table>
-      <tr><th>Pendant</th><td>Two interlocking hearts, each embellished with cubic zirconia crystals</td></tr>
-      <tr><th>Material</th><td>Polished stainless steel</td></tr>
-      <tr><th>Finish</th><td>Rose gold finish: one heart rose-gold tone, the other silver tone, as pictured. This is a finish, not solid gold.</td></tr>
-      <tr><th>Crystals</th><td>Cubic zirconia (lab-created, not diamonds)</td></tr>
-      <tr><th>Pendant size</th><td>0.6&Prime; (15 mm) high &times; 1.1&Prime; (28 mm) wide</td></tr>
-      <tr><th>Chain</th><td>Cable chain, adjustable from 18&Prime; to 22&Prime; (45.7&ndash;55.9 cm)</td></tr>
-      <tr><th>Clasp</th><td>Lobster clasp</td></tr>
-      <tr><th>Message card</th><td>To My Soulmate, To My Wife or To My Girlfriend, or your own message</td></tr>
-      <tr><th>Gift box</th><td>Mahogany-style luxury gift box</td></tr>
-      <tr><th>Care</th><td>Remove when bathing. Avoid perfume and abrasives. Store in the box and wipe with a soft cloth.</td></tr>
-    </table>
-  </div>
-  <p class="pp-note">This is a <a href="message-card-necklaces.html">message card necklace</a>; see <a href="message-card-necklace-meaning.html">what that means</a>.</p>
 </section>
 
 <!-- WHY HERALWAYS (replaces the old promise grid) -->
@@ -330,6 +305,60 @@ document.addEventListener('click', function (e) {
   <p class="rv-summary"></p>
   <div class="rv-list"></div>
   <p class="rv-note">Every review here comes from a real HerAlways order, shared with the buyer&rsquo;s permission. We show the critical ones too.</p>
+</section>
+
+<!-- MORE ABOUT IT (folds open) -->
+<section class="pp-section pp-folds">
+  <details>
+    <summary><h2>Product details</h2></summary>
+    <div class="pp-fold">
+  <div class="pp-specs">
+    <table>
+      <tr><th>Pendant</th><td>Two interlocking hearts, each embellished with cubic zirconia crystals</td></tr>
+      <tr><th>Material</th><td>Polished stainless steel</td></tr>
+      <tr><th>Finish</th><td>Rose gold finish: one heart rose-gold tone, the other silver tone, as pictured. This is a finish, not solid gold.</td></tr>
+      <tr><th>Crystals</th><td>Cubic zirconia (lab-created, not diamonds)</td></tr>
+      <tr><th>Pendant size</th><td>0.6&Prime; (15 mm) high &times; 1.1&Prime; (28 mm) wide</td></tr>
+      <tr><th>Chain</th><td>Cable chain, adjustable from 18&Prime; to 22&Prime; (45.7&ndash;55.9 cm)</td></tr>
+      <tr><th>Clasp</th><td>Lobster clasp</td></tr>
+      <tr><th>Message card</th><td>To My Soulmate, To My Wife or To My Girlfriend, or your own message</td></tr>
+      <tr><th>Gift box</th><td>Mahogany-style luxury gift box</td></tr>
+      <tr><th>Care</th><td>Remove when bathing. Avoid perfume and abrasives. Store in the box and wipe with a soft cloth.</td></tr>
+    </table>
+  </div>
+  <p class="pp-note">This is a <a href="message-card-necklaces.html">message card necklace</a>; see <a href="message-card-necklace-meaning.html">what that means</a>.</p>
+    </div>
+  </details>
+  <details>
+    <summary><h2>Who it&rsquo;s for</h2></summary>
+    <div class="pp-fold">
+    <p><strong>Best for:</strong> birthdays, Valentine&rsquo;s Day, Christmas and a first meaningful gift. It is the most widely understood symbol we offer, so it works whether you have been together for months or decades.</p>
+    <p><strong>Think twice if:</strong> she prefers modern or minimalist styles, or you want a symbol that signals deeper commitment. The <a href="love-knot-necklace.html">Love Knot Necklace</a> speaks more directly to that.</p>
+    <p>Some people search for this design as an intertwined hearts necklace. It is the same idea: two hearts joined as one. Buying for a wedding anniversary? See the <a href="anniversary-necklace-for-wife.html">anniversary necklace for your wife</a> guide.</p>
+    </div>
+  </details>
+  <details>
+    <summary><h2>What the hearts say</h2></summary>
+    <div class="pp-fold">
+    <p>The heart has represented love for longer than almost any other symbol, and two interlocking hearts take that a step further: two separate shapes, joined into one. It&rsquo;s the most universally understood necklace in our collection, which is exactly why it works so well for a first meaningful gift or a birthday surprise. Read the full <a href="interlocking-hearts-necklace-meaning.html">interlocking hearts necklace meaning</a>, or see how it compares in our <a href="heart-necklace-meaning.html">heart necklace meaning guide</a>.</p>
+    </div>
+  </details>
+  <details>
+    <summary><h2>Compare our necklaces</h2></summary>
+    <div class="pp-fold">
+  <div class="pp-specs pp-compare">
+    <table>
+      <tr><th>Necklace</th><th>What it says</th><th>Price</th></tr>
+      <tr><td><a href="forever-love-necklace.html">Forever Love</a></td><td>Love that lasts, every day</td><td>$89.95</td></tr>
+      <tr class="current"><td>Interlocking Hearts (this one)</td><td>Two hearts joined as one</td><td>$79.95</td></tr>
+      <tr><td><a href="infinity-love-necklace.html">Infinity Love</a></td><td>Love with no end</td><td>$69.95</td></tr>
+      <tr><td><a href="custom-name-necklace.html">Custom Name</a></td><td>Made just for her</td><td>$79.95</td></tr>
+      <tr><td><a href="love-knot-necklace.html">Love Knot</a></td><td>Two lives tied together</td><td>$109.95</td></tr>
+    </table>
+  </div>
+  <p class="pp-note">Still deciding? Our guide to the <a href="best-necklace-gifts-for-girlfriend.html">best necklace gifts for your girlfriend</a> explains who each one suits.</p>
+    </div>
+  </details>
 </section>
 
 <!-- FAQ -->
@@ -385,22 +414,6 @@ document.addEventListener('click', function (e) {
   </details>
 </section>
 
-<!-- COMPARE -->
-<section class="pp-section">
-  <h2>Compare our necklaces</h2>
-  <div class="pp-specs pp-compare">
-    <table>
-      <tr><th>Necklace</th><th>What it says</th><th>Price</th></tr>
-      <tr><td><a href="forever-love-necklace.html">Forever Love</a></td><td>Love that lasts, every day</td><td>$89.95</td></tr>
-      <tr class="current"><td>Interlocking Hearts (this one)</td><td>Two hearts joined as one</td><td>$79.95</td></tr>
-      <tr><td><a href="infinity-love-necklace.html">Infinity Love</a></td><td>Love with no end</td><td>$69.95</td></tr>
-      <tr><td><a href="custom-name-necklace.html">Custom Name</a></td><td>Made just for her</td><td>$79.95</td></tr>
-      <tr><td><a href="love-knot-necklace.html">Love Knot</a></td><td>Two lives tied together</td><td>$109.95</td></tr>
-    </table>
-  </div>
-  <p class="pp-note">Still deciding? Our guide to the <a href="best-necklace-gifts-for-girlfriend.html">best necklace gifts for your girlfriend</a> explains who each one suits.</p>
-</section>
-
 <!-- MORE -->
 <section class="pp-section">
   <h2>You may also like</h2>
@@ -451,7 +464,7 @@ document.addEventListener('click', function (e) {
 </footer>
 
 <script src="reviews.js" defer></script>
-<script src="product.js" defer></script>
+<script src="product.js?v=2" defer></script>
 
 </body>
 </html>

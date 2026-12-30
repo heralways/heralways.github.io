@@ -6,7 +6,7 @@
   <title>Infinity Necklace with Message Card for Girlfriend | HerAlways</title>
   <link rel="canonical" href="https://heralways.com/infinity-love-necklace.html">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -184,14 +184,22 @@ document.addEventListener('click', function (e) {
 
   <div class="pp-gallery">
     <div class="pp-main-wrap">
-      <img id="pp-main" class="pp-main" src="images/Infinity_love_necklace/Infinity_love_necklace_main.webp" width="1000" height="1000" alt="Infinity Love Necklace, an infinity symbol with two heart-shaped loops, on its message card in the luxury gift box">
+      <div class="pp-track" id="pp-track">
+        <div class="pp-slide"><img fetchpriority="high" id="pp-main" class="pp-main" src="images/Infinity_love_necklace/Infinity_love_necklace_main.webp" width="1000" height="1000" alt="Infinity Love Necklace, an infinity symbol with two heart-shaped loops, on its message card in the luxury gift box"></div>
+        <div class="pp-slide pp-slide-video"><video class="pp-video" data-gold="videos/infinity-love-gold.mp4" data-gold-poster="videos/infinity-love-gold-poster.jpg" data-gold-alt="The gold finish Infinity Love Necklace on its card in the open mahogany gift box, then in the hand and worn" src="videos/infinity-love.mp4" poster="videos/infinity-love-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-label="The Infinity Love Necklace on its card in the open mahogany gift box, then in the hand and worn"></video><p>See it up close</p></div>
+      </div>
+      <script>/* Remember which card their ad showed (wife or girlfriend), so the page opens with the same card */
+      (function(){var m=/[?&](?:utm_content|for)=(wife|girlfriend|soulmate|compare)/i.exec(location.search),w=m?m[1].toLowerCase().replace('compare','girlfriend'):'';
+      try{if(w)sessionStorage.setItem('ha_for',w);else w=sessionStorage.getItem('ha_for')||''}catch(e){}
+      if(w!=='wife'&&w!=='girlfriend')return;window.HA_FOR=w;var i=document.getElementById('pp-main'),s=i.getAttribute('data-for');if(s)i.src=s.replace('WHO',w)})();</script>
     </div>
     <div class="pp-thumbs" role="list">
       <button type="button" class="pp-thumb is-active" data-src="images/Infinity_love_necklace/Infinity_love_necklace_main.webp" data-alt="Infinity Love Necklace, an infinity symbol with two heart-shaped loops, on its message card in the luxury gift box" aria-label="Show photo 1: in the gift box"><img src="images/Infinity_love_necklace/Infinity_love_necklace_main.webp" alt="" width="1000" height="1000"></button>
-      <button type="button" class="pp-thumb" data-src="images/Infinity_love_necklace/message.webp" data-gold="images/gold/infinity-love-gold-message.webp" data-gold-alt="Gold finish Infinity Love Necklace on its message card in front of the gift box" data-alt="Infinity Love Necklace resting on its message card in front of the gift box" aria-label="Show photo 2: the message card"><img src="images/Infinity_love_necklace/message.webp" alt="" width="1000" height="1000" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/Infinity_love_necklace/closeup.webp" data-gold="images/gold/infinity-love-gold-closeup.webp" data-gold-alt="Close-up of the gold finish Infinity Love Necklace in its gift box" data-alt="Close-up of the Infinity Love Necklace in its open gift box" aria-label="Show photo 3: close-up"><img src="images/Infinity_love_necklace/closeup.webp" alt="" width="1000" height="1000" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/Infinity_love_necklace/dark-satin.webp" data-gold="images/gold/infinity-love-gold-dark.webp" data-gold-alt="Gold finish Infinity Love Necklace in its open gift box on dark satin" data-alt="The Infinity Love Necklace in its open gift box on dark satin" aria-label="Show photo 4: on dark satin"><img src="images/Infinity_love_necklace/dark-satin.webp" alt="" width="1000" height="1000" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/Infinity_love_necklace/romantic.webp" data-gold="images/gold/infinity-love-gold-romantic.webp" data-gold-alt="Gold finish Infinity Love Necklace standing in its open gift box" data-alt="Infinity Love Necklace as a romantic gift" aria-label="Show photo 5: romantic"><img src="images/Infinity_love_necklace/romantic.webp" alt="" width="1000" height="1000" loading="lazy"></button>
+      <button type="button" class="pp-thumb" data-for="images/cards/infinity-WHO.webp" data-for-gold="images/cards/infinity-WHO-gold.webp" data-src="images/cards/infinity-soulmate.webp" data-gold="images/cards/infinity-soulmate-gold.webp" data-gold-alt="Gold finish Infinity Love Necklace on the To My Soulmate message card, close enough to read" data-alt="Infinity Love Necklace on the To My Soulmate message card, close enough to read" aria-label="Show photo 2: the message card"><img src="images/cards/infinity-soulmate.webp" alt="" width="700" height="700" loading="lazy"></button>
+      <button type="button" class="pp-thumb pp-thumb-video" data-video data-src="videos/infinity-love-poster.jpg" data-gold="videos/infinity-love-gold-poster.jpg" aria-label="Show the video"><img src="videos/infinity-love-poster.jpg" alt="" width="960" height="540" loading="lazy"><svg class="pp-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.55)"/><path d="M9.800 7.800v8.400l6.600-4.200z" fill="#fff"/></svg></button>
+      <button type="button" class="pp-thumb" data-src="images/Infinity_love_necklace/closeup.webp" data-gold="images/gold/infinity-love-gold-closeup.webp" data-gold-alt="Close-up of the gold finish Infinity Love Necklace in its gift box" data-alt="Close-up of the Infinity Love Necklace in its open gift box" aria-label="Show photo 4: close-up"><img src="images/Infinity_love_necklace/closeup.webp" alt="" width="1000" height="1000" loading="lazy"></button>
+      <button type="button" class="pp-thumb" data-src="images/Infinity_love_necklace/dark-satin.webp" data-gold="images/gold/infinity-love-gold-dark.webp" data-gold-alt="Gold finish Infinity Love Necklace in its open gift box on dark satin" data-alt="The Infinity Love Necklace in its open gift box on dark satin" aria-label="Show photo 5: on dark satin"><img src="images/Infinity_love_necklace/dark-satin.webp" alt="" width="1000" height="1000" loading="lazy"></button>
+      <button type="button" class="pp-thumb" data-src="images/Infinity_love_necklace/romantic.webp" data-gold="images/gold/infinity-love-gold-romantic.webp" data-gold-alt="Gold finish Infinity Love Necklace standing in its open gift box" data-alt="Infinity Love Necklace as a romantic gift" aria-label="Show photo 6: romantic"><img src="images/Infinity_love_necklace/romantic.webp" alt="" width="1000" height="1000" loading="lazy"></button>
     </div>
   </div>
 
@@ -207,37 +215,22 @@ document.addEventListener('click', function (e) {
     </div>
     <p class="pp-finish" id="pp-fin-note" aria-live="polite">14k white gold finish, silver-tone, as pictured.</p>
 
+    <a href="order.html?n=infinity-love" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'infinity_love_necklace_page', 'necklace': 'infinity_love', 'finish': (window.HA_SEL&&window.HA_SEL.finish)||'silver'}); try{localStorage.setItem('ha_item', JSON.stringify(Object.assign({id:'infinity_love', name:'Infinity Love Necklace', price:69.95, t:Date.now()}, window.HA_SEL||{})))}catch(e){}">Create Your Gift</a>
+    <p class="pp-next">Next: pick her card or write your own, then pay securely with PayPal.</p>
+
+    <p class="pp-eta" data-eta>🚚 Made for her, then shipped free with tracking · US: 5&ndash;10 business days · International: 6&ndash;15</p>
+    <p class="pp-xmas" id="pp-xmas" hidden></p>
+
+    <p class="pp-safe">✓ Damaged, wrong or lost in transit? We send a free replacement. <a href="returns.html">Details</a></p>
+
     <ul class="pp-includes">
       <li><strong>The infinity pendant</strong>, its two loops shaped like hearts</li>
       <li><strong>Your choice of card:</strong> To My Soulmate, Wife or Girlfriend, or your own words</li>
       <li><strong>Luxury gift box</strong> in a mahogany style, ready to hand to her</li>
       <li><strong>Free tracked shipping</strong>, straight to you or to her</li>
     </ul>
-
-    <a href="order.html?n=infinity-love" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'infinity_love_necklace_page', 'necklace': 'infinity_love', 'finish': (window.HA_SEL&&window.HA_SEL.finish)||'silver'}); try{localStorage.setItem('ha_item', JSON.stringify(Object.assign({id:'infinity_love', name:'Infinity Love Necklace', price:69.95, t:Date.now()}, window.HA_SEL||{})))}catch(e){}">Create Your Gift</a>
-    <p class="pp-next">Next: pick her card or write your own, then pay securely with PayPal.</p>
-
-    <p class="pp-eta" data-eta>🚚 Free shipping · US: 5&ndash;10 business days · International: 6&ndash;15</p>
-    <p class="pp-xmas" id="pp-xmas" hidden></p>
-
-    <p class="pp-safe">✓ Damaged, wrong or lost in transit? We send a free replacement. <a href="returns.html">Details</a></p>
   </div>
 
-</section>
-
-<!-- THE MOMENT -->
-<section class="pp-moment">
-  <div class="pp-moment-media">
-    <video class="pp-video" data-gold="videos/infinity-love-gold.mp4" data-gold-poster="videos/infinity-love-gold-poster.jpg" data-gold-alt="The gold finish Infinity Love Necklace on its card in the open mahogany gift box, then in the hand and worn" src="videos/infinity-love.mp4" poster="videos/infinity-love-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-label="The Infinity Love Necklace on its card in the open mahogany gift box, then in the hand and worn"></video>
-  </div>
-  <div class="pp-moment-text">
-    <h2>What she sees when she opens it</h2>
-    <ol class="hp-steps-plain">
-      <li><strong>The lid lifts</strong> on a deep mahogany-style box.</li>
-      <li><strong>The infinity catches the light.</strong> It rests on your card, so the first thing she sees is the necklace, and the second is your words.</li>
-      <li><strong>She reads what you wrote.</strong> The necklace is what she wears. The card is what she keeps in a drawer for years.</li>
-    </ol>
-  </div>
 </section>
 
 <!-- THE CARD -->
@@ -266,6 +259,8 @@ document.addEventListener('click', function (e) {
   </div>
   </details>
   <h3 class="pp-own">Prefer your own words?</h3>
+  <p class="pp-ownline">Start from any card and change one line, or all of it.</p>
+  <details class="pp-cardtext pp-ideas"><summary>Need ideas? Borrow a line</summary>
   <p class="pp-lead pp-lead-small">The infinity symbol is about continuation, so a message about time or distance fits well. Borrow one of these:</p>
   <div class="hp-quotes">
     <blockquote>&ldquo;No end, no matter the miles.&rdquo;</blockquote>
@@ -273,38 +268,22 @@ document.addEventListener('click', function (e) {
     <blockquote>&ldquo;Same love, any distance.&rdquo;</blockquote>
   </div>
   <p><a class="hp-link" href="necklace-gift-message-for-girlfriend.html">More message ideas →</a></p>
+  </details>
 </section>
 
-<!-- MEANING + WHO FOR -->
-<section class="pp-section pp-two">
-  <div>
-    <h2>What the infinity says</h2>
-    <p>The infinity symbol is one of the simplest ways to say &ldquo;this doesn&rsquo;t end&rdquo;: no dramatic imagery, just a shape that loops back on itself forever. That&rsquo;s what makes it such a popular choice for long-distance couples and anniversaries alike. It doesn&rsquo;t point to one moment, it points to continuation. Our version has two heart-shaped loops, so the message of endless love comes with hearts built in. Read our <a href="infinity-necklace-meaning.html">infinity necklace meaning guide</a>.</p>
+<!-- THE MOMENT -->
+<section class="pp-moment">
+  <div class="pp-moment-media">
+    <video class="pp-video" data-gold="videos/infinity-love-gold.mp4" data-gold-poster="videos/infinity-love-gold-poster.jpg" data-gold-alt="The gold finish Infinity Love Necklace on its card in the open mahogany gift box, then in the hand and worn" src="videos/infinity-love.mp4" poster="videos/infinity-love-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-label="The Infinity Love Necklace on its card in the open mahogany gift box, then in the hand and worn"></video>
   </div>
-  <div>
-    <h2>Who it&rsquo;s for</h2>
-    <p><strong>Best for:</strong> long-distance relationships, anniversaries and anyone who prefers a simple, everyday design. At $69.95 it is also the most affordable of our five necklaces.</p>
-    <p><strong>Think twice if:</strong> you want something bold or highly personal, or a symbol that signals a specific commitment. For that, look at the <a href="love-knot-necklace.html">Love Knot</a> or <a href="custom-name-necklace.html">Custom Name</a> necklace.</p>
-    <p>Some people search for this as an endless love necklace or an infinite love necklace. It is the same symbol: love with no end.</p>
+  <div class="pp-moment-text">
+    <h2>What she sees when she opens it</h2>
+    <ol class="hp-steps-plain">
+      <li><strong>The lid lifts</strong> on a deep mahogany-style box.</li>
+      <li><strong>The infinity catches the light.</strong> It rests on your card, so the first thing she sees is the necklace, and the second is your words.</li>
+      <li><strong>She reads what you wrote.</strong> The necklace is what she wears. The card is what she keeps in a drawer for years.</li>
+    </ol>
   </div>
-</section>
-
-<!-- DETAILS -->
-<section class="pp-section">
-  <h2>Product details</h2>
-  <div class="pp-specs">
-    <table>
-      <tr><th>Pendant</th><td>An infinity symbol whose two loops are shaped like hearts, hanging on its side and hand-polished for shine</td></tr>
-      <tr><th>Finish</th><td>14k white gold finish (silver-tone), or an 18k yellow gold finish for +$15. This is a finish, not solid gold.</td></tr>
-      <tr><th>Pendant size</th><td>0.5&Prime; (1.3 cm) high &times; 1&Prime; (2.5 cm) wide</td></tr>
-      <tr><th>Chain</th><td>Cable chain, adjustable from 16&Prime; to 22&Prime; (40.6&ndash;55.9 cm)</td></tr>
-      <tr><th>Clasp</th><td>Lobster clasp</td></tr>
-      <tr><th>Message card</th><td>To My Soulmate, To My Wife or To My Girlfriend, or your own message</td></tr>
-      <tr><th>Gift box</th><td>Mahogany-style luxury gift box</td></tr>
-      <tr><th>Care</th><td>Remove when bathing. Avoid perfume and abrasives. Wipe with a soft cloth.</td></tr>
-    </table>
-  </div>
-  <p class="pp-note">This is a <a href="message-card-necklaces.html">message card necklace</a>; see <a href="message-card-necklace-meaning.html">what that means</a>.</p>
 </section>
 
 <!-- WHY HERALWAYS (replaces the old promise grid) -->
@@ -328,6 +307,58 @@ document.addEventListener('click', function (e) {
   <p class="rv-summary"></p>
   <div class="rv-list"></div>
   <p class="rv-note">Every review here comes from a real HerAlways order, shared with the buyer&rsquo;s permission. We show the critical ones too.</p>
+</section>
+
+<!-- MORE ABOUT IT (folds open) -->
+<section class="pp-section pp-folds">
+  <details>
+    <summary><h2>Product details</h2></summary>
+    <div class="pp-fold">
+  <div class="pp-specs">
+    <table>
+      <tr><th>Pendant</th><td>An infinity symbol whose two loops are shaped like hearts, hanging on its side and hand-polished for shine</td></tr>
+      <tr><th>Finish</th><td>14k white gold finish (silver-tone), or an 18k yellow gold finish for +$15. This is a finish, not solid gold.</td></tr>
+      <tr><th>Pendant size</th><td>0.5&Prime; (1.3 cm) high &times; 1&Prime; (2.5 cm) wide</td></tr>
+      <tr><th>Chain</th><td>Cable chain, adjustable from 16&Prime; to 22&Prime; (40.6&ndash;55.9 cm)</td></tr>
+      <tr><th>Clasp</th><td>Lobster clasp</td></tr>
+      <tr><th>Message card</th><td>To My Soulmate, To My Wife or To My Girlfriend, or your own message</td></tr>
+      <tr><th>Gift box</th><td>Mahogany-style luxury gift box</td></tr>
+      <tr><th>Care</th><td>Remove when bathing. Avoid perfume and abrasives. Wipe with a soft cloth.</td></tr>
+    </table>
+  </div>
+  <p class="pp-note">This is a <a href="message-card-necklaces.html">message card necklace</a>; see <a href="message-card-necklace-meaning.html">what that means</a>.</p>
+    </div>
+  </details>
+  <details>
+    <summary><h2>Who it&rsquo;s for</h2></summary>
+    <div class="pp-fold">
+    <p><strong>Best for:</strong> long-distance relationships, anniversaries and anyone who prefers a simple, everyday design. At $69.95 it is also the most affordable of our five necklaces.</p>
+    <p><strong>Think twice if:</strong> you want something bold or highly personal, or a symbol that signals a specific commitment. For that, look at the <a href="love-knot-necklace.html">Love Knot</a> or <a href="custom-name-necklace.html">Custom Name</a> necklace.</p>
+    <p>Some people search for this as an endless love necklace or an infinite love necklace. It is the same symbol: love with no end.</p>
+    </div>
+  </details>
+  <details>
+    <summary><h2>What the infinity says</h2></summary>
+    <div class="pp-fold">
+    <p>The infinity symbol is one of the simplest ways to say &ldquo;this doesn&rsquo;t end&rdquo;: no dramatic imagery, just a shape that loops back on itself forever. That&rsquo;s what makes it such a popular choice for long-distance couples and anniversaries alike. It doesn&rsquo;t point to one moment, it points to continuation. Our version has two heart-shaped loops, so the message of endless love comes with hearts built in. Read our <a href="infinity-necklace-meaning.html">infinity necklace meaning guide</a>.</p>
+    </div>
+  </details>
+  <details>
+    <summary><h2>Compare our necklaces</h2></summary>
+    <div class="pp-fold">
+  <div class="pp-specs pp-compare">
+    <table>
+      <tr><th>Necklace</th><th>What it says</th><th>Price</th></tr>
+      <tr><td><a href="forever-love-necklace.html">Forever Love</a></td><td>Love that lasts, every day</td><td>$89.95</td></tr>
+      <tr><td><a href="interlocking-hearts-necklace.html">Interlocking Hearts</a></td><td>Two hearts joined as one</td><td>$79.95</td></tr>
+      <tr class="current"><td>Infinity Love (this one)</td><td>Love with no end</td><td>$69.95</td></tr>
+      <tr><td><a href="custom-name-necklace.html">Custom Name</a></td><td>Made just for her</td><td>$79.95</td></tr>
+      <tr><td><a href="love-knot-necklace.html">Love Knot</a></td><td>Two lives tied together</td><td>$109.95</td></tr>
+    </table>
+  </div>
+  <p class="pp-note">Still deciding? Our guide to the <a href="best-necklace-gifts-for-girlfriend.html">best necklace gifts for your girlfriend</a> explains who each one suits.</p>
+    </div>
+  </details>
 </section>
 
 <!-- FAQ -->
@@ -377,22 +408,6 @@ document.addEventListener('click', function (e) {
     <summary>What if it arrives damaged or never arrives?</summary>
     <p>If it arrives damaged or incorrect, or gets stuck in transit, we send a free replacement. Because every piece is personalised, we can&rsquo;t accept change-of-mind returns. See <a href="returns.html">returns</a>.</p>
   </details>
-</section>
-
-<!-- COMPARE -->
-<section class="pp-section">
-  <h2>Compare our necklaces</h2>
-  <div class="pp-specs pp-compare">
-    <table>
-      <tr><th>Necklace</th><th>What it says</th><th>Price</th></tr>
-      <tr><td><a href="forever-love-necklace.html">Forever Love</a></td><td>Love that lasts, every day</td><td>$89.95</td></tr>
-      <tr><td><a href="interlocking-hearts-necklace.html">Interlocking Hearts</a></td><td>Two hearts joined as one</td><td>$79.95</td></tr>
-      <tr class="current"><td>Infinity Love (this one)</td><td>Love with no end</td><td>$69.95</td></tr>
-      <tr><td><a href="custom-name-necklace.html">Custom Name</a></td><td>Made just for her</td><td>$79.95</td></tr>
-      <tr><td><a href="love-knot-necklace.html">Love Knot</a></td><td>Two lives tied together</td><td>$109.95</td></tr>
-    </table>
-  </div>
-  <p class="pp-note">Still deciding? Our guide to the <a href="best-necklace-gifts-for-girlfriend.html">best necklace gifts for your girlfriend</a> explains who each one suits.</p>
 </section>
 
 <!-- MORE -->
@@ -445,7 +460,7 @@ document.addEventListener('click', function (e) {
 </footer>
 
 <script src="reviews.js" defer></script>
-<script src="product.js" defer></script>
+<script src="product.js?v=2" defer></script>
 
 </body>
 </html>

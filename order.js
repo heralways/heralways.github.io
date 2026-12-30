@@ -1,4 +1,4 @@
-/* HerAlways order page: order.html?n=forever-love&f=gold&c=wife (c = the card they tapped, if any; edit=1 opens that card ready to change)
+/* HerAlways order page: order.html?n=forever-love&f=gold&c=wife (c = the card they tapped, if any; s = the card their ad showed, only a suggestion; edit=1 opens that card ready to change)
    Saves the gift details to our Google Sheet, and only then opens PayPal for the address and payment.
    If saving fails, the customer is offered the Tally form for the same necklace and finish. */
 (function () {
@@ -81,6 +81,8 @@
   }
   var tapped = q.get('c');
   if (CARDS.hasOwnProperty(tapped) && (fresh || !val('card'))) f.querySelector('[name=card][value=' + tapped + ']').checked = true;
+  var hint = q.get('s'); // the card shown in their ad: only a suggestion, used when no card is chosen yet
+  if (CARDS.hasOwnProperty(hint) && !val('card')) f.querySelector('[name=card][value=' + hint + ']').checked = true;
   if (!orderId) orderId = newId();
   function saveDraft() {
     if (sess) write(sess, DRAFT, { id: orderId, t: tap, card: val('card'), fin: finish(), own: own, nk: $('nk').value, bn: $('bn').value, em: $('em').value, ph: $('ph').value });

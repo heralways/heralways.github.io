@@ -1,14 +1,15 @@
 /* Shared script for the product pages.
    - Delivery estimate as real dates. Most designs: 5-10 US business days.
-     Custom Name takes longer: set <body data-eta-min="6" data-eta-max="12">.
+     Custom Name takes longer: set <body data-eta-min="6" data-eta-max="12" data-make="3–5">.
    - Christmas cutoff line (US standard: ShineOn production cutoff Dec 17, we order manually, so Dec 15).
    - Valentine's Day cutoff line, worked out from the slowest delivery time (see below).
-   - Photo gallery thumbnails, product video that plays only when on screen,
+   - Photo gallery that can be swiped (photos and the video), and photos that match the card in the visitor's ad,
      and a sticky "Create Your Gift" bar on phones whenever the main button is off screen. */
 (function () {
   var body = document.body;
   var MIN = parseInt(body.getAttribute('data-eta-min') || '5', 10);
   var MAX = parseInt(body.getAttribute('data-eta-max') || '10', 10);
+  var MAKE = body.getAttribute('data-make') || '2–3'; // making time in business days, shown so the wait makes sense
 
   function addBusinessDays(d, n) {
     var x = new Date(d);
@@ -20,6 +21,7 @@
     return x;
   }
   function fmt(d) { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
+  function short(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
 
   var now = new Date();
   var y = now.getFullYear();
@@ -27,7 +29,7 @@
   var cutoff = new Date(y, 11, xday, 23, 59);
   var start = new Date(y, 10, 15);
   var from = addBusinessDays(now, MIN), to = addBusinessDays(now, MAX);
-  var etaText = '🚚 Free shipping · Order today, arrives about ' + fmt(from) + ' – ' + fmt(to) + ' (US)';
+  var etaText = '🚚 Made for her in ' + MAKE + ' business days, then shipped free with tracking · Arrives about ' + short(from) + ' – ' + short(to) + ' (US)';
   // Our range is the slow case. Before the supplier's holiday cutoff most orders still make it, so say so
   // rather than show a range that seems to contradict the Christmas line.
   if (now <= cutoff && to >= new Date(y, 11, 25)) {
@@ -66,35 +68,109 @@
     if (vx) { vx.textContent = '\uD83D\uDC9D Orders now arrive after Valentine\u2019s Day. Tell her on the day that it\u2019s on its way: the card and necklace follow.'; vx.hidden = false; }
   }
 
-  // Gallery
-  var main = document.getElementById('pp-main');
-  document.querySelectorAll('.pp-thumb').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (!main) return;
-      main.src = btn.getAttribute('data-src');
-      main.alt = btn.getAttribute('data-alt') || '';
-      document.querySelectorAll('.pp-thumb').forEach(function (b) { b.classList.remove('is-active'); });
-      btn.classList.add('is-active');
+  // Their ad showed a Wife or Girlfriend card: show that card in the photos and put it first, so the page matches the ad.
+  // The small script beside the first photo works out which card (from the ad's link) and remembers it for this visit.
+  var WHO = window.HA_FOR === 'wife' || window.HA_FOR === 'girlfriend' ? window.HA_FOR : '';
+  var WHOSE = WHO === 'wife' ? 'To My Wife' : 'To My Girlfriend';
+  var ownPhotos = false; // does this page have its gift-box photo with their card in it
+  if (WHO) {
+    var theirs = function (el, from, to) { var v = el.getAttribute(from); if (v) el.setAttribute(to, v.replace('WHO', WHO)); };
+    var named = function (el, at) { var v = el.getAttribute(at); if (v) el.setAttribute(at, v.replace('To My Soulmate', WHOSE)); };
+    document.querySelectorAll('.pp-thumb[data-for]').forEach(function (b) {
+      theirs(b, 'data-for', 'data-src'); theirs(b, 'data-for-gold', 'data-gold'); named(b, 'data-alt'); named(b, 'data-gold-alt');
+      var im = b.querySelector('img'); if (im) im.src = b.getAttribute('data-src');
     });
-  });
+    document.querySelectorAll('.pp-fin[data-for]').forEach(function (b) { theirs(b, 'data-for', 'data-img'); named(b, 'data-alt'); });
+    ownPhotos = !!document.querySelector('.pp-main[data-for]');
+    var brow = document.querySelector('.pp-eyebrow');
+    if (brow && /Soulmate, Wife or Girlfriend/.test(brow.textContent)) brow.textContent = 'With a ' + WHOSE + ' card, or your own words';
+    var opts = document.querySelector('.pp-cardopts');
+    document.querySelectorAll('.pp-cardopt').forEach(function (fig) {
+      var im = fig.querySelector('img'), note = fig.querySelector('figcaption span');
+      var is = im && (im.getAttribute('src') || '').indexOf('-' + WHO + '.webp') > 0;
+      if (ownPhotos && note && /Shown in our photos/.test(note.textContent)) note.textContent = 'For your one and only';
+      if (is) { if (ownPhotos && note) note.textContent = 'Shown in our photos'; opts.insertBefore(fig, opts.firstChild); }
+    });
+  }
+  // "Create Your Gift" suggests that card on the order page. It never replaces a card they already picked there.
+  function buyUrl(base) { return WHO && base.indexOf('order.html') >= 0 ? base + (base.indexOf('?') < 0 ? '?' : '&') + 's=' + WHO : base; }
+
+  // Gallery: a strip of photos (and the video) to swipe through. The small pictures jump to one.
+  var main = document.getElementById('pp-main'), track = document.getElementById('pp-track');
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.pp-thumb')), slides = [], at = 0, mag = null, count = null;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (track && main) {
+    var film = track.querySelector('video');
+    thumbs.forEach(function (b, i) {
+      var s;
+      if (i === 0) s = main.parentNode;
+      else if (b.hasAttribute('data-video')) s = film.parentNode;
+      else { s = document.createElement('div'); s.className = 'pp-slide'; var im = document.createElement('img'); im.className = 'pp-main is-zoom'; im.decoding = 'async'; s.appendChild(im); }
+      slides.push(s);
+    });
+    slides.forEach(function (s) { track.appendChild(s); });
+    count = document.createElement('span'); count.className = 'pp-count'; count.setAttribute('aria-hidden', 'true');
+    track.parentNode.appendChild(count);
+    fillSlides();
+    var ticking = false;
+    track.addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () { ticking = false; var i = Math.round(track.scrollLeft / (track.clientWidth || 1)); if (i !== at) mark(i); });
+    }, { passive: true });
+    window.addEventListener('resize', function () { track.scrollLeft = slides[at].offsetLeft - slides[0].offsetLeft; }); // turning the phone keeps the same photo
+    if (film) film.addEventListener('click', function () { if (film.paused) { var p = film.play(); if (p && p.catch) p.catch(function () {}); } else film.pause(); });
+  }
+  function fillSlides() { // keeps the big photos the same as the small ones (their card, and the chosen finish)
+    thumbs.forEach(function (b, i) {
+      var im = slides[i] && slides[i].querySelector('img'), src = b.getAttribute('data-src');
+      if (!im) return;
+      if (im.getAttribute('src') !== src) im.src = src;
+      im.alt = b.getAttribute('data-alt') || '';
+    });
+  }
+  function mark(i) {
+    at = Math.max(0, Math.min(thumbs.length - 1, i));
+    thumbs.forEach(function (b, n) { b.classList.toggle('is-active', n === at); if (n === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (count) count.textContent = (at + 1) + ' / ' + thumbs.length;
+    if (mag && thumbs[at]) {
+      mag.hidden = thumbs[at].hasAttribute('data-video');
+      var card = /images\/cards\/[a-z-]+-(soulmate|wife|girlfriend)(-gold)?\.webp$/.test(thumbs[at].getAttribute('data-src') || '') && !/-(box|hand)-/.test(thumbs[at].getAttribute('data-src'));
+      mag.lastChild.textContent = card ? 'Tap to read' : 'Enlarge';
+      mag.setAttribute('aria-label', card ? 'Read the card' : 'Enlarge this photo');
+    }
+  }
+  function goTo(i, now) {
+    if (!track) return;
+    if (track.scrollTo && 'scrollBehavior' in document.documentElement.style) track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: now || calm ? 'auto' : 'smooth' });
+    else track.scrollLeft = slides[i].offsetLeft - slides[0].offsetLeft;
+    if (now) mark(i);
+  }
+  thumbs.forEach(function (b, i) { b.addEventListener('click', function () { goTo(i); }); });
 
   // Tap a photo or a message card to see it full screen (zoom.js)
-  (function () { var z = document.createElement('script'); z.src = 'zoom.js'; document.head.appendChild(z); })();
+  (function () { var z = document.createElement('script'); z.src = 'zoom.js?v=2'; document.head.appendChild(z); })();
   function zoom(list, i) { if (window.HA_ZOOM) window.HA_ZOOM(list, i); }
   var MAG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.500 10.500L14 14"/></svg>';
   if (main) {
     var openMain = function () {
-      var t = Array.prototype.slice.call(document.querySelectorAll('.pp-thumb')), now = 0;
-      var list = t.map(function (b, i) { if (b.classList.contains('is-active')) now = i; return { src: b.getAttribute('data-src'), alt: b.getAttribute('data-alt') || '' }; });
+      var now = 0, list = [], cards = cardZoom.map(function (f) { return f(); });
+      thumbs.forEach(function (b, i) {
+        if (b.hasAttribute('data-video')) return;
+        if (i === at) now = list.length;
+        var src = b.getAttribute('data-src'), card = cards.filter(function (c) { return c.src === src; })[0]; // a message card opens with its words in large type
+        list.push(card || { src: src, alt: b.getAttribute('data-alt') || '' });
+      });
       zoom(list.length ? list : [{ src: main.getAttribute('src'), alt: main.alt }], now);
     };
     var mb = document.createElement('button');
     mb.type = 'button'; mb.className = 'pp-mag'; mb.innerHTML = MAG + '<span>Enlarge</span>';
     mb.setAttribute('aria-label', 'Enlarge this photo');
-    main.parentNode.appendChild(mb);
+    main.closest('.pp-main-wrap').appendChild(mb); mag = mb;
     mb.addEventListener('click', openMain);
-    main.addEventListener('click', openMain);
     main.classList.add('is-zoom');
+    if (track) track.addEventListener('click', function (e) { if (e.target.tagName === 'IMG') openMain(); });
+    else main.addEventListener('click', openMain);
+    mark(0);
   }
 
   // Card pictures: tapping the picture enlarges the card so it can be read.
@@ -134,10 +210,18 @@
       cardLinks.push({ a: a, card: m[1] });
     });
     pointCards(buyBtn.getAttribute('href'));
+    // "Write your own words": opens the order page with a card ready to change
+    var line = document.querySelector('.pp-ownline');
+    if (line && cardLinks.length) {
+      var ob = document.createElement('button');
+      ob.type = 'button'; ob.className = 'pp-cardgo pp-owngo'; ob.textContent = 'Write your own words';
+      line.parentNode.insertBefore(ob, line.nextSibling);
+      ob.addEventListener('click', function () { cardZoom[0]().edit(); });
+    }
+    document.querySelectorAll('.pp-cta, .pp-sticky a').forEach(function (a) { a.setAttribute('href', buyUrl(a.getAttribute('href'))); });
   }
 
   // Gold photos: every picture with a data-gold twin follows the chosen finish, so a gold buyer never sees silver.
-  var vidOn = false; // is the product video on screen right now
   function swapFinish(gold) {
     function put(el, attr, val) { // remembers the silver value the first time, then switches
       var keep = 'data-silver-' + attr;
@@ -154,13 +238,12 @@
     document.querySelectorAll('.pp-cardopt img[data-gold]').forEach(function (i) {
       put(i, 'src', i.getAttribute('data-gold'));
     });
-    var v = document.querySelector('video.pp-video[data-gold]');
-    if (v) {
+    document.querySelectorAll('video.pp-video[data-gold]').forEach(function (v) {
       put(v, 'poster', v.getAttribute('data-gold-poster'));
       put(v, 'aria-label', v.getAttribute('data-gold-alt'));
       put(v, 'src', v.getAttribute('data-gold'));
-      if (vidOn && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    }
+      if (v.haOn && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } // haOn: on screen right now
+    });
   }
 
   // Finish picker (silver tone / 18k gold finish): swaps the photos and video, the price and the note,
@@ -187,14 +270,15 @@
       if (firstThumb) {
         firstThumb.setAttribute('data-src', src); firstThumb.setAttribute('data-alt', alt);
         if (firstThumbImg) firstThumbImg.src = src;
-        document.querySelectorAll('.pp-thumb').forEach(function (b) { b.classList.toggle('is-active', b === firstThumb); });
+        goTo(0, true);
       }
       // Gold has its own order form, which leads to a gold-only PayPal page, so the buyer can't end up paying for silver.
       var form = btn.getAttribute('data-order') || btn.getAttribute('data-tally');
-      if (form) document.querySelectorAll('a[href*="order.html"], a[href*="tally.so/r/"]').forEach(function (a) { a.href = form; });
+      if (form) document.querySelectorAll('a[href*="order.html"], a[href*="tally.so/r/"]').forEach(function (a) { a.href = buyUrl(form); });
       if (form) pointCards(form);
       var gold = btn.getAttribute('data-finish') === 'gold';
       swapFinish(gold);
+      fillSlides();
       window.HA_SEL = gold ? { finish: 'gold', price: parseFloat(btn.getAttribute('data-price')) } : { finish: 'silver' };
       if (window.gtag) gtag('event', 'select_finish', { finish: gold ? 'gold' : 'silver' });
     };
@@ -213,17 +297,17 @@
     if (g) window.addEventListener('load', function () { (new Image()).src = g.getAttribute('data-img'); });
   }
 
-  // Video: load and play only while visible
-  var vid = document.querySelector('video.pp-video');
-  if (vid && 'IntersectionObserver' in window) {
+  // Videos (one in the photos, one in "What she sees"): each loads and plays only while visible
+  document.querySelectorAll('video.pp-video').forEach(function (vid) {
+    if (!('IntersectionObserver' in window)) { vid.setAttribute('controls', ''); return; }
     new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        vidOn = e.isIntersecting;
+        vid.haOn = e.isIntersecting;
         if (e.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
         else vid.pause();
       });
     }, { threshold: 0.35 }).observe(vid);
-  } else if (vid) { vid.setAttribute('controls', ''); }
+  });
 
   // Sticky buy bar (phones)
   var sticky = document.getElementById('pp-sticky');

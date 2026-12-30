@@ -1137,3 +1137,40 @@ footer a:hover { text-decoration: underline; }
 .rv-text { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: #333; }
 .rv-who { font-size: 13px; color: #777; }
 .rv-note { margin: 22px auto 0; max-width: 620px; font-size: 13px; color: #777; }
+
+/* =========================================================
+   PRODUCT PAGES (2026-12-30): swipeable photos, cards first, long reading folds away
+   ========================================================= */
+.pp-track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 14px; background: #fff; }
+.pp-track::-webkit-scrollbar { display: none; }
+.pp-slide { flex: 0 0 100%; width: 100%; scroll-snap-align: start; scroll-snap-stop: always; aspect-ratio: 1 / 1; overflow: hidden; background: #fff; }
+.pp-slide .pp-main { height: 100%; border-radius: 0; }
+.pp-slide .pp-main[src*="-size"] { object-fit: contain; background: #0b0b0c; }
+.pp-slide-video { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #0d0b08; }
+.pp-slide-video .pp-video { border-radius: 0; cursor: pointer; }
+.pp-slide-video p { margin: 0; color: #d4af37; font: 500 19px/1.3 'Playfair Display', serif; }
+.pp-count { position: absolute; left: 10px; bottom: 10px; padding: 7px 11px; border-radius: 20px; background: rgba(20,15,6,.72); color: #fff; font-size: 13px; line-height: 1.2; pointer-events: none; }
+.pp-mag[hidden] { display: none; }
+.pp-thumb-video { position: relative; }
+.pp-play { position: absolute; left: 50%; top: 50%; width: 52%; max-width: 34px; transform: translate(-50%, -50%); pointer-events: none; }
+.pp-thumb:focus-visible { outline: 3px solid #8a6508; outline-offset: 1px; }
+.pp-buy .pp-includes { margin: 20px 0 0; }
+.pp-ownline { max-width: 620px; margin: 10px auto 0; font-size: 16px; line-height: 1.6; color: #444; }
+.pp-owngo { width: auto; min-width: 240px; margin: 14px auto 0; padding: 13px 24px; background: #fff; font-family: inherit; font-size: 15px; cursor: pointer; box-shadow: none; }
+.pp-ideas .pp-lead-small { margin-top: 20px; text-align: center; }
+.pp-ideas > p { text-align: center; }
+.pp-folds { max-width: 800px; padding-top: 40px; padding-bottom: 16px; text-align: left; }
+.pp-folds details { background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.04); margin-bottom: 12px; }
+.pp-folds summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 20px; cursor: pointer; list-style: none; }
+.pp-folds summary::-webkit-details-marker { display: none; }
+.pp-folds summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 0; border: solid #8a6508; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.pp-folds details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.pp-folds summary:focus-visible { outline: 3px solid #8a6508; outline-offset: 2px; border-radius: 12px; }
+.pp main .pp-folds summary h2 { margin: 0; font-size: 19px; line-height: 1.3; }
+.pp-fold { padding: 2px 20px 20px; }
+.pp-fold p { line-height: 1.75; margin: 0 0 14px; color: #444; }
+.pp main .pp-fold a { color: #8a6508; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .pp-folds { padding-top: 32px; padding-bottom: 8px; }
+  .pp-fold { padding: 0 14px 16px; }
+}

@@ -6,7 +6,7 @@
   <title>Love Knot Necklace with Message Card for Girlfriend | HerAlways</title>
   <link rel="canonical" href="https://heralways.com/love-knot-necklace.html">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -186,16 +186,22 @@ document.addEventListener('click', function (e) {
 
   <div class="pp-gallery">
     <div class="pp-main-wrap">
-      <img id="pp-main" class="pp-main" src="images/love_knot_necklace/love_knot_box.webp" width="1000" height="1000" alt="Love Knot Necklace on its message card in the open mahogany luxury gift box">
+      <div class="pp-track" id="pp-track">
+        <div class="pp-slide"><img fetchpriority="high" id="pp-main" class="pp-main" src="images/love_knot_necklace/love_knot_box.webp" width="1000" height="1000" alt="Love Knot Necklace on its message card in the open mahogany luxury gift box"></div>
+        <div class="pp-slide pp-slide-video"><video class="pp-video" data-gold="videos/love-knot-gold.mp4" data-gold-poster="videos/love-knot-gold-poster.jpg" data-gold-alt="Hands opening the mahogany gift box to reveal the gold finish Love Knot Necklace, then the pendant up close, its size guide and the necklace worn" src="videos/love-knot.mp4" poster="videos/love-knot-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-label="Hands opening the mahogany gift box to reveal the Love Knot Necklace, then the pendant up close, the necklace worn and its size guide"></video><p>See it up close</p></div>
+      </div>
+      <script>/* Remember which card their ad showed (wife or girlfriend), so the page opens with the same card */
+      (function(){var m=/[?&](?:utm_content|for)=(wife|girlfriend|soulmate|compare)/i.exec(location.search),w=m?m[1].toLowerCase().replace('compare','girlfriend'):'';
+      try{if(w)sessionStorage.setItem('ha_for',w);else w=sessionStorage.getItem('ha_for')||''}catch(e){}
+      if(w!=='wife'&&w!=='girlfriend')return;window.HA_FOR=w;var i=document.getElementById('pp-main'),s=i.getAttribute('data-for');if(s)i.src=s.replace('WHO',w)})();</script>
     </div>
     <div class="pp-thumbs" role="list">
       <button type="button" class="pp-thumb is-active" data-src="images/love_knot_necklace/love_knot_box.webp" data-alt="Love Knot Necklace on its message card in the open mahogany luxury gift box" aria-label="Show photo 1: in the gift box"><img src="images/love_knot_necklace/love_knot_box.webp" alt="" width="1000" height="1000"></button>
-      <button type="button" class="pp-thumb" data-src="images/love-knot-worn.webp" data-gold="images/gold/love-knot-gold-worn.webp" data-gold-alt="The gold finish Love Knot Necklace worn at the neckline" data-alt="A smiling woman wearing the Love Knot Necklace" aria-label="Show photo 2: worn"><img src="images/love-knot-worn.webp" alt="" width="720" height="720" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/love_knot_necklace/message_card.webp" data-gold="images/gold/love-knot-gold-message.webp" data-gold-alt="Gold finish Love Knot Necklace on its message card in front of the gift box" data-alt="Love Knot Necklace resting on its message card" aria-label="Show photo 3: the message card"><img src="images/love_knot_necklace/message_card.webp" alt="" width="1000" height="1000" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/love-knot-size.webp" data-gold="images/gold/love-knot-gold-size.webp" data-gold-alt="Size guide, gold finish: love knot pendant 0.62 inch (15.7 mm) long, 6mm cubic zirconia center, adjustable 18 to 22 inch chain" data-alt="Size guide: love knot pendant 0.62 inch (15.7 mm) long and wide, 6mm cubic zirconia center, adjustable 18 to 22 inch chain" aria-label="Show photo 4: size guide"><img src="images/love-knot-size.webp" alt="" width="800" height="600" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/love_knot_necklace/necklace.webp" data-gold="images/gold/love-knot-gold-closeup.webp" data-gold-alt="Close-up of the gold finish Love Knot pendant in its gift box" data-alt="Close-up of the Love Knot pendant" aria-label="Show photo 5: close-up"><img src="images/love_knot_necklace/necklace.webp" alt="" width="1000" height="1000" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/love_knot_necklace/outdoor.webp" data-gold="images/gold/love-knot-gold-outdoor.webp" data-gold-alt="The gold finish Love Knot Necklace gift held outdoors" data-alt="The Love Knot Necklace gift held outdoors" aria-label="Show photo 6: outdoors"><img src="images/love_knot_necklace/outdoor.webp" alt="" width="1000" height="1000" loading="lazy"></button>
-      <button type="button" class="pp-thumb" data-src="images/love_knot_necklace/romantic.webp" data-gold="images/gold/love-knot-gold-romantic.webp" data-gold-alt="Gold finish Love Knot Necklace in its gift box by evening light" data-alt="Love Knot Necklace as a romantic gift" aria-label="Show photo 7: romantic"><img src="images/love_knot_necklace/romantic.webp" alt="" width="1000" height="1000" loading="lazy"></button>
+      <button type="button" class="pp-thumb" data-for="images/cards/love-knot-WHO.webp" data-for-gold="images/cards/love-knot-WHO-gold.webp" data-src="images/cards/love-knot-soulmate.webp" data-gold="images/cards/love-knot-soulmate-gold.webp" data-gold-alt="Gold finish Love Knot Necklace on the To My Soulmate message card, close enough to read" data-alt="Love Knot Necklace on the To My Soulmate message card, close enough to read" aria-label="Show photo 2: the message card"><img src="images/cards/love-knot-soulmate.webp" alt="" width="700" height="700" loading="lazy"></button>
+      <button type="button" class="pp-thumb pp-thumb-video" data-video data-src="videos/love-knot-poster.jpg" data-gold="videos/love-knot-gold-poster.jpg" aria-label="Show the video"><img src="videos/love-knot-poster.jpg" alt="" width="960" height="540" loading="lazy"><svg class="pp-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.55)"/><path d="M9.800 7.800v8.400l6.600-4.200z" fill="#fff"/></svg></button>
+      <button type="button" class="pp-thumb" data-src="images/love-knot-worn.webp" data-gold="images/gold/love-knot-gold-worn.webp" data-gold-alt="The gold finish Love Knot Necklace worn at the neckline" data-alt="A smiling woman wearing the Love Knot Necklace" aria-label="Show photo 4: worn"><img src="images/love-knot-worn.webp" alt="" width="720" height="720" loading="lazy"></button>
+      <button type="button" class="pp-thumb" data-src="images/love-knot-size.webp" data-gold="images/gold/love-knot-gold-size.webp" data-gold-alt="Size guide, gold finish: love knot pendant 0.62 inch (15.7 mm) long, 6mm cubic zirconia center, adjustable 18 to 22 inch chain" data-alt="Size guide: love knot pendant 0.62 inch (15.7 mm) long and wide, 6mm cubic zirconia center, adjustable 18 to 22 inch chain" aria-label="Show photo 5: size guide"><img src="images/love-knot-size.webp" alt="" width="800" height="600" loading="lazy"></button>
+      <button type="button" class="pp-thumb" data-src="images/love_knot_necklace/necklace.webp" data-gold="images/gold/love-knot-gold-closeup.webp" data-gold-alt="Close-up of the gold finish Love Knot pendant in its gift box" data-alt="Close-up of the Love Knot pendant" aria-label="Show photo 6: close-up"><img src="images/love_knot_necklace/necklace.webp" alt="" width="1000" height="1000" loading="lazy"></button>
     </div>
   </div>
 
@@ -211,37 +217,22 @@ document.addEventListener('click', function (e) {
     </div>
     <p class="pp-finish" id="pp-fin-note" aria-live="polite">14k white gold finish, silver-tone, as pictured.</p>
 
+    <a href="order.html?n=love-knot" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'love_knot_necklace_page', 'necklace': 'love_knot', 'finish': (window.HA_SEL&&window.HA_SEL.finish)||'silver'}); try{localStorage.setItem('ha_item', JSON.stringify(Object.assign({id:'love_knot', name:'Love Knot Necklace', price:109.95, t:Date.now()}, window.HA_SEL||{})))}catch(e){}">Create Your Gift</a>
+    <p class="pp-next">Next: pick her card or write your own, then pay securely with PayPal.</p>
+
+    <p class="pp-eta" data-eta>🚚 Made for her, then shipped free with tracking · US: 5&ndash;10 business days · International: 6&ndash;15</p>
+    <p class="pp-xmas" id="pp-xmas" hidden></p>
+
+    <p class="pp-safe">✓ Damaged, wrong or lost in transit? We send a free replacement. <a href="returns.html">Details</a></p>
+
     <ul class="pp-includes">
       <li><strong>The love knot pendant</strong>, with a sparkling 6mm cubic zirconia at its center</li>
       <li><strong>Your choice of card:</strong> To My Soulmate, Wife or Girlfriend, or your own words</li>
       <li><strong>Luxury gift box</strong> in a mahogany style, ready to hand to her</li>
       <li><strong>Free tracked shipping</strong>, straight to you or to her</li>
     </ul>
-
-    <a href="order.html?n=love-knot" class="buy pp-cta" onclick="gtag('event', 'buy_button_click', {'button_location': 'love_knot_necklace_page', 'necklace': 'love_knot', 'finish': (window.HA_SEL&&window.HA_SEL.finish)||'silver'}); try{localStorage.setItem('ha_item', JSON.stringify(Object.assign({id:'love_knot', name:'Love Knot Necklace', price:109.95, t:Date.now()}, window.HA_SEL||{})))}catch(e){}">Create Your Gift</a>
-    <p class="pp-next">Next: pick her card or write your own, then pay securely with PayPal.</p>
-
-    <p class="pp-eta" data-eta>🚚 Free shipping · US: 5&ndash;10 business days · International: 6&ndash;15</p>
-    <p class="pp-xmas" id="pp-xmas" hidden></p>
-
-    <p class="pp-safe">✓ Damaged, wrong or lost in transit? We send a free replacement. <a href="returns.html">Details</a></p>
   </div>
 
-</section>
-
-<!-- THE MOMENT -->
-<section class="pp-moment">
-  <div class="pp-moment-media">
-    <video class="pp-video" data-gold="videos/love-knot-gold.mp4" data-gold-poster="videos/love-knot-gold-poster.jpg" data-gold-alt="Hands opening the mahogany gift box to reveal the gold finish Love Knot Necklace, then the pendant up close, its size guide and the necklace worn" src="videos/love-knot.mp4" poster="videos/love-knot-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-label="Hands opening the mahogany gift box to reveal the Love Knot Necklace, then the pendant up close, the necklace worn and its size guide"></video>
-  </div>
-  <div class="pp-moment-text">
-    <h2>What she sees when she opens it</h2>
-    <ol class="hp-steps-plain">
-      <li><strong>The lid lifts</strong> on a deep mahogany-style box.</li>
-      <li><strong>The knot catches the light.</strong> It rests on your card, so the first thing she sees is the necklace, and the second is your words.</li>
-      <li><strong>She reads what you wrote.</strong> The necklace is what she wears. The card is what she keeps in a drawer for years.</li>
-    </ol>
-  </div>
 </section>
 
 <!-- THE CARD -->
@@ -270,6 +261,8 @@ document.addEventListener('click', function (e) {
   </div>
   </details>
   <h3 class="pp-own">Prefer your own words?</h3>
+  <p class="pp-ownline">Start from any card and change one line, or all of it.</p>
+  <details class="pp-cardtext pp-ideas"><summary>Need ideas? Borrow a line</summary>
   <p class="pp-lead pp-lead-small">A knot suits a message about staying together through things. If you have a hard year or a big move behind you, mention it. Or borrow one of these:</p>
   <div class="hp-quotes">
     <blockquote>&ldquo;Tied together, and I wouldn&rsquo;t change a thing.&rdquo;</blockquote>
@@ -277,39 +270,22 @@ document.addEventListener('click', function (e) {
     <blockquote>&ldquo;Whatever comes next, we get through it tied together.&rdquo;</blockquote>
   </div>
   <p><a class="hp-link" href="necklace-gift-message-for-girlfriend.html">More message ideas →</a></p>
+  </details>
 </section>
 
-<!-- MEANING + WHO FOR -->
-<section class="pp-section pp-two">
-  <div>
-    <h2>What the knot says</h2>
-    <p>The love knot has no clear beginning or end, which is exactly why it&rsquo;s used to represent a bond that can&rsquo;t be untangled. It&rsquo;s traditionally chosen when a relationship moves past the early stages into something you both know is lasting, making it one of the more serious symbols in our collection rather than a casual gift. Want the full story behind the symbol? Read our <a href="love-knot-necklace-meaning.html">love knot necklace meaning guide</a>.</p>
+<!-- THE MOMENT -->
+<section class="pp-moment">
+  <div class="pp-moment-media">
+    <video class="pp-video" data-gold="videos/love-knot-gold.mp4" data-gold-poster="videos/love-knot-gold-poster.jpg" data-gold-alt="Hands opening the mahogany gift box to reveal the gold finish Love Knot Necklace, then the pendant up close, its size guide and the necklace worn" src="videos/love-knot.mp4" poster="videos/love-knot-poster.jpg" muted loop playsinline preload="none" width="960" height="540" aria-label="Hands opening the mahogany gift box to reveal the Love Knot Necklace, then the pendant up close, the necklace worn and its size guide"></video>
   </div>
-  <div>
-    <h2>Who it&rsquo;s for</h2>
-    <p><strong>Best for:</strong> anniversaries, milestones and relationships that are already serious. The love knot is one of the more committed symbols in our collection.</p>
-    <p><strong>Think twice if:</strong> the relationship is new or casual, or she prefers light, everyday pieces. The <a href="interlocking-hearts-necklace.html">Interlocking Hearts</a> or <a href="infinity-love-necklace.html">Infinity</a> necklace is an easier fit for earlier stages.</p>
-    <p>Buying for a wedding anniversary? See our guide to the <a href="anniversary-necklace-for-wife.html">anniversary necklace for your wife</a>.</p>
+  <div class="pp-moment-text">
+    <h2>What she sees when she opens it</h2>
+    <ol class="hp-steps-plain">
+      <li><strong>The lid lifts</strong> on a deep mahogany-style box.</li>
+      <li><strong>The knot catches the light.</strong> It rests on your card, so the first thing she sees is the necklace, and the second is your words.</li>
+      <li><strong>She reads what you wrote.</strong> The necklace is what she wears. The card is what she keeps in a drawer for years.</li>
+    </ol>
   </div>
-</section>
-
-<!-- DETAILS -->
-<section class="pp-section">
-  <h2>Product details</h2>
-  <div class="pp-specs">
-    <table>
-      <tr><th>Pendant</th><td>Love knot pendant set with a round-cut cubic zirconia stone at its center, wrapped in smaller crystals</td></tr>
-      <tr><th>Stone</th><td>6mm round-cut cubic zirconia (lab-created, not a diamond)</td></tr>
-      <tr><th>Finish</th><td>Stainless steel with a 14k white gold finish (silver-tone), or an 18k yellow gold finish for +$15. This is a finish over steel, not solid gold.</td></tr>
-      <tr><th>Pendant size</th><td>0.62&Prime; (15.7 mm) long &times; 0.62&Prime; (15.7 mm) wide</td></tr>
-      <tr><th>Chain</th><td>Cable chain, adjustable from 18&Prime; to 22&Prime; (45.7&ndash;55.9 cm)</td></tr>
-      <tr><th>Clasp</th><td>Lobster clasp</td></tr>
-      <tr><th>Message card</th><td>To My Soulmate, To My Wife or To My Girlfriend, or your own message</td></tr>
-      <tr><th>Gift box</th><td>Mahogany-style luxury gift box</td></tr>
-      <tr><th>Care</th><td>Remove when bathing. Avoid perfume and abrasives. Store in the box and wipe with a soft cloth.</td></tr>
-    </table>
-  </div>
-  <p class="pp-note">This is a <a href="message-card-necklaces.html">message card necklace</a>; see <a href="message-card-necklace-meaning.html">what that means</a>.</p>
 </section>
 
 <!-- WHY HERALWAYS (replaces the old promise grid) -->
@@ -333,6 +309,59 @@ document.addEventListener('click', function (e) {
   <p class="rv-summary"></p>
   <div class="rv-list"></div>
   <p class="rv-note">Every review here comes from a real HerAlways order, shared with the buyer&rsquo;s permission. We show the critical ones too.</p>
+</section>
+
+<!-- MORE ABOUT IT (folds open) -->
+<section class="pp-section pp-folds">
+  <details>
+    <summary><h2>Product details</h2></summary>
+    <div class="pp-fold">
+  <div class="pp-specs">
+    <table>
+      <tr><th>Pendant</th><td>Love knot pendant set with a round-cut cubic zirconia stone at its center, wrapped in smaller crystals</td></tr>
+      <tr><th>Stone</th><td>6mm round-cut cubic zirconia (lab-created, not a diamond)</td></tr>
+      <tr><th>Finish</th><td>Stainless steel with a 14k white gold finish (silver-tone), or an 18k yellow gold finish for +$15. This is a finish over steel, not solid gold.</td></tr>
+      <tr><th>Pendant size</th><td>0.62&Prime; (15.7 mm) long &times; 0.62&Prime; (15.7 mm) wide</td></tr>
+      <tr><th>Chain</th><td>Cable chain, adjustable from 18&Prime; to 22&Prime; (45.7&ndash;55.9 cm)</td></tr>
+      <tr><th>Clasp</th><td>Lobster clasp</td></tr>
+      <tr><th>Message card</th><td>To My Soulmate, To My Wife or To My Girlfriend, or your own message</td></tr>
+      <tr><th>Gift box</th><td>Mahogany-style luxury gift box</td></tr>
+      <tr><th>Care</th><td>Remove when bathing. Avoid perfume and abrasives. Store in the box and wipe with a soft cloth.</td></tr>
+    </table>
+  </div>
+  <p class="pp-note">This is a <a href="message-card-necklaces.html">message card necklace</a>; see <a href="message-card-necklace-meaning.html">what that means</a>.</p>
+    </div>
+  </details>
+  <details>
+    <summary><h2>Who it&rsquo;s for</h2></summary>
+    <div class="pp-fold">
+    <p><strong>Best for:</strong> anniversaries, milestones and relationships that are already serious. The love knot is one of the more committed symbols in our collection.</p>
+    <p><strong>Think twice if:</strong> the relationship is new or casual, or she prefers light, everyday pieces. The <a href="interlocking-hearts-necklace.html">Interlocking Hearts</a> or <a href="infinity-love-necklace.html">Infinity</a> necklace is an easier fit for earlier stages.</p>
+    <p>Buying for a wedding anniversary? See our guide to the <a href="anniversary-necklace-for-wife.html">anniversary necklace for your wife</a>.</p>
+    </div>
+  </details>
+  <details>
+    <summary><h2>What the knot says</h2></summary>
+    <div class="pp-fold">
+    <p>The love knot has no clear beginning or end, which is exactly why it&rsquo;s used to represent a bond that can&rsquo;t be untangled. It&rsquo;s traditionally chosen when a relationship moves past the early stages into something you both know is lasting, making it one of the more serious symbols in our collection rather than a casual gift. Want the full story behind the symbol? Read our <a href="love-knot-necklace-meaning.html">love knot necklace meaning guide</a>.</p>
+    </div>
+  </details>
+  <details>
+    <summary><h2>Compare our necklaces</h2></summary>
+    <div class="pp-fold">
+  <div class="pp-specs pp-compare">
+    <table>
+      <tr><th>Necklace</th><th>What it says</th><th>Price</th></tr>
+      <tr><td><a href="forever-love-necklace.html">Forever Love</a></td><td>Love that lasts, every day</td><td>$89.95</td></tr>
+      <tr><td><a href="interlocking-hearts-necklace.html">Interlocking Hearts</a></td><td>Two hearts joined as one</td><td>$79.95</td></tr>
+      <tr><td><a href="infinity-love-necklace.html">Infinity Love</a></td><td>Love with no end</td><td>$69.95</td></tr>
+      <tr><td><a href="custom-name-necklace.html">Custom Name</a></td><td>Made just for her</td><td>$79.95</td></tr>
+      <tr class="current"><td>Love Knot (this one)</td><td>Two lives tied together</td><td>$109.95</td></tr>
+    </table>
+  </div>
+  <p class="pp-note">Still deciding? Our guide to the <a href="best-necklace-gifts-for-girlfriend.html">best necklace gifts for your girlfriend</a> explains who each one suits.</p>
+    </div>
+  </details>
 </section>
 
 <!-- FAQ -->
@@ -382,22 +411,6 @@ document.addEventListener('click', function (e) {
     <summary>What if it arrives damaged or never arrives?</summary>
     <p>If it arrives damaged or incorrect, or gets stuck in transit, we send a free replacement. Because every piece is personalised, we can&rsquo;t accept change-of-mind returns. See <a href="returns.html">returns</a>.</p>
   </details>
-</section>
-
-<!-- COMPARE -->
-<section class="pp-section">
-  <h2>Compare our necklaces</h2>
-  <div class="pp-specs pp-compare">
-    <table>
-      <tr><th>Necklace</th><th>What it says</th><th>Price</th></tr>
-      <tr><td><a href="forever-love-necklace.html">Forever Love</a></td><td>Love that lasts, every day</td><td>$89.95</td></tr>
-      <tr><td><a href="interlocking-hearts-necklace.html">Interlocking Hearts</a></td><td>Two hearts joined as one</td><td>$79.95</td></tr>
-      <tr><td><a href="infinity-love-necklace.html">Infinity Love</a></td><td>Love with no end</td><td>$69.95</td></tr>
-      <tr><td><a href="custom-name-necklace.html">Custom Name</a></td><td>Made just for her</td><td>$79.95</td></tr>
-      <tr class="current"><td>Love Knot (this one)</td><td>Two lives tied together</td><td>$109.95</td></tr>
-    </table>
-  </div>
-  <p class="pp-note">Still deciding? Our guide to the <a href="best-necklace-gifts-for-girlfriend.html">best necklace gifts for your girlfriend</a> explains who each one suits.</p>
 </section>
 
 <!-- MORE -->
@@ -450,7 +463,7 @@ document.addEventListener('click', function (e) {
 </footer>
 
 <script src="reviews.js" defer></script>
-<script src="product.js" defer></script>
+<script src="product.js?v=2" defer></script>
 
 </body>
 </html>
