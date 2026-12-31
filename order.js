@@ -25,6 +25,9 @@
   function write(store, k, v) { try { store.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function safe(fn) { try { return fn(); } catch (e) { return null; } }
   function go(url) { location.href = url; }
+  // Changes the words on a button only when they differ. Safari (iPhone) ignores a press if the button's text is replaced during it,
+  // and leaving the email box does exactly that: the first press of Continue did nothing.
+  function say(el, words) { if (el.textContent !== words) el.textContent = words; }
   function money(n) { return '$' + n.toFixed(2); }
   function track(name, p) { if (window.gtag) gtag('event', name, p || {}); }
 
@@ -140,12 +143,12 @@
     PARTS.forEach(function (x) {
       var on = x === part, no = !!problem(x), blank = !HA_CARD.tidy(own.parts[x.k]);
       [zones[x.k], tabs[x.k]].forEach(function (b) { b.setAttribute('aria-pressed', on); b.classList.toggle('no', no); });
-      zones[x.k].textContent = blank ? 'Tap to write' : '';
+      say(zones[x.k], blank ? 'Tap to write' : '');
     });
     $('e2').textContent = bad; $('w').classList.toggle('bad', !!bad);
     if (bad) $('w').setAttribute('aria-invalid', 'true'); else $('w').removeAttribute('aria-invalid');
     $('cnt').textContent = left <= 25 ? left + ' characters left. ' : '';
-    $('wipe').textContent = $('w').value ? 'Clear' : 'Use our words';
+    say($('wipe'), $('w').value ? 'Clear' : 'Use our words');
     document.querySelectorAll('#from button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === own.base); });
   }
   var turn = 0;
@@ -201,7 +204,7 @@
     $('s1').textContent = N.name.replace(' Necklace', '') + (N.hasName && $('nk').value.trim() ? ' “' + $('nk').value.trim() + '”' : '') + (N.gold ? (g === 'gold' ? ', 18k gold finish' : ', silver tone') : '');
     $('s2').textContent = c ? CARDS[c] : 'Not chosen yet';
     $('s3').textContent = p;
-    if (!busy) $('go').textContent = 'Continue · ' + p;
+    if (!busy) say($('go'), 'Continue · ' + p);
     $('phint').hidden = true; // PayPal no longer asks for the finish
     $('backup').href = 'https://tally.so/r/' + N[g].tally;
   }
@@ -235,6 +238,8 @@
   }
   function toEditor() { $('words').scrollIntoView({ block: 'start' }); }
   $('tweakgo').addEventListener('click', function () { editCard(val('card')); });
+  // On a phone the card editor opens below the screen, so tapping "My own words" looked as if nothing happened: go to it
+  f.querySelector('[name=card][value=own]').addEventListener('click', function () { if (mq.matches) setTimeout(function () { if (!$('words').hidden) toEditor(); }, 80); });
   document.querySelectorAll('.c img').forEach(function (m) {
     var lab = m.parentNode, k = m.dataset.k, wrap = document.createElement('div'), b = document.createElement('button');
     wrap.className = 'cw'; lab.parentNode.insertBefore(wrap, lab); wrap.appendChild(lab);
