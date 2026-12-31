@@ -191,6 +191,7 @@
     $('hero').alt = N.name + (c && !mine ? ' on the ' + CARDS[c] + ' card' : ' in its gift box');
     if (c && !mine) lastCard = c;
     $('tweak').hidden = !c || mine;
+    if ($('picked')) { $('picked').hidden = !c || mine; $('pickname').textContent = c && !mine ? CARDS[c] + ' card chosen' : ''; } // missing on an older saved copy of the page
     if (mine) {
       if (!own) { startFrom(lastCard || 'soulmate'); pick(part); } // the card they were looking at, ready to change
       set($('bigimg'), 'images/cards/blank-' + N.img + (g === 'gold' ? '-gold' : '') + '.webp');
@@ -215,8 +216,12 @@
     if (!window.HA_ZOOM) return;
     var ks = Object.keys(WORDS), g = finish();
     HA_ZOOM(ks.map(function (c) {
-      return { src: img(c, g), alt: N.name + ' on the ' + CARDS[c] + ' card', title: CARDS[c], words: WORDS[c][0], sign: WORDS[c][1], goText: 'Use this card', go: function () { choose(c); }, edit: function () { editCard(c); } };
+      return { src: img(c, g), alt: N.name + ' on the ' + CARDS[c] + ' card', title: CARDS[c], words: WORDS[c][0], sign: WORDS[c][1], goText: c === val('card') ? 'Continue with this card' : 'Use this card', go: function () { choose(c); onward(); }, edit: function () { editCard(c); } };
     }), ks.indexOf(k));
+  }
+  // After the enlarged card closes, move down to the "card chosen" line and the next step. Before this, nothing on the page changed and people tapped the card again and again.
+  function onward() {
+    setTimeout(function () { ($('picked') || $('tweak')).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 80); // the pop-up has to finish closing first
   }
   function choose(k) {
     var r = f.querySelector('[name=card][value=' + k + ']');
