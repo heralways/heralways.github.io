@@ -1174,3 +1174,13 @@ footer a:hover { text-decoration: underline; }
   .pp-folds { padding-top: 32px; padding-bottom: 8px; }
   .pp-fold { padding: 0 14px 16px; }
 }
+
+/* PRODUCT PAGES (2026-12-31): cards for daughter, mom and sister, folded until opened */
+.pp-fam { max-width: 980px; margin: 18px auto 0; }
+.pp-fam summary { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 12px 20px; border: 1.5px solid #d4af37; border-radius: 14px; background: #fff; color: #1a1408; font-weight: 600; font-size: 16px; line-height: 1.4; cursor: pointer; list-style: none; text-align: center; }
+.pp-fam summary::-webkit-details-marker { display: none; }
+.pp-fam summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-top: -4px; border: solid #8a6508; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.pp-fam[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.pp-fam summary:focus-visible { outline: 3px solid #8a6508; outline-offset: 2px; }
+.pp-fam .pp-cardopts { margin-top: 18px; }
+.pp-fam + .pp-cardopts { margin-top: 22px; }

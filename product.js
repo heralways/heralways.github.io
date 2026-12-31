@@ -68,10 +68,10 @@
     if (vx) { vx.textContent = '\uD83D\uDC9D Orders now arrive after Valentine\u2019s Day. Tell her on the day that it\u2019s on its way: the card and necklace follow.'; vx.hidden = false; }
   }
 
-  // Their ad showed a Wife or Girlfriend card: show that card in the photos and put it first, so the page matches the ad.
+  // Their ad showed a Wife, Girlfriend, Daughter, Mom or Sister card: show that card in the photos and put it first, so the page matches the ad.
   // The small script beside the first photo works out which card (from the ad's link) and remembers it for this visit.
-  var WHO = window.HA_FOR === 'wife' || window.HA_FOR === 'girlfriend' ? window.HA_FOR : '';
-  var WHOSE = WHO === 'wife' ? 'To My Wife' : 'To My Girlfriend';
+  var WHO = /^(wife|girlfriend|daughter|mom|sister)$/.test(window.HA_FOR || '') ? window.HA_FOR : '';
+  var WHOSE = 'To My ' + WHO.charAt(0).toUpperCase() + WHO.slice(1), KIN = /^(daughter|mom|sister)$/.test(WHO);
   var ownPhotos = false; // does this page have its gift-box photo with their card in it
   if (WHO) {
     var theirs = function (el, from, to) { var v = el.getAttribute(from); if (v) el.setAttribute(to, v.replace('WHO', WHO)); };
@@ -83,14 +83,17 @@
     document.querySelectorAll('.pp-fin[data-for]').forEach(function (b) { theirs(b, 'data-for', 'data-img'); named(b, 'data-alt'); });
     ownPhotos = !!document.querySelector('.pp-main[data-for]');
     var brow = document.querySelector('.pp-eyebrow');
-    if (brow && /Soulmate, Wife or Girlfriend/.test(brow.textContent)) brow.textContent = 'With a ' + WHOSE + ' card, or your own words';
+    if (brow && /Soulmate, Wife/.test(brow.textContent)) brow.textContent = 'With a ' + WHOSE + ' card, or your own words';
     var opts = document.querySelector('.pp-cardopts');
     document.querySelectorAll('.pp-cardopt').forEach(function (fig) {
       var im = fig.querySelector('img'), note = fig.querySelector('figcaption span');
       var is = im && (im.getAttribute('src') || '').indexOf('-' + WHO + '.webp') > 0;
       if (ownPhotos && note && /Shown in our photos/.test(note.textContent)) note.textContent = 'For your one and only';
-      if (is) { if (ownPhotos && note) note.textContent = 'Shown in our photos'; opts.insertBefore(fig, opts.firstChild); }
+      if (is) { if (ownPhotos && note) note.textContent = 'Shown in our photos'; fig.parentNode.insertBefore(fig, fig.parentNode.firstChild); }
     });
+    var famBox = document.getElementById('pp-fam'), hook = document.querySelector('.pp-hook');
+    if (KIN && famBox) { famBox.open = true; opts.parentNode.insertBefore(famBox, opts); } // their cards first, already open
+    if (KIN && hook) hook.textContent = { daughter: 'For the daughter you are proud of every day, in words she can keep and read again.', mom: 'For the one who gave you everything, in the words you don’t say often enough.', sister: 'For the one who has known you all along, in words she can keep.' }[WHO];
   }
   // "Create Your Gift" suggests that card on the order page. It never replaces a card they already picked there.
   function buyUrl(base) { return WHO && base.indexOf('order.html') >= 0 ? base + (base.indexOf('?') < 0 ? '?' : '&') + 's=' + WHO : base; }
@@ -134,7 +137,7 @@
     if (count) count.textContent = (at + 1) + ' / ' + thumbs.length;
     if (mag && thumbs[at]) {
       mag.hidden = thumbs[at].hasAttribute('data-video');
-      var card = /images\/cards\/[a-z-]+-(soulmate|wife|girlfriend)(-gold)?\.webp$/.test(thumbs[at].getAttribute('data-src') || '') && !/-(box|hand)-/.test(thumbs[at].getAttribute('data-src'));
+      var card = /images\/cards\/[a-z-]+-(soulmate|wife|girlfriend|daughter|mom|sister)(-gold)?\.webp$/.test(thumbs[at].getAttribute('data-src') || '') && !/-(box|hand)-/.test(thumbs[at].getAttribute('data-src'));
       mag.lastChild.textContent = card ? 'Tap to read' : 'Enlarge';
       mag.setAttribute('aria-label', card ? 'Read the card' : 'Enlarge this photo');
     }
@@ -186,7 +189,7 @@
     var item = (buyBtn.getAttribute('onclick') || '').match(/id:'([^']+)', name:'([^']+)', price:([\d.]+)/);
     document.querySelectorAll('.pp-cardopt').forEach(function (fig) {
       var pic = fig.querySelector('img'), cap = fig.querySelector('figcaption'), title = fig.querySelector('strong');
-      var m = pic && (pic.getAttribute('src') || '').match(/-(soulmate|wife|girlfriend)\.webp$/);
+      var m = pic && (pic.getAttribute('src') || '').match(/-(soulmate|wife|girlfriend|daughter|mom|sister)\.webp$/);
       if (!m || !cap || !title || !item) return;
       var a = document.createElement('a');
       a.className = 'pp-cardgo';

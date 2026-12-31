@@ -5,21 +5,21 @@
   // pay = the PayPal page (with the Soulmate photo); cards = PayPal pages that show the photo of that card. A price change must be made on all of them.
   var NECKLACES = {
     'forever-love': { id: 'forever_love', name: 'Forever Love Necklace', img: 'forever', page: 'forever-love-necklace.html', eta: '5–10', payFinish: '14k White Gold Finish',
-      silver: { price: 89.95, pay: 'LV8F6DMKU4V6A', cards: { wife: 'VCBXSAGDNJCTU', girlfriend: 'D7WTMWN8KUC56', own: 'CSENUQE6MXDR2' }, tally: 'rjOVGl', hero: 'images/hero.webp' },
-      gold: { price: 104.95, pay: '22P2CKWTS5BUG', cards: { wife: 'DE8VZWBJ5WJ8E', girlfriend: 'GKW2XA5GM53N6', own: 'KFX9W7NGD2DSA' }, tally: 'jeBoW6', hero: 'images/gold/forever-love-gold.webp' } },
+      silver: { price: 89.95, pay: 'LV8F6DMKU4V6A', cards: { wife: 'VCBXSAGDNJCTU', girlfriend: 'D7WTMWN8KUC56', daughter: 'VAUUHYZ7R5PEG', mom: 'KYZPBBXUGGZZA', sister: 'TP7ARUTARXJRW', own: 'CSENUQE6MXDR2' }, tally: 'rjOVGl', hero: 'images/hero.webp' },
+      gold: { price: 104.95, pay: '22P2CKWTS5BUG', cards: { wife: 'DE8VZWBJ5WJ8E', girlfriend: 'GKW2XA5GM53N6', daughter: 'HDZRFBCNM45X8', mom: 'YS5F3U8VGEGGN', sister: 'FV75Q8TJPXLS8', own: 'KFX9W7NGD2DSA' }, tally: 'jeBoW6', hero: 'images/gold/forever-love-gold.webp' } },
     'love-knot': { id: 'love_knot', name: 'Love Knot Necklace', img: 'love-knot', page: 'love-knot-necklace.html', eta: '5–10', payFinish: '14k White Gold Finish',
-      silver: { price: 109.95, pay: '9ZXXPVQ5EGR4U', tally: '2EkVzA', hero: 'images/love_knot_necklace/love_knot_box.webp' },
-      gold: { price: 124.95, pay: 'JKNELSUXHU2JA', tally: 'xVdDy9', hero: 'images/gold/love-knot-gold.webp' } },
+      silver: { price: 109.95, pay: '9ZXXPVQ5EGR4U', cards: { wife: '56EHV8REMJWKQ', girlfriend: '4HAPP76SYJZUG', daughter: 'MBS7END2VXHA4', mom: 'R97KL4Q5A8MVA', sister: 'D6ECF659D6D9N', own: '8F78UACBX2J8L' }, tally: '2EkVzA', hero: 'images/love_knot_necklace/love_knot_box.webp' },
+      gold: { price: 124.95, pay: 'JKNELSUXHU2JA', cards: { wife: 'YMCVPT7DTK9JL', girlfriend: 'M9Y4NJUQX6982', daughter: '94VDV48BSUQQN', mom: 'D2QEYX9DUWUF6', sister: 'RGNKL5V9GEMKS', own: 'RCM69KDN7MM8A' }, tally: 'xVdDy9', hero: 'images/gold/love-knot-gold.webp' } },
     'infinity-love': { id: 'infinity_love', name: 'Infinity Love Necklace', img: 'infinity', page: 'infinity-love-necklace.html', eta: '5–10', payFinish: '14k White Gold Finish',
-      silver: { price: 69.95, pay: 'HNANGMBNKGQBJ', tally: 'Ek1Aeq', hero: 'images/Infinity_love_necklace/Infinity_love_necklace_main.webp' },
-      gold: { price: 84.95, pay: '9MNSJ8DYRBBCC', tally: 'GerpDz', hero: 'images/gold/infinity-love-gold.webp' } },
+      silver: { price: 89.95, pay: 'HNANGMBNKGQBJ', cards: { wife: '7CXZDY87GNPZN', girlfriend: 'RENCQTF5NSUVG', daughter: '89TYULQNQWNTG', mom: 'AB5KFUNTVYBMC', sister: 'X76BPUMMD9WF4', own: 'RWCSD9BXVBRBY' }, tally: 'Ek1Aeq', hero: 'images/Infinity_love_necklace/Infinity_love_necklace_main.webp' },
+      gold: { price: 104.95, pay: '9MNSJ8DYRBBCC', cards: { wife: 'RLMWBNPYPHKBA', girlfriend: 'JW8Y7JWUSAEFW', daughter: '3Y2RJ2LEVCZX6', mom: '59Q8RC63RMDYG', sister: '9WF3G352VQZHJ', own: 'EHY7XWVD589N6' }, tally: 'GerpDz', hero: 'images/gold/infinity-love-gold.webp' } },
     'interlocking-hearts': { id: 'interlocking_hearts', name: 'Interlocking Hearts Necklace', img: 'interlocking', page: 'interlocking-hearts-necklace.html', eta: '5–10',
-      silver: { price: 79.95, pay: 'W7ZDEF4DL575L', tally: '9q1xP1', hero: 'images/interlocking_hearts/interlocking_hearts_box.webp' } },
+      silver: { price: 89.95, pay: 'W7ZDEF4DL575L', cards: { wife: 'UWCDGTMYU8D4E', girlfriend: 'YZ6DDTSTE6ER4', daughter: 'S4C4JGS7CG34J', mom: '5YNLDUFSXNMJS', sister: 'H7FNX8695FB6Q', own: 'NZA9D9YX7K42A' }, tally: '9q1xP1', hero: 'images/interlocking_hearts/interlocking_hearts_box.webp' } },
     'custom-name': { id: 'custom_name', name: 'Custom Name Necklace', img: 'name', page: 'custom-name-necklace.html', eta: '6–12', payFinish: 'Polished Stainless Steel', hasName: true,
-      silver: { price: 79.95, pay: 'SFUL3XMDE5JH2', tally: '44kEvr', hero: 'images/custom_name_necklace/custom_name_necklace_box.webp' },
-      gold: { price: 94.95, pay: '37B8TBHE4E9YU', tally: 'RWzoYP', hero: 'images/gold/custom-name-gold.webp' } }
+      silver: { price: 89.95, pay: 'SFUL3XMDE5JH2', cards: { wife: '5CDHAJJ7FT4DW', girlfriend: 'Y86LBG5TFY5XL', daughter: '87A9U3A8GAR96', mom: '4GFMSWJYU6XRN', sister: 'CFQ6LY39PSPGL', own: '2SD23SWT8T6D4' }, tally: '44kEvr', hero: 'images/custom_name_necklace/custom_name_necklace_box.webp' },
+      gold: { price: 104.95, pay: '37B8TBHE4E9YU', cards: { wife: '3P38HK62BC4GU', girlfriend: '9QSVJBXCQQJ9E', daughter: 'EUDUMYPCUMGTC', mom: 'DNBFFLCWPCKHY', sister: '796MLCGUMZ2X6', own: '6L87KSE4Z58F8' }, tally: 'RWzoYP', hero: 'images/gold/custom-name-gold.webp' } }
   };
-  var CARDS = { soulmate: 'To My Soulmate', wife: 'To My Wife', girlfriend: 'To My Girlfriend', own: 'My own words' };
+  var CARDS = { soulmate: 'To My Soulmate', wife: 'To My Wife', girlfriend: 'To My Girlfriend', daughter: 'To My Daughter', mom: 'To My Mom', sister: 'To My Sister', own: 'My own words' };
   var $ = function (i) { return document.getElementById(i); }, f = $('f');
   function read(store, k) { try { return JSON.parse(store.getItem(k) || 'null'); } catch (e) { return null; } }
   function write(store, k, v) { try { store.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -87,9 +87,11 @@
   if (CARDS.hasOwnProperty(tapped) && (fresh || !val('card'))) f.querySelector('[name=card][value=' + tapped + ']').checked = true;
   var hint = q.get('s'); // the card shown in their ad: only a suggestion, used when no card is chosen yet
   if (CARDS.hasOwnProperty(hint) && !val('card')) f.querySelector('[name=card][value=' + hint + ']').checked = true;
+  // They came for their daughter, mom or sister: show the family cards first
+  if (/^(daughter|mom|sister)$/.test(tapped || hint || '') && $('fam')) $('partner').parentNode.insertBefore($('fam'), $('partner'));
   if (!orderId) orderId = newId();
   function saveDraft() {
-    if (sess) write(sess, DRAFT, { id: orderId, t: tap, card: val('card'), fin: finish(), own: own, nk: $('nk').value, bn: $('bn').value, em: $('em').value, ph: $('ph').value });
+    if (sess) write(sess, DRAFT, { id: orderId, t: tap, card: val('card'), fin: finish(), own: own, signs: signs, nk: $('nk').value, bn: $('bn').value, em: $('em').value, ph: $('ph').value });
   }
 
   // "My own words": the real card, starting from one of our messages, where every part can be changed.
@@ -98,13 +100,20 @@
   // Where the printed card sits in each photo without words, in % of the photo: left, top, width, height
   var SEAT = {'forever': [2.39, 2.59, 94.78, 95.25], 'forever-gold': [2.28, 2.61, 94.75, 95.0], 'love-knot': [2.44, 2.5, 94.62, 94.91], 'love-knot-gold': [1.84, 2.47, 96.57, 96.34], 'infinity': [1.98, 3.04, 94.77, 94.78], 'infinity-gold': [1.98, 3.04, 94.8, 94.81], 'interlocking': [1.85, 1.85, 95.38, 95.93], 'name': [2.87, 2.57, 94.14, 94.49], 'name-gold': [2.87, 2.95, 92.9, 93.51]};
   var own = d && d.own && SAMPLE[d.own.base] && d.own.parts ? d.own : null, part = PARTS[0], over = [], lettered = false, sameOk = false, notice = '', edited = {};
+  // Who the card is from: one tap changes only the sign-off of a ready card. signs = { card: the sign-off they picked }
+  var SIGNS = { soulmate: ['Love, your husband', 'Love, your boyfriend'], wife: ['Love, your husband', 'Love, your wife'], girlfriend: ['Love, your boyfriend', 'Love, your girlfriend'],
+    daughter: ['Love, Dad', 'Love, Mom', 'Love, Mom & Dad'], mom: ['Love, your son', 'Love, your daughter'], sister: ['Love, your brother', 'Love, your sister'] };
+  var signs = d && d.signs || {};
+  function signed(c) { return SIGNS[c] && SIGNS[c].indexOf(signs[c]) >= 0 ? signs[c] : ''; } // '' = our usual sign-off
+  function withSign(c) { var o = copy(SAMPLE[c]); if (signed(c)) o.sign = signed(c); return o; }
   function copy(o) { var c = {}; PARTS.forEach(function (x) { c[x.k] = String(o[x.k] == null ? '' : o[x.k]); }); return c; }
   if (own) own.parts = copy(own.parts);
-  function isOurs(k) { return Object.keys(SAMPLE).some(function (c) { return SAMPLE[c][k] === own.parts[k]; }); }
+  function isOurs(k) { return (k === 'sign' && Object.keys(SIGNS).some(function (c) { return SIGNS[c].indexOf(own.parts.sign) >= 0; })) || Object.keys(SAMPLE).some(function (c) { return SAMPLE[c][k] === own.parts[k]; }); }
   function untouched() { return PARTS.every(function (x) { return HA_CARD.tidy(own.parts[x.k]) === HA_CARD.tidy(SAMPLE[own.base][x.k]); }); }
   function startFrom(c) { // changes only the parts they haven't written themselves
-    if (!own) own = { base: c, parts: copy(SAMPLE[c]) };
-    else { PARTS.forEach(function (x) { if (isOurs(x.k)) own.parts[x.k] = SAMPLE[c][x.k]; }); own.base = c; }
+    var from = withSign(c);
+    if (!own) own = { base: c, parts: from };
+    else { PARTS.forEach(function (x) { if (isOurs(x.k)) own.parts[x.k] = from[x.k]; }); own.base = c; }
   }
   function problem(x) { // why this part can't be printed, or ''
     var odd = HA_CARD.strange(own.parts[x.k]);
@@ -151,17 +160,55 @@
     say($('wipe'), $('w').value ? 'Clear' : 'Use our words');
     document.querySelectorAll('#from button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === own.base); });
   }
-  var turn = 0;
+  function print(cv, box, g, parts) { // draws the words on a photo without words, in the exact place they are printed; returns the parts that don't fit
+    var px = Math.min(1400, Math.round(box.clientWidth * Math.min(3, window.devicePixelRatio || 1))), s = SEAT[N.img + (finish() === 'gold' ? '-gold' : '')];
+    if (!px) return null;
+    if (cv.width !== px) cv.width = cv.height = px;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, px);
+    g.setTransform(px * s[2] / 1e5, 0, 0, px * s[3] / 1e5, px * s[0] / 100, px * s[1] / 100);
+    return HA_CARD.draw(g, KIND, parts);
+  }
+  function blank() { return 'images/cards/blank-' + N.img + (finish() === 'gold' ? '-gold' : '') + '.webp'; }
+  var turn = 0, turn2 = 0, chips = '';
+  function drawSigns(c) { // the "Who is it from?" buttons, and the card with their choice on it
+    var box = $('signs');
+    if (!box) return; // an older saved copy of the page
+    box.hidden = !SIGNS[c]; $('signpic').hidden = true;
+    if (!SIGNS[c]) return;
+    if (chips !== c) {
+      chips = c; $('signgo').textContent = '';
+      [''].concat(SIGNS[c], 'own').forEach(function (v) {
+        var b = document.createElement('button'); b.type = 'button'; b.dataset.v = v;
+        b.textContent = v === 'own' ? 'Write my own' : (v || SAMPLE[c].sign);
+        b.addEventListener('click', function () {
+          if (v === 'own') { // the card editor, with the sign-off ready to type
+            var me = $('bn').value.trim().split(' ')[0]; signs[c] = ''; editCard(c, true);
+            own.parts.sign = 'Love, ' + me; pick(PARTS[PARTS.length - 1], true); paint(); saveDraft(); return;
+          }
+          signs[c] = v; track('choose_signoff', { card: c, sign: v || 'usual' }); draw(); saveDraft();
+        });
+        $('signgo').appendChild(b);
+      });
+    }
+    [].forEach.call($('signgo').children, function (b) { b.setAttribute('aria-pressed', b.dataset.v === signed(c)); });
+    $('signpic').hidden = !signed(c);
+    var to = mq.matches ? $('signs') : home; // on a computer it takes the place of the large photo
+    if ($('signpic').parentNode !== to) to.appendChild($('signpic'));
+    if (!mq.matches && signed(c)) $('hero').hidden = true;
+    if (!signed(c)) return;
+    set($('signimg'), blank()); $('signimg').alt = N.name + ' on the ' + CARDS[c] + ' card, signed ' + signed(c);
+    var mine = ++turn2, parts = withSign(c), ink = function () { if (mine === turn2 && !$('signpic').hidden) print($('signcv'), $('signpic'), $('signcv').getContext('2d'), parts); };
+    if (lettered) ink();
+    HA_CARD.fonts(parts).then(function (ok) { lettered = lettered || ok; ink(); });
+  }
   function paint() { // draws their words on the photo, exactly where they will be printed
     var mine = ++turn, cv = $('bigcv'), g = cv.getContext('2d');
     function now(ok) {
       if (mine !== turn || $('big').hidden) return;
-      var px = Math.min(1400, Math.round($('big').clientWidth * Math.min(3, window.devicePixelRatio || 1))), s = seat(finish());
-      if (!px) return;
-      if (cv.width !== px) cv.width = cv.height = px;
-      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, px);
-      g.setTransform(px * s[2] / 1e5, 0, 0, px * s[3] / 1e5, px * s[0] / 100, px * s[1] / 100);
-      over = HA_CARD.draw(g, KIND, own.parts);
+      seat(finish());
+      var out = print(cv, $('big'), g, own.parts);
+      if (!out) return;
+      over = out;
       if (!ok) over = []; // the card's lettering didn't load, so we can't judge the length: never block an order for that
       show();
     }
@@ -195,14 +242,15 @@
     if (c && !mine) lastCard = c;
     $('tweak').hidden = !c || mine;
     if ($('picked')) { $('picked').hidden = !c || mine; $('pickname').textContent = c && !mine ? CARDS[c] + ' card chosen' : ''; } // missing on an older saved copy of the page
+    drawSigns(c);
     if (mine) {
       if (!own) { startFrom(lastCard || 'soulmate'); pick(part); } // the card they were looking at, ready to change
-      set($('bigimg'), 'images/cards/blank-' + N.img + (g === 'gold' ? '-gold' : '') + '.webp');
+      set($('bigimg'), blank());
       $('bigimg').alt = N.name + ' on the card with your words';
       paint();
     }
     $('s1').textContent = N.name.replace(' Necklace', '') + (N.hasName && $('nk').value.trim() ? ' “' + $('nk').value.trim() + '”' : '') + (N.gold ? (g === 'gold' ? ', 18k gold finish' : ', silver tone') : '');
-    $('s2').textContent = c ? CARDS[c] : 'Not chosen yet';
+    $('s2').textContent = c ? CARDS[c] + (signed(c) ? ', signed “' + signed(c).replace(/ /g, ' ') + '”' : '') : 'Not chosen yet';
     $('s3').textContent = p;
     if (!busy) say($('go'), 'Continue · ' + p);
     $('phint').hidden = true; // PayPal no longer asks for the finish
@@ -230,8 +278,8 @@
     var r = f.querySelector('[name=card][value=' + k + ']');
     if (!r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
   }
-  function editCard(c) { // a ready card, opened as "My own words" with its words filled in
-    startFrom(c); sameOk = false; pick(PARTS[0]);
+  function editCard(c, stay) { // a ready card, opened as "My own words" with its words filled in
+    startFrom(c); sameOk = false; if (!stay) pick(PARTS[0]);
     track('edit_ready_card', { card: c, necklace: N.id });
     if (val('card') === 'own') { draw(); saveDraft(); } else choose('own');
     toEditor();
@@ -296,6 +344,9 @@
         else c = own.base; // they want our words: that is simply the ready card
       } else words = HA_CARD.toText(KIND, own.parts);
     }
+    // A ready card with another sign-off is printed for them alone, so it is saved with its words like "My own words". PayPal still shows that card's photo.
+    var saveAs = c;
+    if (signed(c)) { saveAs = 'own'; words = HA_CARD.toText(KIND, withSign(c)); }
     if (!$('bn').value.trim()) bad('bn', 'e4', 'Please enter your name.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('em').value.trim())) bad('em', 'e3', 'Please enter an email like you@example.com.');
     if (first) {
@@ -306,7 +357,7 @@
     busy = true; $('oops').hidden = true;
     $('go').disabled = true; $('go').textContent = 'Saving your gift…';
     saveDraft();
-    var data = { kind: 'order', order: orderId, necklace: key, finish: g, card: c, words: words, engrave: N.hasName ? $('nk').value.trim() : '',
+    var data = { kind: 'order', order: orderId, necklace: key, finish: g, card: saveAs, words: words, engrave: N.hasName ? $('nk').value.trim() : '',
       name: $('bn').value.trim(), email: $('em').value.trim(), phone: $('ph').value.trim(), website: $('website').value };
     send(data, 2).then(function () {
       // The thank-you page reads this to report the right necklace and price, and to match the payment to the order
@@ -324,7 +375,7 @@
       track('order_save_failed', { necklace: N.id });
     });
   });
-  addEventListener('resize', function () { place(); if (!$('big').hidden) paint(); });
+  addEventListener('resize', function () { place(); if (!$('big').hidden) paint(); drawSigns(val('card')); });
   // We can't see PayPal's page, so count the people who come back from it without paying, and how long they were away.
   // The thank-you page clears ha_item after a payment, so a buyer who paid is never counted here.
   function cameBack() {

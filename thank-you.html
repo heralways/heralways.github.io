@@ -107,7 +107,8 @@ document.addEventListener('click', function (e) {
         if (item && Date.now() - item.t > 3 * 24 * 3600 * 1000) item = null; // ignore clicks older than 3 days
         var txn = q.get('tx') || q.get('token') || q.get('paymentId') || (item ? item.id + '_' + item.t : '');
         if (!txn || localStorage.getItem('ha_done_' + txn)) return; // no order info, or already counted (page refresh)
-        var value = item ? item.price : 89.95;
+        var value = item ? item.price : 89.95, paid = q.get('cc') === 'USD' ? parseFloat(q.get('amt')) : 0;
+        if (item && paid > value) value = paid; // they added a second necklace on PayPal
         gtag('event', 'purchase', {
           transaction_id: txn,
           value: value,
@@ -122,7 +123,7 @@ document.addEventListener('click', function (e) {
             var o = document.getElementById('order-no');
             if (o) { o.textContent = 'Your order number: ' + item.order; o.hidden = false; }
           });
-          if (window.HA_ORDER_URL) fetch(window.HA_ORDER_URL, { method: 'POST', keepalive: true, body: new URLSearchParams({ kind: 'return', order: item.order, tx: q.get('tx') || '' }) }).catch(function () {});
+          if (window.HA_ORDER_URL) fetch(window.HA_ORDER_URL, { method: 'POST', keepalive: true, body: new URLSearchParams({ kind: 'return', order: item.order, tx: q.get('tx') || '', amt: paid || '' }) }).catch(function () {});
           try { sessionStorage.removeItem('ha_draft_' + item.key); } catch (e) {}
         }
         localStorage.removeItem('ha_item');
